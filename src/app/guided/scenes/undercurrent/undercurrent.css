@@ -1,0 +1,102 @@
+.undercurrent {
+  display: grid;
+  grid-template-rows: auto auto;
+  min-width: 0;
+  color: #f4f0e8;
+  container-type: inline-size;
+}
+
+/* The picture takes the room that other chapters give to a control, so the whole figure keeps its height. */
+.undercurrent__picture {
+  position: relative;
+  width: 100%;
+  height: calc(var(--guided-chart-height, 22rem) + 2.8125rem);
+  min-height: 14rem;
+  background: #000;
+  overflow: hidden;
+}
+
+.undercurrent__canvas,
+.undercurrent__svg,
+.undercurrent__path {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.undercurrent__svg {
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* The lamp answers wherever a finger lands; a finger that moves up or down still scrolls the page. */
+.undercurrent__path {
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.undercurrent.is-carrying .undercurrent__path {
+  cursor: grabbing;
+}
+
+.undercurrent__path[hidden],
+.undercurrent__range[hidden] {
+  display: none;
+}
+
+/* The control for the keyboard and for screen readers. What it does shows in the lamp. */
+.undercurrent__range {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2.5rem;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.undercurrent__focus {
+  visibility: hidden;
+}
+
+.undercurrent:not(.is-pointing) .undercurrent__range:focus-visible ~ .undercurrent__svg .undercurrent__focus {
+  visibility: visible;
+}
+
+.undercurrent__line {
+  box-sizing: border-box;
+  min-height: 2.375rem;
+  margin: 0;
+  padding: 0.5rem 0.75rem 0.55rem;
+  border-top: 1px solid rgba(212, 175, 55, 0.38);
+  background: #000;
+  color: #cfc8ba;
+  font-family: var(--font-ui, 'Outfit', sans-serif);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+
+.undercurrent__line strong {
+  margin-right: 0.5rem;
+  color: #d4af37;
+  font-weight: 600;
+}
+
+/* On a narrow page the sentence takes a second line; the room for it stays from step to step. */
+@container (max-width: 46rem) {
+  .undercurrent__line {
+    min-height: 3.5625rem;
+  }
+}
+
+@container (max-width: 31.5rem) {
+  .undercurrent__line {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+  }
+}

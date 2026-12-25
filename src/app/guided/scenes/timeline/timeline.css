@@ -1,0 +1,85 @@
+/* The strip of the years: a scroller with a picture that stays in the window, and places to touch over the marks. */
+
+.years__guide {
+  position: relative;
+  height: 100%;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.years__small {
+  display: block;
+}
+
+.years__strip {
+  position: relative;
+  height: 100%;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.years__strip::-webkit-scrollbar {
+  display: none;
+}
+
+.years__strip.is-over {
+  cursor: pointer;
+}
+
+.years__strip.is-pulled,
+.years__strip.is-pulled button {
+  cursor: grabbing;
+}
+
+.years__world {
+  position: relative;
+  height: 100%;
+}
+
+.years__picture {
+  position: sticky;
+  left: 0;
+  display: block;
+}
+
+.years__field {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  pointer-events: none;
+}
+
+.years__mark {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* The ring lies inside the place, because the strip cuts off whatever stands out. */
+.years__mark:focus-visible {
+  outline-offset: -3px;
+}
+
+/* A finger lets the strip run on by itself; it comes to rest with an event under the needle. */
+@media (hover: none) {
+  .years__strip {
+    scroll-snap-type: x mandatory;
+  }
+
+  .years__strip.is-led {
+    scroll-snap-type: none;
+  }
+
+  .years__field {
+    scroll-snap-align: center;
+  }
+}

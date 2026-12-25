@@ -29,10 +29,10 @@ Anchor skill-routed work to the active React/Vite app, not older static-site doc
 |---|---|
 | Routes | `src/app/routes.ts`, `src/app/App.tsx` |
 | Global shell | `src/app/components/Shell.tsx` |
-| Shared visual system | `src/app/styles.css` |
-| Chapter page shell | `src/app/pages/ChapterPage.tsx`, `src/app/components/SceneHost.tsx` |
-| Chapter scene registry | `src/app/visualization/chapterScenes.ts` |
-| Chapter scene modules | `src/visualizations/chapters/ch1` through `src/visualizations/chapters/ch14` |
+| Shared visual system | `src/app/styles.css` (typefaces, base), `src/app/guided/guided-shell.css` (inks, page frame), one stylesheet beside each part |
+| Chapter page shell | `src/app/pages/GuidedChapterPage.tsx`, `src/app/guided/guided.css` |
+| Chapter scene registry | `src/app/guided/registry.ts` |
+| Chapter scene modules | `src/app/guided/scenes/*` |
 | Canonical data | `src/data/aion-core/*`, `src/data/aion-graph/*`, `src/app/data/aionData.ts` |
 | App contract tests | `tests/app/aion-app-contract.test.ts` |
 | Browser smoke | `scripts/testing/app-shell-smoke.mjs` |
@@ -42,7 +42,7 @@ Anchor skill-routed work to the active React/Vite app, not older static-site doc
 Shared ownership warnings:
 
 - `src/app/styles.css` has high blast radius. Keep one active owner per batch.
-- `src/app/visualization/chapterScenes.ts` is a registry choke point. Avoid parallel edits unless one person owns integration.
+- `src/app/guided/registry.ts` is a registry choke point. Avoid parallel edits unless one person owns integration.
 - Old phase docs may mention static HTML, pure monochrome, or noncanonical chapter counts. Treat those as historical unless current source files and package scripts confirm them.
 - Old visual-test summaries and Backstop/static dashboards target retired surfaces unless explicitly regenerated against the React/Vite route set. Use the Control Tower script for current route-score evidence.
 

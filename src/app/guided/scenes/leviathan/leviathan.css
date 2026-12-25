@@ -1,0 +1,132 @@
+.leviathan {
+  display: grid;
+  grid-template-rows: auto auto;
+  min-width: 0;
+  color: #f4f0e8;
+}
+
+.leviathan__chart {
+  position: relative;
+  width: 100%;
+  height: var(--guided-chart-height, 22rem);
+  min-height: 11.5rem;
+  background: #000;
+  overflow: hidden;
+}
+
+.leviathan__canvas,
+.leviathan__svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* A finger that moves sideways pulls at the picture; a finger that moves up or down scrolls the page. */
+.leviathan__svg {
+  touch-action: pan-y;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.leviathan__svg text {
+  pointer-events: none;
+}
+
+.leviathan.is-dragging .leviathan__svg {
+  cursor: grabbing;
+}
+
+.leviathan__controls {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.5rem 0.75rem 0.6rem;
+  border-top: 1px solid rgba(212, 175, 55, 0.38);
+  background: #000;
+  container-type: inline-size;
+}
+
+.leviathan__readout {
+  min-height: 1.35em;
+  margin: 0;
+  font-family: var(--font-ui, 'Outfit', sans-serif);
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: #cfc8ba;
+}
+
+.leviathan__readout strong {
+  margin-right: 0.55rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  color: #d4af37;
+}
+
+/* Where the sentence needs a second line, the room for it stays, so the picture keeps its height from step to step. */
+@container (max-width: 36rem) {
+  .leviathan__readout {
+    min-height: 2.7em;
+  }
+}
+
+/* On the narrowest phones it needs a third one. */
+@container (max-width: 23.5rem) {
+  .leviathan__readout {
+    min-height: 4.05em;
+  }
+}
+
+.leviathan__row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.leviathan__play {
+  flex: none;
+  min-width: 4.2rem;
+  min-height: 2.5rem;
+  padding: 0 0.85rem;
+  border: 1px solid #d4af37;
+  border-radius: 999px;
+  background: transparent;
+  color: #f4f0e8;
+  font: 500 0.875rem/1 var(--font-ui, 'Outfit', sans-serif);
+  cursor: pointer;
+}
+
+.leviathan__play:hover,
+.leviathan__play[aria-pressed='true'] {
+  background: #d4af37;
+  color: #000;
+}
+
+.leviathan__play[hidden] {
+  display: none;
+}
+
+.leviathan__slider-label {
+  flex: none;
+  font: 500 0.8125rem/1.2 var(--font-ui, 'Outfit', sans-serif);
+  color: #cfc8ba;
+}
+
+.leviathan__slider {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 2.5rem;
+  margin: 0;
+  background: transparent;
+  accent-color: #d4af37;
+  cursor: pointer;
+}
+
+.leviathan__play:focus-visible,
+.leviathan__slider:focus-visible {
+  outline: 2px solid #ffe39c;
+  outline-offset: 3px;
+}

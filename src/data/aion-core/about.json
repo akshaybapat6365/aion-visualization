@@ -1,0 +1,127 @@
+{
+ "book": {
+  "heading": "What the book is about",
+  "paragraphs": [
+   "Aion is a Greek word for a very long age, and it is also the name of an ancient god of time. Jung chose it for a book about the human soul and the last two thousand years in the West.",
+   "The book asks what a whole human being would be. Jung calls this whole the self. Chapters 1 to 4 begin with the single person. The later chapters follow pictures of the self through Christ, the sign of the Fishes, alchemy and the Gnostics.",
+   "Jung finds that the story of Christianity and the signs in the sky fit together in meaning. He says openly that no link between them can be proved (¶148)."
+  ]
+ },
+ "jung": {
+  "heading": "Who Jung was",
+  "paragraphs": [
+   "Carl Gustav Jung was a Swiss psychiatrist. He was born in Kesswil in 1875, the son of a Protestant pastor, and died in Küsnacht near Zurich in 1961.",
+   "For several years he worked closely with Sigmund Freud. After they parted in 1913, Jung went his own way. He compared the dreams of his patients with myths, religions and old books.",
+   "He was in his seventies when Aion appeared in German in 1951. He says that he writes as a psychologist and does not judge questions of faith (¶98, ¶122)."
+  ]
+ },
+ "howToRead": {
+  "heading": "How to use this site",
+  "paragraphs": [
+   "Read the chapters in order from 1 to 14, or begin with a question that makes you curious. Every chapter opens with one.",
+   "The pictures want to be touched. Drag, turn, choose or compare, and watch what changes. On the page Ideas you follow lines from star to star. On the page Timeline you travel along the two Fishes. On the page Symbols you turn the medals.",
+   "The sign ¶ stands for a numbered paragraph of the book. With the number you can find the place in the printed edition and read what Jung himself wrote."
+  ]
+ },
+ "howChecked": {
+  "heading": "How the texts were checked",
+  "paragraphs": [
+   "The texts explain the book in new words. Every step of a chapter names the paragraphs on which it rests, and so do the ideas, the dates and the symbols.",
+   "All texts were compared with the English translation by R. F. C. Hull. Events on the timeline that rest on general knowledge are marked. The views of other scholars are named as theirs.",
+   "The pictures are free inventions that show a thought. They are not historical illustrations, with a few exceptions that the pages name, such as the skies in chapter 6."
+  ]
+ },
+ "disagreements": {
+  "heading": "Where others disagree",
+  "items": [
+   {
+    "title": "Is the ego fully conscious?",
+    "text": "For Jung the ego is the center of what is conscious (¶1). Sigmund Freud wrote in 1923 that a part of the ego is itself unconscious.",
+    "chapter": 1
+   },
+   {
+    "title": "Does projection protect us?",
+    "text": "Jung says that we meet our own hidden traits in other people (¶16). Roy Baumeister and two colleagues reviewed the experiments in 1998 and agreed that this happens. They found little support for the idea that it serves as a defense.",
+    "chapter": 2
+   },
+   {
+    "title": "A word that wounds",
+    "text": "In this chapter Jung uses the word primitive (¶15). In 2018 a group of Jungian analysts and scholars wrote in an open letter that his use of it rests on colonial and racist attitudes.",
+    "chapter": 2
+   },
+   {
+    "title": "Fixed roles for women and men",
+    "text": "Jung ties women to relationship and men to reason (¶29). Demaris Wehr criticized the male point of view in his ideas. The Jungian analyst Andrew Samuels wants to free anima and animus from fixed images of women and men.",
+    "chapter": 3
+   },
+   {
+    "title": "Two meanings of one word",
+    "text": "Jung uses the word self for the whole person and also for one pattern within the person (¶9, ¶116). The Jungian analyst Michael Fordham pointed out that these two uses do not fit together.",
+    "chapter": 4
+   },
+   {
+    "title": "May psychology speak of God?",
+    "text": "Jung says that he speaks only of the picture of God in the soul (¶98, ¶122). The philosopher Martin Buber objected in 1952 that Jung went beyond the limits of psychology.",
+    "chapter": 4
+   },
+   {
+    "title": "Is evil real or only a lack?",
+    "text": "For Jung good and evil are two equal halves of one whole (¶98). The theologian Victor White disagreed. For him evil is the lack of good, as blindness is the lack of sight.",
+    "chapter": 5
+   },
+   {
+    "title": "When does the next age begin?",
+    "text": "Jung expects the spring point to leave the Fishes in the third millennium (¶149). Nicholas Campion has collected more than ninety dates for this, from 1447 to 3621. Astrologers began to tie history to such ages only in the late nineteenth century.",
+    "chapter": 6
+   },
+   {
+    "title": "How close did the planets come?",
+    "text": "Jung follows a calculation that brings Jupiter and Saturn very close together in 7 B.C. (¶130). Modern figures leave nearly one degree between them, as wide as two full moons side by side.",
+    "chapter": 6
+   },
+   {
+    "title": "Did Nostradamus see the future?",
+    "text": "Jung finds it telling that Nostradamus named the year 1792 (¶155). Peter Lemesurier holds that nobody understood a verse of his as a forecast of a certain event before it happened, except in vague terms.",
+    "chapter": 7
+   },
+   {
+    "title": "Did the fish come from the zodiac?",
+    "text": "Jung sees likenesses between the Christian fish and the sign of the Fishes, but finds no evidence in the old books (¶177). Johannes Quasten goes further and says that such a link deserves no confidence.",
+    "chapter": 8
+   },
+   {
+    "title": "How old is the sea monster?",
+    "text": "Jung dates the tablets from Ugarit, which tell of such a monster, to about 2000 B.C. (¶181). Today they are placed between 1400 and 1200 B.C.",
+    "chapter": 9
+   },
+   {
+    "title": "Pictures of the soul or laboratory notes?",
+    "text": "Jung reads the riddles of the alchemists as pictures of the soul (¶247). William Newman and Lawrence Principe answer that they describe real laboratory work in a coded language. George-Florin Calian finds this answer too narrow.",
+    "chapter": 11
+   },
+   {
+    "title": "Were the Gnostics one group?",
+    "text": "Jung says that many of the Gnostics were really psychologists (¶347). Michael Williams and Karen King hold that the name is a modern label for very different groups. Robert Segal adds that they wanted to free the spark of light from matter, while Jung wants to join conscious and unconscious.",
+    "chapter": 13
+   },
+   {
+    "title": "One or many?",
+    "text": "Jung connects the self with belief in one God, and anima and animus with belief in many gods (¶427). James Hillman objected that neither the one nor the many is the higher form.",
+    "chapter": 14
+   },
+   {
+    "title": "What Jung himself admits",
+    "text": "Jung calls his book a mere sketch and says that a researcher has to risk mistakes (¶429). He also says that his criticism of the teaching about evil speaks only for experience with the soul (¶98).",
+    "chapter": 14
+   }
+  ]
+ },
+ "readOn": {
+  "heading": "Read the book itself",
+  "paragraphs": [
+   "This site replaces no page of the book. It wants to help you find your way in.",
+   "The edition used here is Aion: Researches into the Phenomenology of the Self, by C. G. Jung. Its place in the series The Collected Works of C. G. Jung is volume 9, part II. R. F. C. Hull translated it, and the second edition appeared at Princeton University Press as part of the Bollingen Series XX.",
+   "The first four chapters are short, and they explain the words that Jung needs later. They are a good place to begin."
+  ]
+ }
+}

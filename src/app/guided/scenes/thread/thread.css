@@ -1,0 +1,161 @@
+.thread-scene {
+  display: grid;
+  grid-template-rows: auto auto;
+  min-width: 0;
+  color: #f4f0e8;
+  container-type: inline-size;
+}
+
+/* The picture takes the room that other chapters give to a control, so the whole figure keeps its height. */
+.thread-scene__picture {
+  position: relative;
+  width: 100%;
+  height: calc(var(--guided-chart-height, 22rem) + 2.8125rem);
+  min-height: 14rem;
+  background: #000;
+  overflow: hidden;
+}
+
+.thread-scene__canvas,
+.thread-scene__svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.thread-scene__svg {
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.thread-scene__women[hidden],
+.thread-scene__switch[hidden] {
+  display: none;
+}
+
+/* Each woman answers in her full height; a finger that moves up or down still scrolls the page. */
+.thread-scene__woman {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: transparent;
+  font-size: 0;
+  cursor: pointer;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.thread-scene__woman[aria-pressed='true'] {
+  cursor: grab;
+}
+
+.thread-scene.is-pulling .thread-scene__woman {
+  cursor: grabbing;
+}
+
+@media (hover: hover) {
+  .thread-scene__woman:hover:not([aria-pressed='true']) {
+    box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.5);
+  }
+}
+
+.thread-scene__woman:focus-visible {
+  outline: 2px solid #ffe39c;
+  outline-offset: -3px;
+}
+
+.thread-scene__switch {
+  position: absolute;
+  left: 50%;
+  display: flex;
+  width: max-content;
+  border: 1px solid #d4af37;
+  border-radius: 999px;
+  background: #000;
+  transform: translate(-50%, -50%);
+}
+
+.thread-scene__switch button {
+  min-height: 2.5rem;
+  margin: 0;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #f4f0e8;
+  font-family: var(--font-ui, 'Outfit', sans-serif);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.thread-scene__switch button[aria-pressed='true'] {
+  background: #d4af37;
+  color: #000;
+}
+
+.thread-scene__switch button:focus-visible {
+  outline: 2px solid #ffe39c;
+  outline-offset: 2px;
+}
+
+.thread-scene__line {
+  box-sizing: border-box;
+  min-height: 2.375rem;
+  margin: 0;
+  padding: 0.5rem 0.75rem 0.55rem;
+  border-top: 1px solid rgba(212, 175, 55, 0.38);
+  background: #000;
+  color: #cfc8ba;
+  font-family: var(--font-ui, 'Outfit', sans-serif);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+
+.thread-scene__line strong {
+  margin-right: 0.5rem;
+  color: #d4af37;
+  font-weight: 600;
+}
+
+/* On a narrow page the sentence takes a second line; the room for it stays from step to step. */
+@container (max-width: 46rem) {
+  .thread-scene__line {
+    min-height: 3.5625rem;
+  }
+}
+
+/* On the narrowest phones it takes a third one. */
+@container (max-width: 23.5rem) {
+  .thread-scene__line {
+    min-height: 4.6875rem;
+  }
+}
+
+@container (max-width: 31.5rem) {
+  .thread-scene__switch button {
+    min-height: 2.25rem;
+    padding: 0 0.6rem;
+    font-size: 0.8125rem;
+  }
+
+  .thread-scene__line {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* The switch stays between the two sides of the square. */
+@container (max-width: 23.5rem) {
+  .thread-scene__switch button {
+    padding: 0 0.34rem;
+  }
+}

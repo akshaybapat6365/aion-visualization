@@ -1,0 +1,97 @@
+.paradise {
+  display: grid;
+  grid-template-rows: auto auto;
+  min-width: 0;
+  color: #f4f0e8;
+  container-type: inline-size;
+}
+
+/* The picture takes the room that other chapters give to a control, so the whole figure keeps its height. */
+.paradise__picture {
+  position: relative;
+  width: 100%;
+  height: calc(var(--guided-chart-height, 22rem) + 2.8125rem);
+  min-height: 14rem;
+  background: #000;
+  overflow: hidden;
+}
+
+.paradise.is-walking .paradise__picture {
+  cursor: pointer;
+}
+
+.paradise__canvas,
+.paradise__svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.paradise__svg {
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* The king himself is the handle; the drawing under it shows him. */
+.paradise__king {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: transparent;
+  font-size: 0;
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.paradise__king[hidden] {
+  display: none;
+}
+
+.paradise.is-leading .paradise__king {
+  cursor: grabbing;
+}
+
+.paradise__king:focus-visible {
+  outline: 2px solid #ffe39c;
+  outline-offset: 0;
+}
+
+.paradise__line {
+  box-sizing: border-box;
+  min-height: 2.375rem;
+  margin: 0;
+  padding: 0.5rem 0.75rem 0.55rem;
+  border-top: 1px solid rgba(212, 175, 55, 0.38);
+  background: #000;
+  color: #cfc8ba;
+  font-family: var(--font-ui, 'Outfit', sans-serif);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+
+.paradise__line strong {
+  margin-right: 0.5rem;
+  color: #d4af37;
+  font-weight: 600;
+}
+
+/* On a narrow page the sentence takes a second line; the room for it stays from step to step. */
+@container (max-width: 46rem) {
+  .paradise__line {
+    min-height: 3.5625rem;
+  }
+}
+
+@container (max-width: 31.5rem) {
+  .paradise__line {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+  }
+}

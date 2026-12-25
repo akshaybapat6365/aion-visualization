@@ -1,0 +1,328 @@
+/* One medal in front of the cabinet, with its words beside it, on a narrow page below it. */
+
+.hand {
+  position: fixed;
+  inset: var(--guided-header) 0 0;
+  z-index: 30;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  background: #000;
+  animation: hand-ground 0.5s ease-out;
+}
+
+.book .hand:focus {
+  outline: none;
+}
+
+@keyframes hand-ground {
+  from {
+    background-color: transparent;
+  }
+}
+
+/* always a little higher than the window, so that the cabinet below never scrolls */
+.hand__sheet {
+  --medal: min(82vw, 46svh, 40rem);
+  display: grid;
+  justify-items: center;
+  gap: 1.375rem;
+  min-height: calc(100% + 1px);
+  padding: 0.75rem var(--book-margin) 3.5rem;
+}
+
+.hand__medal {
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 0.875rem;
+  width: 100%;
+}
+
+.hand__stage {
+  width: var(--medal);
+  aspect-ratio: 1;
+}
+
+.hand__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 22rem;
+  animation: hand-words 0.5s 0.25s ease-out backwards;
+}
+
+.hand__turn {
+  min-height: 3rem;
+  padding: 0 1.625rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--g-gold);
+  color: #000;
+  font: 600 1.0625rem/1 var(--font-ui);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.hand__turn:hover {
+  background: var(--g-gold-soft);
+}
+
+.hand__way {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 999px;
+  color: var(--g-ink);
+  font: 500 1rem/1.2 var(--font-ui);
+  text-decoration: none;
+}
+
+.hand__neighbor {
+  display: none;
+}
+
+.hand__way:hover {
+  color: var(--g-gold-soft);
+}
+
+.hand__way:hover .round-button {
+  border-color: var(--g-gold-soft);
+}
+
+.hand__close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
+  animation: hand-words 0.5s 0.25s ease-out backwards;
+}
+
+/* ---------- the words ---------- */
+
+.hand__words {
+  width: 100%;
+  max-width: 36rem;
+  animation: hand-words 0.55s 0.3s ease-out backwards;
+}
+
+@keyframes hand-words {
+  from {
+    opacity: 0;
+  }
+}
+
+.book .hand__name {
+  font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.75rem);
+  line-height: 1.04;
+}
+
+.hand__question {
+  margin-top: 0.5rem !important;
+  color: var(--g-soft);
+  font: 400 1.125rem/1.45 var(--font-body);
+  text-wrap: pretty;
+}
+
+/* Both sides share one place. While the medal turns, --facing goes from 1 to -1 and the words go with it. */
+.hand__sides {
+  display: grid;
+  margin-top: 1.25rem;
+  padding-top: 1.125rem;
+  border-top: 1px solid var(--g-line);
+}
+
+.hand__side {
+  --there: calc(var(--facing) * 1.5 - 0.35);
+  grid-area: 1 / 1;
+  opacity: clamp(0, var(--there), 1);
+  translate: calc((1 - clamp(0, var(--there), 1)) * 1.25rem) 0;
+}
+
+.hand__side--dark {
+  --there: calc(var(--facing) * -1.5 - 0.35);
+  translate: calc((1 - clamp(0, var(--there), 1)) * -1.25rem) 0;
+}
+
+.hand__side[aria-hidden='true'] {
+  pointer-events: none;
+  user-select: none;
+}
+
+.hand__label {
+  color: var(--g-gold);
+  font: 500 1rem/1.3 var(--font-ui);
+}
+
+.hand__side--dark .hand__label {
+  color: var(--g-gray);
+}
+
+.hand__side h3 {
+  margin-top: 0.25rem;
+  color: var(--g-ink);
+  font: 500 1.625rem/1.15 var(--font-display);
+}
+
+.hand__side h3 + p {
+  margin-top: 0.5rem;
+  font: 400 1.125rem/1.55 var(--font-body);
+  text-wrap: pretty;
+}
+
+.hand__soul {
+  margin-top: 1.25rem !important;
+  padding-top: 1.125rem;
+  border-top: 1px solid var(--g-line);
+  color: var(--g-ink);
+  font: 500 1.3125rem/1.4 var(--font-display);
+  text-wrap: pretty;
+}
+
+/* while the medal stands on its edge one sees both sides at once, and this sentence speaks of both */
+[data-edge] .hand__soul {
+  --edge: calc(1 - max(var(--facing), -1 * var(--facing)) * 2.4);
+  color: color-mix(in srgb, var(--g-gold-soft) calc(clamp(0, var(--edge), 1) * 100%), var(--g-ink));
+}
+
+.hand__chapters {
+  margin-top: 1.75rem;
+}
+
+.hand__chapters h3 {
+  color: var(--g-soft);
+  font: 500 1rem/1.3 var(--font-ui);
+}
+
+.hand__chapters ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+  gap: 1rem 0.875rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hand__chapters a {
+  display: grid;
+  gap: 0.5rem;
+  color: var(--g-ink);
+  text-decoration: none;
+}
+
+.hand__chapters .plate {
+  border: 1px solid #7b766c;
+}
+
+.hand__chapters a:hover .plate {
+  border-color: var(--g-gold);
+}
+
+.hand__chapter {
+  font: 400 0.875rem/1.35 var(--font-ui);
+}
+
+.hand__chapters a:hover .hand__chapter {
+  color: var(--g-gold-soft);
+}
+
+.hand__number {
+  color: var(--g-gold);
+}
+
+/* ---------- medal and words side by side ---------- */
+
+@media (min-width: 60rem), (min-width: 40rem) and (max-height: 32rem) {
+  .hand__sheet {
+    --medal: min(43vw, 100svh - 13rem, 44rem);
+    grid-template-columns: var(--medal) minmax(0, 38rem);
+    align-items: center;
+    justify-content: center;
+    gap: clamp(2rem, 6vw, 6.5rem);
+    padding: 1.25rem var(--book-margin) 1.75rem;
+  }
+
+  .hand__medal {
+    gap: 1.25rem;
+  }
+
+  .hand__controls {
+    max-width: none;
+  }
+
+  .hand__way {
+    flex: 1 1 0;
+  }
+
+  .hand__way:not(.hand__way--back) {
+    flex-direction: row-reverse;
+    text-align: right;
+  }
+
+  .hand__close {
+    top: 1.25rem;
+    right: 1.5rem;
+  }
+}
+
+@media (min-width: 60rem) {
+  .hand__neighbor {
+    display: inline;
+  }
+}
+
+/* a phone that lies on its side: the medal stays, the words move past it */
+@media (min-width: 40rem) and (max-height: 32rem) {
+  .hand__sheet {
+    --medal: min(38vw, 100svh - var(--guided-header) - 5.25rem);
+    grid-template-columns: max(var(--medal), 17rem) minmax(0, 38rem);
+    align-items: start;
+    gap: 2rem;
+    padding: 0.625rem 5rem 1.5rem var(--book-margin);
+  }
+
+  .hand__medal {
+    position: sticky;
+    top: 0.625rem;
+    gap: 0.625rem;
+  }
+
+  .hand__turn {
+    padding: 0 1.25rem;
+  }
+
+  .hand__neighbor {
+    display: none;
+  }
+
+  .hand__close {
+    position: fixed;
+    top: calc(var(--guided-header) + 0.625rem);
+    right: 1rem;
+  }
+}
+
+/* ---------- back into the cabinet ---------- */
+
+.hand.is-leaving {
+  background-color: transparent;
+  transition: background-color 0.4s ease-in;
+}
+
+.hand.is-leaving :is(.hand__words, .hand__controls, .hand__close) {
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hand,
+  .hand *,
+  .hand.is-leaving {
+    animation: none;
+    transition: none;
+  }
+
+  .hand__side {
+    translate: none;
+  }
+}

@@ -1,0 +1,61 @@
+/* The medal in the hand. The host says how wide it is. */
+
+.medals {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.medals__grip {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.medals__grip.is-held {
+  cursor: grabbing;
+}
+
+.medals__coin {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.medals__body {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.medals__coin.is-flat .medals__body {
+  transform-style: flat;
+}
+
+.medals__face,
+.medals__edge {
+  position: absolute;
+  display: block;
+}
+
+.medals__face {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* 1.24 times as wide as the medal, see ROOM in coin.ts */
+.medals__edge {
+  inset: -12%;
+  width: 124%;
+  height: 124%;
+}

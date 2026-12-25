@@ -62,6 +62,8 @@ async function copySpaRoute(route) {
   if (route === '/') return;
 
   const targetDir = path.join(distDir, ...routeSegments(route));
+  // the build has already written this page with its own title and picture
+  if ((await stat(path.join(targetDir, 'index.html')).catch(() => null))?.isFile()) return;
   await mkdir(targetDir, { recursive: true });
   await cp(path.join(distDir, 'index.html'), path.join(targetDir, 'index.html'));
 }

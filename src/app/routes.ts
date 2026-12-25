@@ -1,4 +1,4 @@
-import { getLegacyChapterRedirect, normalizeChapterId } from './data/aionData';
+import { getChapterById, getLegacyChapterRedirect, normalizeChapterId } from './data/aionData';
 
 export interface AppRoute {
   name: 'home' | 'chapters' | 'atlas' | 'timeline' | 'symbols' | 'about' | 'chapter';
@@ -15,7 +15,7 @@ export interface RouteMatch {
 export const APP_ROUTES: AppRoute[] = [
   { name: 'home', path: '/', label: 'Home' },
   { name: 'chapters', path: '/chapters', label: 'Chapters' },
-  { name: 'atlas', path: '/atlas', label: 'Atlas' },
+  { name: 'atlas', path: '/atlas', label: 'Ideas' },
   { name: 'timeline', path: '/timeline', label: 'Timeline' },
   { name: 'symbols', path: '/symbols', label: 'Symbols' },
   { name: 'about', path: '/about', label: 'About' },
@@ -47,4 +47,12 @@ export function resolveRoute(pathname: string): RouteMatch {
   if (route) return { name: route.name };
 
   return { name: 'home' };
+}
+
+/** What the window and a saved link are called on each page. */
+export function pageTitle(match: RouteMatch): string {
+  if (match.name === 'home') return "Aion: a living picture book of C. G. Jung’s work";
+  if (match.name === 'chapters') return 'Aion: The Fourteen Chapters';
+  if (match.name === 'chapter') return `Aion: ${getChapterById(match.params?.chapterId)?.title ?? 'Chapter'}`;
+  return `Aion: ${APP_ROUTES.find((route) => route.name === match.name)?.label ?? ''}`;
 }

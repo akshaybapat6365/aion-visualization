@@ -1,0 +1,43 @@
+/*
+ * A scene shown as a plate: the drawing fills its frame, and what explains it
+ * in the chapter stays away: words, pointer lines, grips and controls.
+ */
+
+.plate-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+.plate-scene > :first-child {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.plate-scene > :first-child > :first-child {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.plate-scene > :first-child > :not(:first-child) {
+  display: none;
+}
+
+.plate-scene * {
+  cursor: inherit;
+  pointer-events: none;
+}
+
+.plate-scene :is(text, button, input, [class*='label'], [class*='leader'], [class*='handle'], [class*='grip'], [class*='switch'], [class*='focus']),
+.plate-scene [data-layer]:is([data-layer^='names'], [data-layer$='names'], [data-layer='handles'], [data-layer='grip'], [data-layer='lamp']),
+.plate-scene [data-figure='grab'] {
+  display: none;
+}
+
+/* In most scenes the layer of a step holds nothing but words and the lines that lead to them. */
+.plate-scene > :not(.fishes) [data-layer^='step-'] {
+  display: none;
+}
