@@ -13,6 +13,11 @@ function read(relativePath) {
   return fs.readFileSync(absolutePath, 'utf8');
 }
 
+function readChapters(relativePath) {
+  const content = read(relativePath);
+  return content ? JSON.parse(content).chapters : [];
+}
+
 function requireIncludes(relativePath, requiredSnippets) {
   const content = read(relativePath);
   for (const snippet of requiredSnippets) {
@@ -53,6 +58,7 @@ for (const [relativePath, target] of appShellRedirects) {
 requireIncludes('src/app/App.tsx', [
   '<Shell>',
   "path={routePath('chapter')}",
+  '<GuidedChapterPage',
   'LegacyChapterRedirect',
 ]);
 
@@ -61,10 +67,26 @@ requireIncludes('src/app/routes.ts', [
   'const legacyRedirect',
 ]);
 
-const sceneRegistry = read('src/app/visualization/chapterScenes.ts');
+// Every chapter has its entry in the reading order, its text and its scene.
+const registryPath = 'src/app/guided/registry.ts';
+const registry = read(registryPath);
+const chaptersPath = 'src/data/aion-core/chapters.json';
+const chapters = readChapters(chaptersPath);
+const contentPath = 'src/data/aion-core/chapter-content.json';
+const contents = readChapters(contentPath);
+
 for (let chapterNumber = 1; chapterNumber <= 14; chapterNumber += 1) {
-  if (!sceneRegistry.includes(`ch${chapterNumber}:`)) {
-    violations.push(`src/app/visualization/chapterScenes.ts (missing ch${chapterNumber} scene registration)`);
+  const id = `ch${chapterNumber}`;
+  if (!chapters.some((chapter) => chapter.id === id && chapter.order === chapterNumber)) {
+    violations.push(`${chaptersPath} (missing ${id})`);
+  }
+  if (!contents.find((chapter) => chapter.id === id)?.steps?.length) {
+    violations.push(`${contentPath} (missing the steps of ${id})`);
+  }
+  const scene = registry.match(new RegExp(`\\b${id}: \\(\\) => import\\('\\./(.+)'\\)`))?.[1];
+  if (!scene) violations.push(`${registryPath} (missing ${id} scene registration)`);
+  else if (!fs.existsSync(path.join(repoRoot, 'src/app/guided', `${scene}.ts`))) {
+    violations.push(`src/app/guided/${scene}.ts (missing, scene of ${id})`);
   }
 }
 

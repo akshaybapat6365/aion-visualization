@@ -1,0 +1,465 @@
+/* The star chart of the ideas. */
+
+.ideas-scene {
+  position: absolute;
+  inset: 0;
+  color: #f4f0e8;
+  font-family: var(--font-ui);
+}
+
+.ideas-scene__summary {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ideas-scene__window {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  overflow: clip;
+  background: #000;
+}
+
+.ideas-scene__window.is-free {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ideas-scene__window.is-pulled,
+.ideas-scene__window.is-pulled a {
+  cursor: grabbing;
+}
+
+.ideas-scene__sheet {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.is-free .ideas-scene__sheet {
+  will-change: transform;
+}
+
+.ideas-scene__sheet > canvas {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* ---------- the paper and the figures ---------- */
+
+.ideas-scene__ground,
+.ideas-scene__figure {
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+
+.ideas-scene__ground.is-drawn {
+  opacity: 1;
+}
+
+.ideas-scene__figure.is-drawn {
+  opacity: 0.6;
+}
+
+.ideas-scene__figure.is-drawn.is-lit {
+  opacity: 0.95;
+}
+
+.ideas-scene__figure.is-drawn.is-quiet {
+  opacity: 0.27;
+}
+
+.ideas-scene__planet {
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+}
+
+/* ---------- lines ---------- */
+
+.ideas-scene__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.ideas-scene__lines path {
+  fill: none;
+}
+
+.ideas-scene__web {
+  stroke: #cfc8ba;
+  stroke-width: 0.9;
+  opacity: 0;
+  transition: opacity 500ms ease 200ms;
+}
+
+.is-ready .ideas-scene__web {
+  opacity: 0.62;
+}
+
+.is-ready .ideas-scene__web.is-lit {
+  opacity: 0.8;
+}
+
+.is-ready .ideas-scene__web.is-quiet {
+  opacity: 0.2;
+}
+
+.ideas-scene[data-state='chosen'] .ideas-scene__web.is-lit {
+  opacity: 0.4;
+}
+
+.ideas-scene__group {
+  fill: #cfc8ba;
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: 0.035em;
+  text-anchor: middle;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: fill 300ms ease, opacity 300ms ease;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ideas-scene__group.is-quiet {
+  fill: #a7a29a;
+}
+
+.ideas-scene__group:hover,
+.ideas-scene__group.is-lit {
+  fill: #ffe39c;
+}
+
+.ideas-scene__group.is-under {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The name under the flower stands inside the sky; it makes room for the words. */
+.ideas-scene[data-state='chosen'] .ideas-scene__group[data-group='whole'] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ideas-scene__step,
+.ideas-scene__leap {
+  stroke: #d4af37;
+  stroke-width: 1;
+  opacity: 0.85;
+}
+
+.ideas-scene__leap {
+  stroke-dasharray: 1.5 5;
+  stroke-linecap: round;
+}
+
+.ideas-scene__thread {
+  stroke: #d4af37;
+  stroke-width: 1.9;
+  stroke-dasharray: 1 1;
+  animation: ideas-thread 800ms cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+
+@keyframes ideas-thread {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---------- stars ---------- */
+
+.ideas-scene__star {
+  position: absolute;
+  display: block;
+  width: 32px;
+  height: 32px;
+  margin: -16px 0 0 -16px;
+  border-radius: 50%;
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+.is-free .ideas-scene__star {
+  width: 42px;
+  height: 42px;
+  margin: -21px 0 0 -21px;
+}
+
+.ideas-scene__glyph {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  overflow: visible;
+  pointer-events: none;
+  transition: transform 260ms cubic-bezier(0.2, 0.8, 0.3, 1.2), opacity 350ms ease;
+  animation: ideas-rise 600ms ease var(--wait) backwards;
+}
+
+/* The brighter stars twinkle. */
+.ideas-scene__star:is([data-size='1'], [data-size='2']) .ideas-scene__glyph {
+  animation:
+    ideas-rise 600ms ease var(--wait) backwards,
+    ideas-twinkle var(--beat) ease-in-out calc(var(--wait) + 1s) infinite;
+}
+
+.ideas-scene__dark {
+  fill: #000;
+}
+
+.ideas-scene__rays {
+  fill: #f4f0e8;
+  transition: fill 200ms ease;
+}
+
+@keyframes ideas-rise {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+
+@keyframes ideas-twinkle {
+  0%,
+  100% {
+    scale: 1;
+  }
+
+  44% {
+    scale: 0.86;
+  }
+
+  52% {
+    scale: 1.07;
+  }
+}
+
+.ideas-scene__name {
+  position: absolute;
+  margin: 50% 0 0 50%;
+  color: #f4f0e8;
+  font-weight: 500;
+  line-height: 1.22;
+  white-space: pre;
+  opacity: 0;
+  text-shadow:
+    1px 0 #000,
+    -1px 0 #000,
+    0 1px #000,
+    0 -1px #000,
+    2px 0 #000,
+    -2px 0 #000,
+    0 2px #000,
+    0 -2px #000,
+    1.5px 1.5px #000,
+    -1.5px 1.5px #000,
+    1.5px -1.5px #000,
+    -1.5px -1.5px #000;
+  transition: opacity 300ms ease, color 200ms ease;
+}
+
+.ideas-scene__name[data-hang='start'] {
+  transform: translate(0, -50%);
+}
+
+.ideas-scene__name[data-hang='end'] {
+  text-align: right;
+  transform: translate(-100%, -50%);
+}
+
+.ideas-scene__name[data-hang='middle'] {
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+.is-named .ideas-scene__name {
+  opacity: 1;
+}
+
+/* When the sky opens, every name follows its star. */
+.ideas-scene:not(.is-ready) .ideas-scene__name {
+  transition-delay: calc(var(--wait) + 0.3s);
+}
+
+.ideas-scene__star.is-met .ideas-scene__rays {
+  stroke: #d4af37;
+  stroke-width: 1.4;
+}
+
+.ideas-scene__star.is-quiet .ideas-scene__glyph {
+  opacity: 0.42;
+}
+
+.ideas-scene__star.is-quiet .ideas-scene__name {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ideas-scene__star.is-near .ideas-scene__name {
+  font-weight: 600;
+}
+
+.ideas-scene__star.is-out > * {
+  visibility: hidden;
+}
+
+/* The names of the open idea stand on clear paper, like the words at the threads. */
+.ideas-scene__star:is(.is-chosen, .is-near) .ideas-scene__name {
+  background: #000;
+  box-shadow: 0 0 0 2px #000;
+}
+
+/* A neighbour at the edge of a small window: its name ends the words at the thread. */
+.ideas-scene__star.is-beyond .ideas-scene__name {
+  opacity: 0;
+}
+
+.ideas-scene__star.is-chosen {
+  z-index: 1;
+}
+
+.ideas-scene__star.is-chosen .ideas-scene__glyph {
+  transform: scale(1.35);
+}
+
+.ideas-scene__star.is-chosen .ideas-scene__rays {
+  fill: #d4af37;
+  stroke: none;
+}
+
+.ideas-scene__star.is-chosen .ideas-scene__name {
+  color: #d4af37;
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.ideas-scene__star:focus-visible {
+  outline: 2px solid #ffe39c;
+  outline-offset: 0;
+}
+
+.ideas-scene__star:is(:hover, :focus-visible) {
+  z-index: 3;
+}
+
+.ideas-scene__star:focus-visible .ideas-scene__glyph,
+.ideas-scene__star:focus-visible .ideas-scene__name {
+  opacity: 1;
+}
+
+.ideas-scene__star:focus-visible .ideas-scene__name {
+  color: #ffe39c;
+  background: #000;
+}
+
+@media (hover: hover) {
+  .ideas-scene__star:not(.is-chosen):hover .ideas-scene__glyph,
+  .ideas-scene__star.is-hinted .ideas-scene__glyph {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+
+  .ideas-scene__star:not(.is-chosen):hover .ideas-scene__rays,
+  .ideas-scene__star.is-hinted .ideas-scene__rays {
+    fill: #ffe39c;
+  }
+
+  .ideas-scene__star:not(.is-chosen):hover .ideas-scene__name {
+    color: #ffe39c;
+    opacity: 1;
+  }
+
+  .ideas-scene__star.is-hinted .ideas-scene__name,
+  .ideas-scene__word.is-hinted,
+  .ideas-scene__word.is-hinted .ideas-scene__far {
+    color: #ffe39c;
+  }
+
+  .ideas-scene__thread.is-hinted {
+    stroke: #ffe39c;
+    stroke-width: 3;
+  }
+
+  .ideas-scene__star.is-quiet:hover .ideas-scene__name {
+    background: #000;
+  }
+}
+
+/* ---------- the words at the threads ---------- */
+
+.ideas-scene__words {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.ideas-scene__word {
+  position: absolute;
+  padding: 1px 3px;
+  background: #000;
+  color: #cfc8ba;
+  font-weight: 500;
+  line-height: 1.22;
+  text-align: center;
+  text-decoration: none;
+  white-space: pre;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  animation: ideas-word 420ms ease 420ms backwards;
+}
+
+.ideas-scene__far {
+  color: #f4f0e8;
+  font-weight: 600;
+}
+
+.ideas-scene__word:hover {
+  color: #ffe39c;
+}
+
+@keyframes ideas-word {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- rest ---------- */
+
+.is-away .ideas-scene__glyph {
+  animation-play-state: paused;
+}
+
+.ideas-scene.is-still *,
+.ideas-scene.is-still {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ideas-scene * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

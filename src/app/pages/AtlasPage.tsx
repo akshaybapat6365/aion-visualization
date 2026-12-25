@@ -1,264 +1,177 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useLocation, useNavigate, useNavigationType } from 'react-router';
 
-import AtlasConstellation from '../components/AtlasConstellation';
-import ChapterSigil from '../components/ChapterSigil';
-import {
-  getChapterRoute,
-  getChapters,
-  getConcepts,
-  getConceptsForChapter,
-  getLearningObjectsForChapter,
-  getRelationships,
-  getSymbols,
-} from '../data/aionData';
-import type { ChapterRecord } from '../types';
+import IdeaChart from '../components/ideas/IdeaChart';
+import type { ChartHandle } from '../components/ideas/IdeaChart';
+import IdeaIndex from '../components/ideas/IdeaIndex';
+import IdeaSearch from '../components/ideas/IdeaSearch';
+import IdeaText from '../components/ideas/IdeaText';
+import type { LinkTo } from '../components/ideas/IdeaText';
+import { getIdea, getIdeaGroups } from '../data/ideas';
+import type { IdeaGroupId } from '../data/ideas';
 
-const symbolGlyphs: Record<string, string> = {
-  fish: 'F',
-  mandala: 'M',
-  dragon: 'D',
-  sophia: 'S',
-  sword: 'L',
-  lapis: 'P',
-  cross: 'C',
-  ouroboros: 'O',
-  zodiac: 'Z',
-};
+import '../components/book.css';
+import './AtlasPage.css';
 
+/** The ideas somebody has walked through. They travel with the address, so that the back button knows them too. */
+function readWay(state: unknown, chosen: string | null): string[] {
+  const kept = (state as { way?: unknown } | null)?.way;
+  const way = Array.isArray(kept) ? kept.filter((id): id is string => typeof id === 'string' && getIdea(id) !== null).slice(-80) : [];
+  return chosen && way[way.length - 1] !== chosen ? [...way, chosen] : way;
+}
+
+const pace = (): ScrollBehavior => (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+
+/** The ideas of the book as an old star chart: every idea a star, every family of ideas a constellation. */
 export default function AtlasPage() {
-  const chapters = getChapters();
-  const concepts = getConcepts();
-  const symbols = getSymbols();
-  const relationships = getRelationships();
-  const [query, setQuery] = useState('');
-  const [selected, setSelected] = useState<ChapterRecord['id']>(chapters[0].id);
+  const { pathname, hash, state } = useLocation();
+  const navigate = useNavigate();
+  const arrived = useRef(useNavigationType());
+  const chart = useRef<ChartHandle>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const strip = useRef<HTMLDivElement>(null);
+  const words = useRef<HTMLDivElement>(null);
+  /** The next idea was picked in the text or in the list, not in the chart. */
+  const fromText = useRef(false);
 
-  const entityLabel = useMemo(() => (id: string) => (
-    concepts.find((concept) => concept.id === id)?.label
-    || symbols.find((symbol) => symbol.id === id)?.label
-    || chapters.find((chapter) => chapter.id === id)?.title
-    || id
-  ), [chapters, concepts, symbols]);
+  const idea = getIdea(hash.slice(1));
+  const chosen = idea?.id ?? null;
+  const way = useMemo(() => readWay(state, chosen), [state, chosen]);
+  /** The constellation that is lit, or on a small screen the one in the middle. */
+  const [group, setGroup] = useState<IdeaGroupId | null>(null);
 
-  const getChapterSearchText = (chapter: ChapterRecord) => {
-    const chapterConcepts = getConceptsForChapter(chapter.id);
-    const chapterSymbols = symbols.filter((symbol) => symbol.conceptIds.some((id) => chapter.keyConceptIds.includes(id)));
-    const chapterEntityIds = new Set([
-      chapter.id,
-      ...chapter.keyConceptIds,
-      ...chapter.relatedChapterIds,
-      ...chapterSymbols.map((symbol) => symbol.id),
-    ]);
-    const chapterRelationships = relationships.filter((relationship) => (
-      chapterEntityIds.has(relationship.source) || chapterEntityIds.has(relationship.target)
-    ));
-    const learningObjects = getLearningObjectsForChapter(chapter.id);
-    const relatedChapterTitles = chapter.relatedChapterIds
-      .map((id) => chapters.find((item) => item.id === id)?.title)
-      .filter(Boolean);
-
-    return [
-      chapter.order,
-      chapter.title,
-      chapter.summary,
-      chapter.cluster,
-      ...relatedChapterTitles,
-      ...chapterConcepts.flatMap((concept) => [
-        concept.label,
-        concept.definition,
-        concept.difficulty,
-        ...concept.prerequisites.map(entityLabel),
-      ]),
-      ...chapterSymbols.flatMap((symbol) => [symbol.label, symbol.motif, symbol.historicPeriod]),
-      ...chapterRelationships.flatMap((relationship) => [
-        entityLabel(relationship.source),
-        entityLabel(relationship.target),
-        relationship.relationType.replaceAll('_', ' '),
-        relationship.narrativeNotes,
-      ]),
-      ...learningObjects.flatMap((item) => [item.title, item.prompt, item.type]),
-    ].join(' ');
+  const choose = useCallback((id: string) => navigate({ hash: id }, { state: { way: [...way, id] } }), [navigate, way]);
+  const rest = useCallback(() => navigate(pathname, { state: { way } }), [navigate, pathname, way]);
+  const find = useCallback((ids: readonly string[] | null) => chart.current?.find(ids), []);
+  const hint = useCallback((id: string | null) => chart.current?.hint(id), []);
+  const linkTo: LinkTo = (id) => ({
+    to: `#${id}`,
+    state: { way: [...way, id] },
+    onClick: (event) => {
+      if (!event.metaKey && !event.ctrlKey && !event.shiftKey) fromText.current = true;
+    },
+  });
+  /** Closes the idea; its star keeps the keyboard. */
+  const close = useCallback(() => {
+    rest();
+    if (chosen) chart.current?.focus(chosen);
+  }, [rest, chosen]);
+  const light = (id: IdeaGroupId | null): void => {
+    setGroup(id);
+    if (chosen) rest();
+    chart.current?.light(id);
   };
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return chapters;
-    return chapters.filter((chapter) => getChapterSearchText(chapter).toLowerCase().includes(q));
-  }, [chapters, query]);
-
-  const hasNoSearchMatches = query.trim().length > 0 && filtered.length === 0;
-
+  /* Whoever comes from another page starts at the top. */
   useEffect(() => {
-    if (hasNoSearchMatches || filtered.some((chapter) => chapter.id === selected)) return;
-    setSelected(filtered[0].id);
-  }, [filtered, hasNoSearchMatches, selected]);
+    if (arrived.current !== 'POP') window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, []);
 
-  const selectedChapter = chapters.find((chapter) => chapter.id === selected) || chapters[0];
-  const active = hasNoSearchMatches
-    ? null
-    : filtered.find((chapter) => chapter.id === selected) || (query.trim() ? filtered[0] : null) || selectedChapter;
-  const detailChapter = active || selectedChapter;
-  const activeConcepts = active ? getConceptsForChapter(active.id) : [];
-  const linkedSymbols = active ? symbols.filter((symbol) => symbol.conceptIds.some((id) => active.keyConceptIds.includes(id))) : [];
-  const relationshipEntityIds = new Set([
-    ...(active ? [active.id] : []),
-    ...(active?.keyConceptIds || []),
-    ...linkedSymbols.map((symbol) => symbol.id),
-  ]);
-  const linkedRelationships = relationships
-    .filter((rel) => relationshipEntityIds.has(rel.source) || relationshipEntityIds.has(rel.target))
-    .sort((a, b) => b.weight - a.weight)
-    .slice(0, 4);
-  const chapterResultText = `${filtered.length} chapter${filtered.length === 1 ? '' : 's'} in view`;
+  /* A choice in the text brings back the chart, and the reading goes on at the new name. */
+  useEffect(() => {
+    if (!fromText.current) return;
+    fromText.current = false;
+    const [picture, text] = [stage.current?.getBoundingClientRect(), words.current?.getBoundingClientRect()];
+    if (!picture || !text) return;
+    const header = Number.parseFloat(getComputedStyle(stage.current as HTMLElement).scrollMarginTop) || 0;
+    const beside = text.right <= picture.left + 1;
+    const top = beside ? text.top - header * 1.5 : picture.top - header;
+    if (top < 0 || picture.top > window.innerHeight * 0.5) {
+      window.scrollTo({ top: Math.max(0, window.scrollY + top), left: 0, behavior: pace() });
+    }
+    words.current?.querySelector('h2')?.focus({ preventScroll: true });
+  }, [chosen]);
+
+  /* Escape leads back to the whole sky, wherever the keyboard is on this page. */
+  useEffect(() => {
+    if (!chosen) return undefined;
+    const leave = (event: KeyboardEvent): void => {
+      const { target } = event;
+      if (event.key !== 'Escape' || event.defaultPrevented || target instanceof HTMLInputElement) return;
+      if (target === document.body || (target instanceof Element && target.closest('.ideas'))) close();
+    };
+    window.addEventListener('keydown', leave);
+    return () => window.removeEventListener('keydown', leave);
+  }, [chosen, close]);
+
+  /* The button of the constellation in the middle stays in sight. */
+  const current = idea?.group ?? group;
+  useEffect(() => {
+    const row = strip.current;
+    const button = row?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (row && button && typeof row.scrollTo === 'function') row.scrollTo({ left: button.offsetLeft - (row.clientWidth - button.offsetWidth) / 2, behavior: pace() });
+  }, [current]);
 
   return (
-    <div className="page">
-      <section className="atlas-hero section-band" aria-labelledby="atlas-title">
-        <div className="atlas-hero__copy">
-          <p className="eyebrow">Atlas</p>
-          <h1 id="atlas-title">Aion as a living field</h1>
-          <p className="lede">Search or select a chapter; the constellation redraws its concepts, symbols, and relations.</p>
-          <div className="atlas-hero__metrics" aria-label="Atlas inventory">
-            <span>
-              <strong>{chapters.length}</strong>
-              <em>Chapters</em>
-            </span>
-            <span>
-              <strong>{concepts.length}</strong>
-              <em>Concepts</em>
-            </span>
-            <span>
-              <strong>{symbols.length}</strong>
-              <em>Symbols</em>
-            </span>
+    <div className="book ideas" data-open={chosen ?? undefined}>
+      <section className="ideas__top" aria-labelledby="ideas-title">
+        <header className="ideas__head">
+          <h1 id="ideas-title">Ideas</h1>
+          <IdeaSearch onFind={find} onChoose={choose} />
+        </header>
+
+        <div className="ideas__stage" ref={stage}>
+          <div className="ideas__chips" ref={strip} role="group" aria-label="Constellations">
+            {getIdeaGroups().map(({ id, name }) => (
+              <button type="button" key={id} aria-pressed={id === current} onClick={() => light(id)}>
+                {name}
+              </button>
+            ))}
           </div>
+          <IdeaChart
+            ref={chart}
+            way={way}
+            chosen={chosen}
+            lit={group}
+            onChoose={choose}
+            onRest={() => (chosen ? rest() : light(null))}
+            onGroup={(id, how) => (how === 'pulled' ? setGroup(id) : light(id === group ? null : id))}
+          />
         </div>
 
-        <div className="atlas-layout atlas-layout--hero">
-          <section className="atlas-map" aria-labelledby="atlas-map-title">
-            <AtlasConstellation
-              active={active}
-              activeConcepts={activeConcepts}
-              filteredChapters={filtered}
-              linkedRelationships={linkedRelationships}
-              linkedSymbols={linkedSymbols}
-              entityLabel={entityLabel}
-              onSelectChapter={setSelected}
-              controls={(
-                <div className="atlas-map__controls">
-                  <div>
-                    <p className="eyebrow">Field Filter</p>
-                    <h2 id="atlas-map-title">Concept Field</h2>
-                  </div>
-                  <div className="atlas-map__search">
-                    <label htmlFor="atlas-search">Search Atlas Field</label>
-                    <input
-                      id="atlas-search"
-                      name="atlas-search"
-                      type="search"
-                      autoComplete="off"
-                      value={query}
-                      onChange={(event) => setQuery(event.target.value)}
-                      aria-describedby="atlas-search-status"
-                      placeholder="shadow, fish, quaternity…"
-                    />
-                  </div>
-                  <output id="atlas-search-status" role="status" aria-live="polite">{chapterResultText}</output>
-                </div>
-              )}
-            />
-          </section>
-
-          <aside id="atlas-selected-detail" className="atlas-detail" aria-label="Selected atlas chapter" aria-live="polite">
-            {hasNoSearchMatches ? (
-              <div className="atlas-detail__empty">
-                <p className="eyebrow">No Match</p>
-                <h2>Nothing in the field</h2>
-                <p>Try a chapter, concept, symbol, relation, or learning prompt such as shadow, fish, coniunctio, or mandala.</p>
-                <button className="button button--primary" type="button" onClick={() => setQuery('')}>
-                  Clear Search
-                </button>
-              </div>
-            ) : (
-              <>
-                <ChapterSigil chapter={detailChapter} compact />
-                <div className="atlas-detail__meta" aria-label="Selected chapter field counts">
-                  <span>
-                    <strong>{String(detailChapter.order).padStart(2, '0')}</strong>
-                    <em>Chapter</em>
-                  </span>
-                  <span>
-                    <strong>{activeConcepts.length}</strong>
-                    <em>Concepts</em>
-                  </span>
-                  <span>
-                    <strong>{linkedSymbols.length}</strong>
-                    <em>Symbols</em>
-                  </span>
-                </div>
-                <p className="eyebrow">Chapter {detailChapter.order}</p>
-                <h2>{detailChapter.title}</h2>
-                <p>{detailChapter.summary}</p>
-                <div className="chip-row">
-                  {activeConcepts.map((concept) => (
-                    <button key={concept.id} type="button" onClick={() => setQuery(concept.label)} aria-label={`Filter Atlas by ${concept.label}`}>
-                      {concept.label}
+        <div className="ideas__words" ref={words}>
+          <p className="sr-only" role="status">
+            {idea ? `${idea.name}. ${idea.short}` : ''}
+          </p>
+          {idea ? (
+            <IdeaText key={idea.id} idea={idea} linkTo={linkTo} onHint={hint} onClose={close} />
+          ) : (
+            <div className="ideas__rest">
+              <p className="book__note">Every star is an idea from the book, and the larger it is, the more depends on it. Touch one and read along its gold threads.</p>
+              <button
+                type="button"
+                className="ideas__start"
+                onClick={() => {
+                  fromText.current = true;
+                  choose('self');
+                }}
+              >
+                Start with the brightest star
+              </button>
+              <ul className="ideas__groups" aria-label="Constellations and what they are about">
+                {getIdeaGroups().map(({ id, name, sentence }) => (
+                  <li key={id} className={id === (group ?? 'whole') ? 'is-here' : undefined}>
+                    <button type="button" aria-pressed={id === group} onClick={() => light(id === group ? null : id)}>
+                      {name}
                     </button>
-                  ))}
-                </div>
-                <div className="atlas-detail__section">
-                  <h3>Symbols</h3>
-                  {linkedSymbols.length > 0 ? (
-                    <div className="atlas-symbol-strip">
-                      {linkedSymbols.map((symbol) => (
-                        <button key={symbol.id} type="button" onClick={() => setQuery(symbol.label)} aria-label={`Filter Atlas by ${symbol.label}`}>
-                          <span aria-hidden="true">{symbolGlyphs[symbol.id] || symbol.label[0]}</span>
-                          <strong>{symbol.label}</strong>
-                          <em>{symbol.historicPeriod}</em>
-                        </button>
-                      ))}
-                    </div>
-                  ) : (
-                    <p>No direct symbol links yet.</p>
-                  )}
-                </div>
-                <div className="atlas-detail__section">
-                  <h3>Relations</h3>
-                  {linkedRelationships.length > 0 ? (
-                    <div className="relation-stack">
-                      {linkedRelationships.map((rel) => (
-                        <span key={rel.id}>
-                          {entityLabel(rel.source)} <em>{rel.relationType.replaceAll('_', ' ')}</em> {entityLabel(rel.target)}
-                        </span>
-                      ))}
-                    </div>
-                  ) : (
-                    <p>Direct relationships are still being curated for this chapter.</p>
-                  )}
-                </div>
-                <Link className="button button--primary" to={getChapterRoute(detailChapter.id)}>
-                  Open chapter
-                </Link>
-              </>
-            )}
-          </aside>
+                    <p>{sentence}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {way.length > 1 && (
+            <p className="ideas__way">
+              Your gold line joins {new Set(way).size} ideas.{' '}
+              <button type="button" onClick={() => navigate({ hash }, { replace: true, state: { way: chosen ? [chosen] : [] } })}>
+                Begin a new one
+              </button>
+            </p>
+          )}
         </div>
       </section>
 
-      <section className="section-band">
-        <div className="section-heading">
-          <p className="eyebrow">Concept index</p>
-          <h2>{concepts.length} canonical terms</h2>
-        </div>
-        <div className="concept-cloud">
-          {concepts.map((concept) => (
-            <button key={concept.id} type="button" onClick={() => setQuery(concept.label)} aria-label={`Filter Atlas by ${concept.label}`}>
-              {concept.label}
-            </button>
-          ))}
-        </div>
-      </section>
+      <IdeaIndex chosen={chosen} linkTo={linkTo} />
     </div>
   );
 }

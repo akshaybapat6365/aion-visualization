@@ -1,118 +1,44 @@
-# Aion Visualization
+# Aion
 
-An interactive visualization of Carl Jung's *Aion: Researches into the Phenomenology of the Self*.
+C. G. Jung’s *Aion: Researches into the Phenomenology of the Self* as a picture book you can touch. Each of its fourteen chapters opens with an engraving that moves when you take hold of it. The steps beside it say in plain words what Jung means and name the numbered paragraphs of the book they rest on.
 
-**Live**: [akshaybapat6365.github.io/aion-visualization](https://akshaybapat6365.github.io/aion-visualization/)
+**[Open the site](https://aion-jung.vercel.app)**
 
-## Overview
+![The lion-headed god Aion, wound about by a snake, inside the wheel of the zodiac](public/share.jpg)
 
-Experience Jung's masterwork through interactive visualizations and a clean, minimalist design. Navigate through 14 chapters exploring the depths of analytical psychology with 6 unique interactive visualizations.
+## Pages
 
-## Features
+| Page | What is there |
+| --- | --- |
+| Chapters | Fourteen moving pictures with their steps, `/journey/chapter/ch1` to `ch14` |
+| Ideas | 44 ideas of the book as stars, and the lines between them |
+| Timeline | 46 events along the two Fishes |
+| Symbols | 15 medals to turn, each with two sides |
+| About | How the texts were checked, and where other scholars disagree |
 
-- **6 Interactive Visualizations** - Bringing Jung's concepts to life
-  - 🐟 Fish Symbol Timeline - 2000 years of symbolic evolution
-  - 🌑 Shadow Integration - Interactive shadow work simulation
-  - ⭐ Anima/Animus Constellation - 3D archetype relationships
-  - 🌌 Gnostic Cosmology - Navigate hierarchical realms
-  - ⚗️ Alchemical Lab - Transform elements through alchemy
-  - 🕐 Aion Clock - Visualize zodiacal ages
-- **14 Interactive Chapters** - Complete journey through Jung's work
-- **Minimalist Design** - Clean monochromatic aesthetic
-- **Fast Performance** - Optimized for quick loading
-- **Mobile Responsive** - Works on all devices
+Every step also has a page with the picture alone, for a slide or a lesson: `/plate/ch6/3` is step 3 of chapter 6.
 
-## Quick Start
+## Run it
 
 ```bash
-# Clone the repository
-git clone https://github.com/akshaybapat6365/aion-visualization.git
-cd aion-visualization
-
-# Serve locally
-python3 -m http.server 8000
+npm ci
+npm run dev        # http://localhost:3000
+npm run test:app
+npm run build      # the finished site, in dist/
 ```
 
-Visit `http://localhost:8000`
+## Where things are
 
-## Project Status (June 2025)
+| Folder | What is there |
+| --- | --- |
+| `src/data/aion-core/` | Every text: chapters, ideas, timeline, symbols, About |
+| `src/app/guided/scenes/` | The moving pictures, one folder each |
+| `src/app/pages/` | The pages |
+| `public/plates/` | Still pictures of the chapters, made by `scripts/plates/export.mjs` |
+| `tests/app/` | The tests |
 
-✅ **Working Features:**
-- Homepage with navigation to all features
-- All 6 interactive visualization demos
-- Enhanced chapter navigation (Chapters 1-14)
-- Clean, organized repository structure
-
-🚀 **Recent Updates:**
-- Fixed all navigation issues across chapters
-- Cleaned up repository (85% size reduction)
-- Updated all CSS/JS references
-- Improved GitHub Pages deployment
-
-## Key Visualizations
-
-### Standalone Demos
-Access these directly from the [Visualizations page](https://akshaybapat6365.github.io/aion-visualization/visualizations.html):
-
-1. **Fish Symbol Timeline** - WebGL timeline showing evolution from Pisces to Aquarius
-2. **Shadow Integration** - Matter.js physics simulation for shadow work
-3. **Anima/Animus Constellation** - 3D force-directed archetype relationships
-4. **Gnostic Cosmology Map** - Navigate through hierarchical spiritual realms
-5. **Alchemical Lab** - Interactive element transformation system
-6. **Aion Clock** - Visualize the 2000-year zodiacal cycle
-
-### Chapter Integrations
-Several chapters include embedded visualizations:
-- Chapter 2: Shadow Integration
-- Chapter 4: Fish Symbol Timeline
-- More integrations coming soon
-
-## Design Philosophy
-
-Monochromatic minimalism meets depth psychology. Every pixel serves meaning.
-
-## Repository Structure
-
-```
-aion-visualization/
-├── index.html              # Homepage
-├── visualizations.html     # Visualization index
-├── assets/                 # CSS & JavaScript bundles
-│   ├── css/               # Minified stylesheets
-│   └── js/                # Core JavaScript modules
-├── chapters/              # Book chapters
-│   ├── enhanced/          # Interactive chapters (1-14)
-│   └── standard/          # Basic text chapters
-├── src/                   # Source code
-│   └── visualizations/    # Interactive demos
-├── docs/                  # Documentation
-└── scripts/               # Build & utility scripts
-```
-
-## Development
-
-### Prerequisites
-- Modern web browser with ES6+ support
-- Python 3.x or any local web server
-- Git for version control
-
-### Local Development
-```bash
-# Clone the repository
-git clone https://github.com/akshaybapat6365/aion-visualization.git
-cd aion-visualization
-
-# Serve locally (Python)
-python3 -m http.server 8000
-
-# Or use Node.js
-npx http-server -p 8000
-```
-
-## Contributing
-
-See [CONTRIBUTING.md](docs/CONTRIBUTING.md) for guidelines.
+The `chapters/`, `assets/`, `js/`, `styles/` and `components/` folders belong to an earlier version. Old links to chapters lead to the new pages.
 
 ## License
 
-[MIT](LICENSE)
+The code is under the [MIT license](LICENSE). The texts explain the book in new words; they do not replace it.

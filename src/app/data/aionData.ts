@@ -1,33 +1,9 @@
 import chaptersJson from '../../data/aion-core/chapters.json';
-import conceptsJson from '../../data/aion-core/concepts.json';
-import learningObjectsJson from '../../data/aion-core/learning-objects.json';
-import relationshipsJson from '../../data/aion-core/relationships.json';
-import symbolsJson from '../../data/aion-core/symbols.json';
 
-import type {
-  ChapterId,
-  ChapterRecord,
-  ConceptRecord,
-  LearningObjectRecord,
-  RelationshipRecord,
-  SymbolRecord,
-} from '../types';
+import type { ChapterId, ChapterRecord } from '../types';
 
 const chapters = [...chaptersJson.chapters].sort((a, b) => a.order - b.order) as ChapterRecord[];
-const concepts = conceptsJson.concepts as ConceptRecord[];
-const symbols = symbolsJson.symbols as SymbolRecord[];
-const relationships = relationshipsJson.relationships as RelationshipRecord[];
-const learningObjects = learningObjectsJson.learningObjects as LearningObjectRecord[];
-
 const chapterById = new Map(chapters.map((chapter) => [chapter.id, chapter]));
-const conceptById = new Map(concepts.map((concept) => [concept.id, concept]));
-const learningObjectsByChapter = new Map<ChapterId, LearningObjectRecord[]>();
-
-for (const item of learningObjects) {
-  const list = learningObjectsByChapter.get(item.chapterId) || [];
-  list.push(item);
-  learningObjectsByChapter.set(item.chapterId, list);
-}
 
 export function normalizeChapterId(raw: string | null | undefined): ChapterId {
   const value = String(raw || '').trim().toLowerCase();
@@ -47,28 +23,22 @@ export function getChapterById(id: string | null | undefined): ChapterRecord | n
   return chapterById.get(normalizeChapterId(id)) || null;
 }
 
-export function getConcepts(): ConceptRecord[] {
-  return concepts;
+export interface BookPart {
+  title: string;
+  chapters: ChapterRecord[];
 }
 
-export function getSymbols(): SymbolRecord[] {
-  return symbols;
-}
+/** The three parts in which the fourteen chapters are told. */
+const parts: BookPart[] = (
+  [
+    ['The person', 1, 5],
+    ['The fish and the age', 6, 9],
+    ['Alchemy, Gnosis and the self', 10, 14],
+  ] as const
+).map(([title, first, last]) => ({ title, chapters: chapters.filter((chapter) => chapter.order >= first && chapter.order <= last) }));
 
-export function getRelationships(): RelationshipRecord[] {
-  return relationships;
-}
-
-export function getLearningObjectsForChapter(id: string): LearningObjectRecord[] {
-  return learningObjectsByChapter.get(normalizeChapterId(id)) || [];
-}
-
-export function getConceptsForChapter(id: string): ConceptRecord[] {
-  const chapter = getChapterById(id);
-  if (!chapter) return [];
-  return chapter.keyConceptIds
-    .map((conceptId) => conceptById.get(conceptId))
-    .filter((concept): concept is ConceptRecord => Boolean(concept));
+export function getParts(): BookPart[] {
+  return parts;
 }
 
 export function getChapterRoute(id: string): string {

@@ -38,7 +38,7 @@ Keep improving Aion Visualization as a visual-first learning atlas for Jung's *A
 
 3. Component pass
    - Polish shared components before page-specific surfaces.
-   - Prefer existing React pages, `src/app/styles.css`, canonical data, and Three scene adapters.
+   - Prefer existing React pages, the stylesheet beside each part, canonical data, and the guided scenes in `src/app/guided/scenes`.
    - Avoid overlapping write scopes when using implementation workers.
 
 4. Page pass
@@ -67,15 +67,15 @@ Keep improving Aion Visualization as a visual-first learning atlas for Jung's *A
    - Typography stack, gold/cyan/rose palette, motion curves, surface treatments, chip styles, panels, and buttons.
    - Acceptance: repeated cards/panels/chips share one visual language without generic box-shadow or purple-blue drift.
 
-3. ChapterSigil
-   - Stronger chapter identity mark that can scale from compact nav/card usage to chapter hero usage.
-   - Acceptance: sigils remain readable at compact size and do not become decorative noise.
+3. Plate
+   - One engraved picture for each chapter that can scale from compact card usage to the strip on the home page.
+   - Acceptance: plates remain readable at compact size and do not become decorative noise.
 
 4. Orbit and map controls
    - Reusable orbit semantics for Home, Chapters, Atlas, Timeline, Symbols, and About.
    - Acceptance: selected, hover, focus, and disabled states are visually distinct and keyboard-operable.
 
-5. SceneHost
+5. Guided page
    - Loading, fallback, reduced-motion, nonblank canvas, and cleanup reliability.
    - Acceptance: scene routes pass smoke tests, reduced-motion shows meaningful non-motion summaries, and no console errors appear.
 

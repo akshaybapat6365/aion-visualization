@@ -1,0 +1,571 @@
+/* The page "Ideas": the star chart, beside it the words, below it the list from A to Z. */
+
+.ideas {
+  padding-bottom: 5rem;
+}
+
+.ideas__stage {
+  position: relative;
+  scroll-margin-top: var(--guided-header);
+}
+
+.ideas__chart {
+  position: relative;
+}
+
+.ideas__sky {
+  position: absolute;
+  inset: 0;
+}
+
+.ideas__failed {
+  position: absolute;
+  inset: 40% 1.5rem auto;
+  color: var(--g-soft);
+  font: 400 1.0625rem/1.45 var(--font-ui);
+  text-align: center;
+}
+
+/* ---------- the search ---------- */
+
+.ideas__search {
+  position: relative;
+  z-index: 5;
+}
+
+.ideas__field {
+  position: relative;
+}
+
+.ideas__field svg {
+  position: absolute;
+  top: 0.875rem;
+  left: 0.9375rem;
+  fill: none;
+  stroke: var(--g-gold);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.ideas__search input {
+  width: 100%;
+  height: 3rem;
+  margin: 0;
+  padding: 0 1rem 0 2.75rem;
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  border-radius: 999px;
+  background: #000;
+  color: var(--g-ink);
+  font: 400 1.0625rem/1 var(--font-ui);
+}
+
+.ideas__search input::placeholder {
+  color: var(--g-gray);
+  opacity: 1;
+}
+
+.ideas__search input:hover,
+.ideas__search input:focus {
+  border-color: var(--g-gold-soft);
+}
+
+.ideas__results {
+  position: absolute;
+  top: calc(100% + 0.375rem);
+  right: 0;
+  left: 0;
+  margin: 0;
+  padding: 0.375rem 0;
+  border: 1px solid #7b766c;
+  background: #000;
+  list-style: none;
+}
+
+.ideas__results[hidden] {
+  display: none;
+}
+
+.ideas__results--none {
+  padding: 0.875rem 1rem;
+  color: var(--g-soft);
+  font: 400 1rem/1.4 var(--font-ui);
+}
+
+.ideas__results li {
+  display: grid;
+  gap: 0.125rem;
+  padding: 0.5625rem 1rem 0.625rem;
+  cursor: pointer;
+}
+
+.ideas__results li[aria-selected='true'] {
+  background: #1d1a12;
+  box-shadow: inset 2px 0 var(--g-gold);
+}
+
+.ideas__result-name {
+  color: var(--g-ink);
+  font: 600 1.0625rem/1.25 var(--font-ui);
+}
+
+.ideas__results li[aria-selected='true'] .ideas__result-name {
+  color: var(--g-gold-soft);
+}
+
+.ideas__result-short {
+  color: var(--g-soft);
+  font: 400 0.9375rem/1.35 var(--font-ui);
+}
+
+/* ---------- the constellations ---------- */
+
+.ideas__chips {
+  display: none;
+}
+
+.ideas__rest {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+}
+
+.ideas__start {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--g-gold);
+  color: #000;
+  font: 600 1.0625rem/1 var(--font-ui);
+  cursor: pointer;
+}
+
+.ideas__start:hover {
+  background: var(--g-gold-soft);
+}
+
+.ideas__groups {
+  display: grid;
+  gap: 0.8125rem;
+  width: 100%;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ideas__groups button {
+  margin: 0;
+  padding: 0.125rem 0;
+  border: 0;
+  background: none;
+  color: var(--g-ink);
+  font: 500 1.25rem/1.25 var(--font-display);
+  text-align: left;
+  cursor: pointer;
+}
+
+.ideas__groups button:hover,
+.ideas__groups button[aria-pressed='true'] {
+  color: var(--g-gold-soft);
+}
+
+.ideas__groups p {
+  color: var(--g-soft);
+  font: 400 1rem/1.45 var(--font-body);
+  text-wrap: pretty;
+}
+
+/* ---------- one idea ---------- */
+
+.idea__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.idea__group {
+  color: var(--g-gold);
+  font: 600 0.8125rem/1.3 var(--font-ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.idea h2 {
+  font-size: clamp(2.125rem, 1.6rem + 1.4vw, 3rem);
+}
+
+/* The name takes the keyboard after a choice in the text, but it is not a button. */
+.ideas .idea h2:focus-visible {
+  outline: none;
+}
+
+.idea__short {
+  margin-top: 0.625rem;
+  color: var(--g-ink);
+  font: 400 1.3125rem/1.35 var(--font-display);
+  text-wrap: pretty;
+}
+
+.idea__meaning,
+.idea h3 + p {
+  margin-top: 0.75rem;
+  color: var(--g-soft);
+  font: 400 1.0625rem/1.55 var(--font-body);
+  text-wrap: pretty;
+}
+
+.idea h3 {
+  margin: 1.5rem 0 0;
+  color: var(--g-ink);
+  font: 600 1rem/1.3 var(--font-ui);
+}
+
+.idea h3 + p {
+  margin-top: 0.375rem;
+}
+
+.idea__refs {
+  margin-top: 0.375rem;
+  color: var(--g-gray);
+  font: 400 0.875rem/1.45 var(--font-ui);
+}
+
+.idea__next,
+.idea__chapters {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.idea__next li {
+  border-bottom: 1px solid var(--g-hair);
+}
+
+.idea__next li:first-child {
+  border-top: 1px solid var(--g-hair);
+}
+
+.idea__next a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.375rem 0;
+  color: var(--g-soft);
+  font: 400 1.0625rem/1.35 var(--font-ui);
+  text-decoration: none;
+}
+
+.idea__next strong {
+  color: var(--g-ink);
+  font-weight: 600;
+}
+
+.ideas__star {
+  flex: none;
+  fill: var(--g-gold);
+}
+
+.idea__next a:hover,
+.idea__next a:hover strong {
+  color: var(--g-gold-soft);
+}
+
+.idea__chapters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.25rem, 1fr));
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.idea__chapters a {
+  display: grid;
+  gap: 0.5rem;
+  color: var(--g-ink);
+  font: 400 0.9375rem/1.3 var(--font-ui);
+  text-decoration: none;
+}
+
+.idea__plate {
+  display: block;
+  padding: 3px;
+  border: 1px solid #7b766c;
+}
+
+.idea__number {
+  color: var(--g-gold);
+  font-weight: 600;
+}
+
+.idea__chapters a:hover {
+  color: var(--g-gold-soft);
+}
+
+.idea__chapters a:hover .idea__plate {
+  border-color: var(--g-gold);
+}
+
+.ideas__way {
+  margin-top: 1.75rem;
+  color: var(--g-soft);
+  font: 400 1rem/1.45 var(--font-ui);
+}
+
+.ideas__way button {
+  margin: 0;
+  padding: 0.375rem 0;
+  border: 0;
+  background: none;
+  color: var(--g-ink);
+  font: 500 1rem/1.45 var(--font-ui);
+  text-decoration: underline;
+  text-decoration-color: var(--g-gold);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+}
+
+.ideas__way button:hover {
+  color: var(--g-gold-soft);
+}
+
+/* ---------- from A to Z ---------- */
+
+.ideas__index {
+  padding: 4rem var(--book-margin) 0;
+}
+
+.ideas__index h2 {
+  padding-bottom: 0.875rem;
+  border-bottom: 1px solid var(--g-gold);
+}
+
+.ideas__index ul {
+  margin: 1.75rem 0 0;
+  padding: 0;
+  columns: 3 17rem;
+  column-gap: clamp(1.5rem, 3vw, 3.5rem);
+  list-style: none;
+}
+
+.ideas__index li {
+  position: relative;
+  padding: 0 0 1.125rem 2.5rem;
+  break-inside: avoid;
+}
+
+/* The first idea of a letter carries it in the margin. */
+.ideas__index li[data-letter]::before {
+  position: absolute;
+  top: -0.1875rem;
+  left: 0;
+  color: var(--g-gold);
+  font: 500 1.75rem/1.1 var(--font-display);
+  content: attr(data-letter) / '';
+}
+
+/* The padding gives a finger 24 pixels and does not move the line. */
+.ideas__index a {
+  padding-block: 0.125rem;
+  color: var(--g-ink);
+  font: 600 1.0625rem/1.3 var(--font-ui);
+  text-decoration: none;
+}
+
+.ideas__index a:hover,
+.ideas__index a[aria-current] {
+  color: var(--g-gold-soft);
+}
+
+.ideas__index li p {
+  margin-top: 0.125rem;
+  color: var(--g-soft);
+  font: 400 1rem/1.45 var(--font-body);
+  text-wrap: pretty;
+}
+
+/* ---------- small: the sky is larger than its window ---------- */
+
+@media (max-width: 46.99rem) {
+  .ideas__head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 1.25rem;
+    position: relative;
+    z-index: 5;
+    padding: 0.875rem var(--book-margin);
+  }
+
+  .ideas__head h1 {
+    font-size: 2.5rem;
+  }
+
+  /* the results take the width of the page */
+  .ideas__search {
+    position: static;
+  }
+
+  .ideas__results {
+    top: calc(100% - 0.5rem);
+    right: var(--book-margin);
+    left: var(--book-margin);
+  }
+
+  .ideas__stage {
+    scroll-margin-top: calc(var(--guided-header) + 0.625rem);
+  }
+
+  .ideas__chips {
+    position: relative;
+    display: flex;
+    gap: 0.5rem;
+    padding: 0 var(--book-margin) 0.75rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .ideas__chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ideas__chips button {
+    flex: none;
+    height: 2.75rem;
+    margin: 0;
+    padding: 0 1rem;
+    border: 1px solid var(--g-hair);
+    border-radius: 999px;
+    background: #000;
+    color: var(--g-soft);
+    font: 500 0.9375rem/1 var(--font-ui);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .ideas__chips button[aria-pressed='true'] {
+    border-color: var(--g-gold);
+    color: var(--g-gold-soft);
+  }
+
+  .ideas__chart {
+    height: clamp(19rem, 52svh, 36rem);
+    border-block: 1px solid #7b766c;
+  }
+
+  .ideas__words {
+    padding: 1.25rem var(--book-margin) 0;
+  }
+
+  .ideas__rest {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ideas__groups {
+    order: -1;
+    margin: 0;
+  }
+
+  .ideas__groups li:not(.is-here) {
+    display: none;
+  }
+
+  .ideas__groups button {
+    font-size: 1.5rem;
+    pointer-events: none;
+  }
+}
+
+/* ---------- the whole sky, first above the words, then beside them ---------- */
+
+@media (min-width: 47rem) {
+  .ideas__top {
+    --chart: min(100vw - 1.5rem, 58rem);
+  }
+
+  .ideas__head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 24rem);
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 1.75rem var(--book-margin) 0.75rem;
+  }
+
+  .ideas__chart {
+    width: var(--chart);
+    height: var(--chart);
+    margin-inline: auto;
+  }
+
+  .ideas__words {
+    max-width: 44rem;
+    margin-inline: auto;
+    padding: 1.5rem var(--book-margin) 0;
+  }
+}
+
+@media (min-width: 47rem) and (max-width: 71.99rem) {
+  .ideas__groups {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem 2rem;
+  }
+}
+
+@media (min-width: 72rem) {
+  .ideas__top {
+    --chart: clamp(45rem, min(100svh - var(--guided-header) - 1.5rem, 61vw), 68rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--chart);
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(1.25rem, 2.5vw, 4rem);
+    padding: 0 clamp(0.75rem, 1.5vw, 3rem) 0 var(--book-margin);
+  }
+
+  .ideas__stage {
+    position: sticky;
+    top: min(var(--guided-header) + 0.75rem, 100svh - var(--chart) - 0.75rem);
+    grid-row: 1 / 3;
+    grid-column: 2;
+    align-self: start;
+    margin-block: 0.75rem;
+  }
+
+  .ideas__head {
+    display: block;
+    max-width: 32rem;
+    padding: clamp(1.25rem, 3.5svh, 3rem) 0 0;
+  }
+
+  .ideas__search {
+    margin-top: clamp(1rem, 2.5svh, 1.75rem);
+  }
+
+  .ideas__words {
+    max-width: 32rem;
+    margin: 0;
+    padding: clamp(1.125rem, 2.75svh, 2rem) 0 0;
+  }
+
+  .ideas__rest {
+    gap: 1rem;
+  }
+
+  .ideas__groups {
+    gap: 0.625rem;
+  }
+
+  .ideas__groups button {
+    font-size: 1.1875rem;
+  }
+
+  .ideas__groups p {
+    line-height: 1.4;
+  }
+}

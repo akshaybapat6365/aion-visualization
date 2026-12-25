@@ -1,0 +1,1746 @@
+{
+ "groups": [
+  {
+   "id": "person",
+   "name": "The Inner Person",
+   "sentence": "These are the parts of a person that Jung tells apart, from the small lit center to the wide dark around it."
+  },
+  {
+   "id": "whole",
+   "name": "Becoming Whole",
+   "sentence": "These ideas ask what a whole person would be, and what can go wrong on the way."
+  },
+  {
+   "id": "light",
+   "name": "Light and Dark",
+   "sentence": "Here Jung asks where evil belongs when the picture of God is purely good."
+  },
+  {
+   "id": "sky",
+   "name": "Sky and History",
+   "sentence": "These ideas tie the story of Christianity to the sign of the Fishes in the sky."
+  },
+  {
+   "id": "work",
+   "name": "The Alchemists’ Work",
+   "sentence": "Alchemists wanted to change matter, and Jung reads their reports as pictures of the soul."
+  },
+  {
+   "id": "gnosis",
+   "name": "The Gnostics’ World",
+   "sentence": "Early religious groups told stories of a hidden God, and Jung finds an early psychology in them."
+  },
+  {
+   "id": "four",
+   "name": "Figures of Four",
+   "sentence": "Jung draws the whole person in fours, first as a cross and at last as a chain that closes into a ring."
+  }
+ ],
+ "ideas": [
+  {
+   "id": "ego",
+   "name": "Ego",
+   "group": "person",
+   "short": "The center of everything you know about yourself and call I.",
+   "meaning": "The ego is the point in you that says I. Whatever you notice, remember or decide is connected with it.",
+   "inAion": "Jung starts the book here and makes the ego smaller than we think. It centers what is conscious, but it is only one part of the whole person.",
+   "chapters": [
+    1,
+    4,
+    13
+   ],
+   "paragraphs": [
+    1,
+    5,
+    9,
+    11,
+    43,
+    45,
+    296
+   ],
+   "neighbours": [
+    {
+     "id": "self",
+     "words": "is only one part of the"
+    },
+    {
+     "id": "unconscious",
+     "words": "cannot see into the"
+    },
+    {
+     "id": "inflation",
+     "words": "puffs itself up in"
+    },
+    {
+     "id": "mistaken-creator",
+     "words": "is mirrored, for Jung, in the"
+    },
+    {
+     "id": "shadow",
+     "words": "does not want to see its"
+    }
+   ]
+  },
+  {
+   "id": "unconscious",
+   "name": "Unconscious",
+   "group": "person",
+   "short": "Everything in your mind that you do not know about.",
+   "meaning": "Some of it can be remembered at will, some breaks in on its own, and some may never become conscious.",
+   "inAion": "Jung calls it the unknown inside us, and he says nobody can tell how large it is. Later he finds it pictured as a wide sea.",
+   "chapters": [
+    1,
+    10,
+    2,
+    13
+   ],
+   "paragraphs": [
+    2,
+    4,
+    11,
+    12,
+    17,
+    219,
+    298
+   ],
+   "neighbours": [
+    {
+     "id": "ego",
+     "words": "holds all that is unknown to the"
+    },
+    {
+     "id": "collective-unconscious",
+     "words": "has a deeper, shared layer, the"
+    },
+    {
+     "id": "projection",
+     "words": "is the hidden author of every"
+    },
+    {
+     "id": "symbol",
+     "words": "meets the conscious mind in the"
+    },
+    {
+     "id": "remora",
+     "words": "is the wide sea around the"
+    }
+   ]
+  },
+  {
+   "id": "collective-unconscious",
+   "name": "Collective Unconscious",
+   "group": "person",
+   "short": "The deepest layer of the mind, alike in all people.",
+   "meaning": "Some things in the unconscious come from your own life. Below them Jung assumes a layer that nobody has to learn and everybody shares.",
+   "inAion": "Jung uses this layer to explain why the inner life of all people is so similar. He says openly that it is only a hypothesis.",
+   "chapters": [
+    1,
+    2,
+    12
+   ],
+   "paragraphs": [
+    12,
+    13,
+    278
+   ],
+   "neighbours": [
+    {
+     "id": "unconscious",
+     "words": "is the deeper layer of the"
+    },
+    {
+     "id": "archetype",
+     "words": "holds the inborn pattern called"
+    },
+    {
+     "id": "serpent",
+     "words": "is pictured, for Jung, by the"
+    }
+   ]
+  },
+  {
+   "id": "archetype",
+   "name": "Archetype",
+   "group": "person",
+   "short": "An inborn pattern that shapes images, feelings and stories.",
+   "meaning": "It was there from the start and is not learned. We never meet the pattern itself, only its effects, such as the figures of dreams and myths.",
+   "inAion": "Jung meets such patterns in the shadow, the anima and the animus, and in pictures like Christ, the fish and the stone. For him an archetype is instinct in the form of a picture.",
+   "chapters": [
+    2,
+    3,
+    12,
+    5
+   ],
+   "paragraphs": [
+    13,
+    27,
+    40,
+    70,
+    278,
+    285
+   ],
+   "neighbours": [
+    {
+     "id": "collective-unconscious",
+     "words": "is a pattern of the"
+    },
+    {
+     "id": "anima",
+     "words": "appears in a man as the"
+    },
+    {
+     "id": "animus",
+     "words": "appears in a woman as the"
+    },
+    {
+     "id": "prophecy",
+     "words": "speaks, for Jung, through an old"
+    },
+    {
+     "id": "synchronicity",
+     "words": "often comes together with"
+    }
+   ]
+  },
+  {
+   "id": "shadow",
+   "name": "Shadow",
+   "group": "person",
+   "short": "The sides of yourself you would rather not see.",
+   "meaning": "The shadow is what a person refuses to know about themselves. Most of it is dark, but good qualities can be hidden there too.",
+   "inAion": "Jung says it takes moral effort to meet it, because we have to admit that it is real and ours. Later he also finds a shadow in the picture of God.",
+   "chapters": [
+    2,
+    5,
+    9,
+    14
+   ],
+   "paragraphs": [
+    13,
+    14,
+    16,
+    76,
+    183,
+    185,
+    364,
+    423
+   ],
+   "neighbours": [
+    {
+     "id": "ego",
+     "words": "is the part refused by the"
+    },
+    {
+     "id": "projection",
+     "words": "hides its stubborn traits in"
+    },
+    {
+     "id": "antichrist",
+     "words": "has a giant counterpart in the"
+    },
+    {
+     "id": "shadow-quaternio",
+     "words": "gets its own diagram, the"
+    },
+    {
+     "id": "leviathan",
+     "words": "of God appears as the monster"
+    }
+   ]
+  },
+  {
+   "id": "projection",
+   "name": "Projection",
+   "group": "person",
+   "short": "Seeing something of your own in another person or thing.",
+   "meaning": "The unconscious throws an inner trait outward, and you meet it there as if it belonged to someone else. You do not do this on purpose.",
+   "inAion": "Jung says projections cut people off, because an illusion stands where a real relation could be. He explains the alchemists’ mysterious matter in the same way.",
+   "chapters": [
+    2,
+    3,
+    11
+   ],
+   "paragraphs": [
+    16,
+    17,
+    24,
+    28,
+    242,
+    247
+   ],
+   "neighbours": [
+    {
+     "id": "unconscious",
+     "words": "is made by the"
+    },
+    {
+     "id": "shadow",
+     "words": "often hides a trait of the"
+    },
+    {
+     "id": "anima",
+     "words": "in a man often comes from the"
+    },
+    {
+     "id": "animus",
+     "words": "in a woman often comes from the"
+    },
+    {
+     "id": "first-matter",
+     "words": "explains the riddle of the"
+    }
+   ]
+  },
+  {
+   "id": "anima",
+   "name": "Anima",
+   "group": "person",
+   "short": "The inner image of the feminine in a man.",
+   "meaning": "Jung says a man carries such an image without knowing it. He first meets it in his mother and later in other women.",
+   "inAion": "Jung describes the anima as comforter and as tempter, and he ties it to the ability to feel close to others. Later writers object to his fixed roles for men and women.",
+   "chapters": [
+    3,
+    14
+   ],
+   "paragraphs": [
+    24,
+    26,
+    27,
+    33,
+    41,
+    42,
+    425
+   ],
+   "neighbours": [
+    {
+     "id": "archetype",
+     "words": "is one clear example of an"
+    },
+    {
+     "id": "projection",
+     "words": "is a man’s chief source of"
+    },
+    {
+     "id": "animus",
+     "words": "forms a divine pair with the"
+    },
+    {
+     "id": "marriage-quaternio",
+     "words": "takes one of four places in the"
+    }
+   ]
+  },
+  {
+   "id": "animus",
+   "name": "Animus",
+   "group": "person",
+   "short": "The inner image of the masculine in a woman.",
+   "meaning": "Jung says a woman carries such an image without knowing it. It takes its first shape from her father.",
+   "inAion": "Jung says the animus speaks in ready opinions, yet can also give a woman reflection and knowledge of herself. Later writers object to this fixed role too.",
+   "chapters": [
+    3,
+    14
+   ],
+   "paragraphs": [
+    27,
+    28,
+    29,
+    33,
+    41,
+    42,
+    425
+   ],
+   "neighbours": [
+    {
+     "id": "archetype",
+     "words": "is a second example of an"
+    },
+    {
+     "id": "projection",
+     "words": "is a woman’s chief source of"
+    },
+    {
+     "id": "anima",
+     "words": "is the counterpart of the"
+    },
+    {
+     "id": "marriage-quaternio",
+     "words": "takes one place in a woman’s"
+    }
+   ]
+  },
+  {
+   "id": "self",
+   "name": "Self",
+   "group": "whole",
+   "short": "The whole person, known and unknown together.",
+   "meaning": "For Jung the self is more than the I. It includes all that you know about yourself and all that you do not.",
+   "inAion": "The self is the main subject of the book. Jung follows its pictures through Christ, the fishes, the stone and the Gnostics, and says that a part always stays unknown.",
+   "chapters": [
+    1,
+    4,
+    5,
+    11,
+    14
+   ],
+   "paragraphs": [
+    1,
+    9,
+    60,
+    70,
+    117,
+    264,
+    411,
+    418
+   ],
+   "neighbours": [
+    {
+     "id": "ego",
+     "words": "includes and limits the"
+    },
+    {
+     "id": "god-image",
+     "words": "cannot be told apart from the"
+    },
+    {
+     "id": "mandala",
+     "words": "shows itself in the round"
+    },
+    {
+     "id": "christ",
+     "words": "is pictured, for Western culture, in"
+    },
+    {
+     "id": "individuation",
+     "words": "slowly becomes conscious in"
+    }
+   ]
+  },
+  {
+   "id": "inflation",
+   "name": "Inflation",
+   "group": "whole",
+   "short": "The I puffed up by something larger than itself.",
+   "meaning": "Unknown parts of the mind can reach the I and be taken for its own greatness. Then it swells like a balloon.",
+   "inAion": "Jung warns of two opposite mistakes: the I drowns in the self, or it claims the self as its own possession. He asks for a clear line between the two.",
+   "chapters": [
+    4
+   ],
+   "paragraphs": [
+    44,
+    45,
+    47
+   ],
+   "neighbours": [
+    {
+     "id": "ego",
+     "words": "is a swelling of the"
+    },
+    {
+     "id": "individuation",
+     "words": "is a danger on the way of"
+    }
+   ]
+  },
+  {
+   "id": "mandala",
+   "name": "Mandala",
+   "group": "whole",
+   "short": "A round or fourfold picture with a center.",
+   "meaning": "Such pictures appear in dreams, in drawings and in many religions. Jung reads them as pictures of order and of the whole.",
+   "inAion": "Jung reports that they come to patients mostly in times of confusion. They set an order against the chaos and point to the self.",
+   "chapters": [
+    4,
+    13,
+    10,
+    14
+   ],
+   "paragraphs": [
+    59,
+    60,
+    208,
+    304,
+    343,
+    426
+   ],
+   "neighbours": [
+    {
+     "id": "self",
+     "words": "is a picture of the"
+    },
+    {
+     "id": "god-image",
+     "words": "uses the same forms as the"
+    },
+    {
+     "id": "quaternity",
+     "words": "is often divided into a"
+    }
+   ]
+  },
+  {
+   "id": "god-image",
+   "name": "Image of God",
+   "group": "whole",
+   "short": "The picture of God in the human soul.",
+   "meaning": "This means the picture people carry in them, and not God himself. As a psychologist, Jung says, he can speak only of the picture.",
+   "inAion": "Jung says it cannot be told apart from the pictures of the self. When it changes, the person changes too, and the other way round.",
+   "chapters": [
+    4,
+    13,
+    5,
+    9
+   ],
+   "paragraphs": [
+    60,
+    80,
+    98,
+    122,
+    185,
+    303,
+    304,
+    308
+   ],
+   "neighbours": [
+    {
+     "id": "self",
+     "words": "looks, for Jung, the same as the"
+    },
+    {
+     "id": "mandala",
+     "words": "often takes the shape of a"
+    },
+    {
+     "id": "leviathan",
+     "words": "once had its opponent in"
+    },
+    {
+     "id": "original-man",
+     "words": "also appears as the Gnostic"
+    },
+    {
+     "id": "privatio-boni",
+     "words": "without any darkness leads to"
+    }
+   ]
+  },
+  {
+   "id": "completeness",
+   "name": "Completeness",
+   "group": "whole",
+   "short": "Having all sides, the dark ones included.",
+   "meaning": "Perfect means without a fault. Complete means that nothing is missing, not even the faults.",
+   "inAion": "Jung says the picture of Christ is nearly perfect, while the inborn pattern behind it is complete. He still calls the wish for perfection inborn and good for civilization.",
+   "chapters": [
+    5,
+    13
+   ],
+   "paragraphs": [
+    115,
+    123,
+    125,
+    333
+   ],
+   "neighbours": [
+    {
+     "id": "christ",
+     "words": "goes beyond the perfect image of"
+    },
+    {
+     "id": "opposites",
+     "words": "means holding together the"
+    },
+    {
+     "id": "quaternity",
+     "words": "is drawn as a"
+    }
+   ]
+  },
+  {
+   "id": "individuation",
+   "name": "Individuation",
+   "group": "whole",
+   "short": "Slowly becoming the whole person you are.",
+   "meaning": "It is a long inner work. A person gets to know the hidden sides and has to bear the opposites in them.",
+   "inAion": "Jung finds it pictured above all in the work of the alchemists. He describes it as a process in which the self slowly becomes conscious.",
+   "chapters": [
+    11,
+    5,
+    13,
+    14
+   ],
+   "paragraphs": [
+    123,
+    125,
+    257,
+    264,
+    297,
+    418
+   ],
+   "neighbours": [
+    {
+     "id": "self",
+     "words": "is the slow unfolding of the"
+    },
+    {
+     "id": "inflation",
+     "words": "goes wrong when it ends in"
+    },
+    {
+     "id": "stone",
+     "words": "was pictured by alchemists as the"
+    },
+    {
+     "id": "alchemy",
+     "words": "is the hidden theme of"
+    },
+    {
+     "id": "uroboros",
+     "words": "turns in a circle like the"
+    }
+   ]
+  },
+  {
+   "id": "symbol",
+   "name": "Symbol",
+   "group": "whole",
+   "short": "A living picture that joins what has split.",
+   "meaning": "A traffic sign has one fixed meaning. A symbol in Jung’s sense comes partly from the unconscious and means more than anyone can say.",
+   "inAion": "Jung says that opposites cannot unite on their own level and need a third thing. A symbol can be that third thing, as the fish was for early Christians.",
+   "chapters": [
+    12,
+    6
+   ],
+   "paragraphs": [
+    127,
+    270,
+    280,
+    281,
+    285
+   ],
+   "neighbours": [
+    {
+     "id": "unconscious",
+     "words": "joins the conscious mind with the"
+    },
+    {
+     "id": "doctrine",
+     "words": "is the living core of"
+    },
+    {
+     "id": "fish",
+     "words": "joins Christ and soul in the"
+    },
+    {
+     "id": "opposites",
+     "words": "is the third thing that unites"
+    }
+   ]
+  },
+  {
+   "id": "christ",
+   "name": "Christ",
+   "group": "light",
+   "short": "For Jung, the great Western picture of the whole person.",
+   "meaning": "Jung writes about the picture of Christ in the soul. He says plainly that he does not judge questions of faith.",
+   "inAion": "Jung finds in Christ a picture of the self, but one without its dark half. That half, he says, appears on its own as the Antichrist.",
+   "chapters": [
+    5,
+    6,
+    8,
+    12
+   ],
+   "paragraphs": [
+    69,
+    70,
+    74,
+    79,
+    122,
+    123,
+    145,
+    172,
+    285
+   ],
+   "neighbours": [
+    {
+     "id": "self",
+     "words": "is, for Jung, a symbol of the"
+    },
+    {
+     "id": "completeness",
+     "words": "stands for perfection more than for"
+    },
+    {
+     "id": "antichrist",
+     "words": "calls up a dark opponent, the"
+    },
+    {
+     "id": "fish",
+     "words": "was called, in early times, the"
+    },
+    {
+     "id": "stone",
+     "words": "was compared by alchemists with their"
+    }
+   ]
+  },
+  {
+   "id": "antichrist",
+   "name": "Antichrist",
+   "group": "light",
+   "short": "The enemy of Christ expected at the end of time.",
+   "meaning": "The Bible and later legends speak of him. In the legends he imitates the life of Christ in a twisted way.",
+   "inAion": "Jung takes him for the shadow of the self, the half that is missing in the picture of Christ. He connects him with the second of the two Fishes.",
+   "chapters": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "paragraphs": [
+    68,
+    76,
+    77,
+    79,
+    149,
+    153,
+    177
+   ],
+   "neighbours": [
+    {
+     "id": "shadow",
+     "words": "is, for Jung, the self’s"
+    },
+    {
+     "id": "christ",
+     "words": "is the dark half missing from"
+    },
+    {
+     "id": "two-fishes",
+     "words": "is, for Jung, one of the"
+    },
+    {
+     "id": "prophecy",
+     "words": "was given a date by"
+    },
+    {
+     "id": "enantiodromia",
+     "words": "comes, for Jung, by the law of"
+    }
+   ]
+  },
+  {
+   "id": "opposites",
+   "name": "Opposites",
+   "group": "light",
+   "short": "Pairs such as light and dark that belong together.",
+   "meaning": "Good and evil need each other, Jung says, as high needs low. Take one away and the other loses its meaning.",
+   "inAion": "Jung wants opposites to be seen and held together in one person. He adds a rule: a conflict that stays unseen inside comes back from outside as fate.",
+   "chapters": [
+    5,
+    14,
+    9
+   ],
+   "paragraphs": [
+    84,
+    98,
+    123,
+    126,
+    191,
+    390
+   ],
+   "neighbours": [
+    {
+     "id": "completeness",
+     "words": "must be held together for"
+    },
+    {
+     "id": "symbol",
+     "words": "can meet only in a"
+    },
+    {
+     "id": "privatio-boni",
+     "words": "of equal weight contradict"
+    },
+    {
+     "id": "great-conjunction",
+     "words": "meet in the sky in the"
+    },
+    {
+     "id": "serpent",
+     "words": "pull hardest of all in the"
+    }
+   ]
+  },
+  {
+   "id": "privatio-boni",
+   "name": "Evil as Missing Good",
+   "group": "light",
+   "short": "The teaching that evil is only a lack of good.",
+   "meaning": "Cold can be described as missing warmth, and in the same way several Church Fathers describe evil as missing good. The Latin name is privatio boni.",
+   "inAion": "Jung follows this teaching from Origen to Thomas Aquinas and argues against it. For the soul, he says, evil is as real as good.",
+   "chapters": [
+    5
+   ],
+   "paragraphs": [
+    74,
+    75,
+    80,
+    91,
+    94,
+    98
+   ],
+   "neighbours": [
+    {
+     "id": "god-image",
+     "words": "follows from an all-good"
+    },
+    {
+     "id": "opposites",
+     "words": "denies that good and evil are equal"
+    },
+    {
+     "id": "gnostics",
+     "words": "takes evil less seriously than the"
+    }
+   ]
+  },
+  {
+   "id": "leviathan",
+   "name": "Leviathan",
+   "group": "light",
+   "short": "The great sea monster of the Bible.",
+   "meaning": "Old Jewish legends say that God will kill it and serve it to the faithful as a meal. Christian writers saw the devil in it.",
+   "inAion": "Jung reads it as the shadow of God, his own dark side. When the legend makes two monsters out of one, he takes this as a sign that the picture of God is not complete.",
+   "chapters": [
+    9,
+    8,
+    12
+   ],
+   "paragraphs": [
+    174,
+    178,
+    181,
+    183,
+    184,
+    185,
+    285
+   ],
+   "neighbours": [
+    {
+     "id": "shadow",
+     "words": "was at first, for Jung, God’s"
+    },
+    {
+     "id": "god-image",
+     "words": "shows the dark side of the"
+    },
+    {
+     "id": "fish",
+     "words": "is the monstrous double of the"
+    },
+    {
+     "id": "serpent",
+     "words": "is called, in the Bible, a"
+    }
+   ]
+  },
+  {
+   "id": "fish",
+   "name": "Fish",
+   "group": "sky",
+   "short": "A sign for Christ, with far older roots.",
+   "meaning": "Early Christians used the fish for Christ and also for the faithful. Older stories already told of fishes that heal, that rescue and that are unclean.",
+   "inAion": "For Jung the fish rose from the unconscious and tied the figure of Christ to the soul. It carries good and evil at the same time.",
+   "chapters": [
+    8,
+    9,
+    6,
+    12
+   ],
+   "paragraphs": [
+    127,
+    145,
+    173,
+    174,
+    176,
+    183,
+    187,
+    285
+   ],
+   "neighbours": [
+    {
+     "id": "symbol",
+     "words": "became, for Jung, a living"
+    },
+    {
+     "id": "christ",
+     "words": "was an early sign for"
+    },
+    {
+     "id": "leviathan",
+     "words": "has a monstrous relative in"
+    },
+    {
+     "id": "two-fishes",
+     "words": "meets its double in the"
+    },
+    {
+     "id": "remora",
+     "words": "became, for later alchemists, the"
+    }
+   ]
+  },
+  {
+   "id": "two-fishes",
+   "name": "Two Fishes",
+   "group": "sky",
+   "short": "Pisces, the last sign of the zodiac: two fishes on a band.",
+   "meaning": "In the sky one fish stands upright and the other lies flat. A band of dim stars ties them together.",
+   "inAion": "Jung reads the upright fish as Christ and the other one as the Antichrist. He also thinks of old stories about two brothers who are enemies.",
+   "chapters": [
+    6,
+    8,
+    10
+   ],
+   "paragraphs": [
+    142,
+    147,
+    148,
+    149,
+    173,
+    177,
+    230
+   ],
+   "neighbours": [
+    {
+     "id": "antichrist",
+     "words": "stand, for Jung, for Christ and the"
+    },
+    {
+     "id": "fish",
+     "words": "were once, perhaps, a single"
+    },
+    {
+     "id": "spring-point",
+     "words": "mark the road of the"
+    },
+    {
+     "id": "age-of-the-fishes",
+     "words": "give their name to the"
+    }
+   ]
+  },
+  {
+   "id": "spring-point",
+   "name": "Spring Point",
+   "group": "sky",
+   "short": "The place of the sun when spring begins.",
+   "meaning": "On the first day of spring the sun stands before certain stars. Over the centuries this place slowly moves on through the zodiac.",
+   "inAion": "Jung follows it along the two Fishes like the hand of a clock. By his reckoning it entered the first fish around Christ’s birth and reached the second around the Reformation.",
+   "chapters": [
+    6,
+    7
+   ],
+   "paragraphs": [
+    136,
+    148,
+    149,
+    156
+   ],
+   "neighbours": [
+    {
+     "id": "two-fishes",
+     "words": "moves slowly along the"
+    },
+    {
+     "id": "age-of-the-fishes",
+     "words": "opened, around Christ’s birth, the"
+    }
+   ]
+  },
+  {
+   "id": "age-of-the-fishes",
+   "name": "Age of the Fishes",
+   "group": "sky",
+   "short": "The roughly two thousand years that began around Christ’s birth.",
+   "meaning": "An age lasts as long as the spring point stays in one sign. For the Fishes that makes about two thousand years.",
+   "inAion": "Jung lays this age beside the story of Christianity and finds that the two fit. He says openly that nobody can prove a link.",
+   "chapters": [
+    6,
+    7,
+    8
+   ],
+   "paragraphs": [
+    148,
+    149,
+    150,
+    172
+   ],
+   "neighbours": [
+    {
+     "id": "two-fishes",
+     "words": "is named after the"
+    },
+    {
+     "id": "spring-point",
+     "words": "is measured by the"
+    },
+    {
+     "id": "great-conjunction",
+     "words": "begins soon after a"
+    },
+    {
+     "id": "synchronicity",
+     "words": "fits history, for Jung, through"
+    },
+    {
+     "id": "enantiodromia",
+     "words": "turns into its opposite through"
+    }
+   ]
+  },
+  {
+   "id": "great-conjunction",
+   "name": "Great Conjunction",
+   "group": "sky",
+   "short": "A close meeting of Jupiter and Saturn in the sky.",
+   "meaning": "Seen from the earth, the two planets pass close to each other. Old astrologers expected new religions and great changes from such meetings.",
+   "inAion": "Jung points to the triple meeting in the Fishes in 7 B.C., near the birth of Christ. He reads it as a union of extreme opposites.",
+   "chapters": [
+    6,
+    8,
+    7
+   ],
+   "paragraphs": [
+    128,
+    130,
+    153,
+    172
+   ],
+   "neighbours": [
+    {
+     "id": "opposites",
+     "words": "is, for Jung, a union of"
+    },
+    {
+     "id": "age-of-the-fishes",
+     "words": "stands at the start of the"
+    },
+    {
+     "id": "prophecy",
+     "words": "was the raw material of"
+    }
+   ]
+  },
+  {
+   "id": "synchronicity",
+   "name": "Synchronicity",
+   "group": "sky",
+   "short": "Two events that fit in meaning, without one causing the other.",
+   "meaning": "You think of an old friend, and at that moment a letter from them arrives. No cause connects the two, yet they seem to belong together.",
+   "inAion": "Jung uses the idea to lay sky and history side by side without saying that stars cause anything. Such coincidences, he says, often appear when an archetype is at work.",
+   "chapters": [
+    6,
+    11,
+    14
+   ],
+   "paragraphs": [
+    148,
+    257,
+    409
+   ],
+   "neighbours": [
+    {
+     "id": "archetype",
+     "words": "is often found near an active"
+    },
+    {
+     "id": "age-of-the-fishes",
+     "words": "joins, for Jung, Christ’s story with the"
+    }
+   ]
+  },
+  {
+   "id": "enantiodromia",
+   "name": "Enantiodromia",
+   "group": "sky",
+   "short": "A long one-sided movement turns into its opposite.",
+   "meaning": "The Greek word means running the other way. Pull a swing far to one side, and it comes back just as far.",
+   "inAion": "Jung sees this turn begin in the middle of the age of the Fishes. The upward striving of the Middle Ages gives way to a broad turn toward the world.",
+   "chapters": [
+    6,
+    7,
+    5,
+    14
+   ],
+   "paragraphs": [
+    77,
+    149,
+    150,
+    160,
+    410
+   ],
+   "neighbours": [
+    {
+     "id": "antichrist",
+     "words": "brings, in Jung’s reading, the"
+    },
+    {
+     "id": "age-of-the-fishes",
+     "words": "begins midway through the"
+    },
+    {
+     "id": "prophecy",
+     "words": "was foretold in astrological"
+    },
+    {
+     "id": "uroboros",
+     "words": "closes the ring of the"
+    }
+   ]
+  },
+  {
+   "id": "prophecy",
+   "name": "Prophecy",
+   "group": "sky",
+   "short": "A forecast of great events, often read from the stars.",
+   "meaning": "Monks and astrologers reckoned when the Antichrist would come and when a new age would begin.",
+   "inAion": "Jung studies Joachim of Flora, Pierre d’Ailly and Nostradamus. He asks which inner movement of their time spoke through them.",
+   "chapters": [
+    7,
+    6
+   ],
+   "paragraphs": [
+    133,
+    137,
+    153,
+    155,
+    156,
+    160
+   ],
+   "neighbours": [
+    {
+     "id": "archetype",
+     "words": "gives a date to an old"
+    },
+    {
+     "id": "antichrist",
+     "words": "set a date for the"
+    },
+    {
+     "id": "great-conjunction",
+     "words": "often counts from a"
+    },
+    {
+     "id": "enantiodromia",
+     "words": "announced, in Jung’s reading, an"
+    }
+   ]
+  },
+  {
+   "id": "alchemy",
+   "name": "Alchemy",
+   "group": "work",
+   "short": "An old art that sought to turn base matter into gold.",
+   "meaning": "Alchemists heated, dissolved and joined substances for many centuries. They wrote about it in riddles full of fishes, stones, serpents and kings.",
+   "inAion": "Jung reads these riddles as pictures from the unconscious. He places alchemy between the ancient Gnostics and modern science.",
+   "chapters": [
+    10,
+    11,
+    12
+   ],
+   "paragraphs": [
+    193,
+    194,
+    219,
+    240,
+    249,
+    251,
+    267,
+    278
+   ],
+   "neighbours": [
+    {
+     "id": "individuation",
+     "words": "unknowingly pictures the path of"
+    },
+    {
+     "id": "first-matter",
+     "words": "begins with the search for the"
+    },
+    {
+     "id": "stone",
+     "words": "hopes to make the"
+    },
+    {
+     "id": "doctrine",
+     "words": "depends on the right"
+    },
+    {
+     "id": "gnostics",
+     "words": "carries on the work of the"
+    }
+   ]
+  },
+  {
+   "id": "first-matter",
+   "name": "First Matter",
+   "group": "work",
+   "short": "The unknown substance with which the alchemists’ work begins.",
+   "meaning": "Every alchemist had to find it first. The books gave it so many names that nobody could be sure what it was.",
+   "inAion": "Jung explains the riddle by projection: the alchemists met their own unknown soul in the unknown matter. That is why it stayed a mystery.",
+   "chapters": [
+    11,
+    10,
+    14
+   ],
+   "paragraphs": [
+    194,
+    240,
+    242,
+    247,
+    375,
+    376
+   ],
+   "neighbours": [
+    {
+     "id": "projection",
+     "words": "owes its mystery to"
+    },
+    {
+     "id": "alchemy",
+     "words": "is the unknown starting point of"
+    },
+    {
+     "id": "stone",
+     "words": "must be turned into the"
+    },
+    {
+     "id": "rotundum",
+     "words": "was also thought round, a"
+    }
+   ]
+  },
+  {
+   "id": "stone",
+   "name": "Stone",
+   "group": "work",
+   "short": "The wonderful stone that the alchemists wanted to make.",
+   "meaning": "It was the goal of the whole work and was also called the elixir of life. At the same time it was called a thing of no value.",
+   "inAion": "Alchemists set the stone beside Christ, and Jung takes it for a picture of the self. It joins opposites, he says, but the seam stays visible.",
+   "chapters": [
+    11,
+    14,
+    10,
+    5,
+    4
+   ],
+   "paragraphs": [
+    57,
+    122,
+    194,
+    264,
+    388,
+    390
+   ],
+   "neighbours": [
+    {
+     "id": "individuation",
+     "words": "stands, for Jung, for"
+    },
+    {
+     "id": "christ",
+     "words": "was set beside"
+    },
+    {
+     "id": "alchemy",
+     "words": "is the goal of"
+    },
+    {
+     "id": "first-matter",
+     "words": "is also a name for the"
+    },
+    {
+     "id": "rotundum",
+     "words": "is made out of the"
+    }
+   ]
+  },
+  {
+   "id": "remora",
+   "name": "Remora",
+   "group": "work",
+   "short": "A tiny fish said to hold great ships still.",
+   "meaning": "This small fish sucks itself fast to ships. Old writers believed that it could stop them in the middle of the sea.",
+   "inAion": "Jung takes it for a picture of the self: tiny in the wide unconscious, yet stronger than the proudest ship. The alchemists catch it with a special magnet.",
+   "chapters": [
+    10,
+    11
+   ],
+   "paragraphs": [
+    217,
+    218,
+    219,
+    223,
+    239
+   ],
+   "neighbours": [
+    {
+     "id": "unconscious",
+     "words": "swims, for Jung, in the sea of the"
+    },
+    {
+     "id": "fish",
+     "words": "is the smallest and strongest"
+    },
+    {
+     "id": "magnet",
+     "words": "is drawn up by the"
+    }
+   ]
+  },
+  {
+   "id": "magnet",
+   "name": "Magnet",
+   "group": "work",
+   "short": "A hidden force that draws things toward a center.",
+   "meaning": "A magnet moves iron, and nobody sees how. For old writers that was a wonder, and they used it as a picture for God and for good teaching.",
+   "inAion": "Jung reports three Gnostic sects that each describe such a pull. He reads it as the pull of the self, which gathers the scattered parts of a person.",
+   "chapters": [
+    13,
+    11,
+    10
+   ],
+   "paragraphs": [
+    219,
+    239,
+    240,
+    243,
+    288,
+    290,
+    292,
+    293,
+    297
+   ],
+   "neighbours": [
+    {
+     "id": "remora",
+     "words": "draws from the depths the tiny"
+    },
+    {
+     "id": "doctrine",
+     "words": "stands, in Jung’s reading, for"
+    },
+    {
+     "id": "serpent",
+     "words": "takes, in one sect, the form of the"
+    },
+    {
+     "id": "gnostics",
+     "words": "appears three times among the"
+    }
+   ]
+  },
+  {
+   "id": "doctrine",
+   "name": "Doctrine",
+   "group": "work",
+   "short": "A teaching that can change the person who understands it.",
+   "meaning": "The alchemists called such a teaching theoria. It was meant to work on matter like a tool.",
+   "inAion": "Jung compares it with the teaching of the Church. It loses its force, he says, when people only believe it and no longer feel what it means.",
+   "chapters": [
+    12,
+    11,
+    10
+   ],
+   "paragraphs": [
+    219,
+    240,
+    249,
+    270,
+    271,
+    276,
+    278
+   ],
+   "neighbours": [
+    {
+     "id": "symbol",
+     "words": "works only as a living"
+    },
+    {
+     "id": "alchemy",
+     "words": "was called theoria in"
+    },
+    {
+     "id": "magnet",
+     "words": "works, for Jung, like a"
+    }
+   ]
+  },
+  {
+   "id": "gnostics",
+   "name": "Gnostics",
+   "group": "gnosis",
+   "short": "Early religious groups who sought God through inner knowledge.",
+   "meaning": "They lived in the first centuries after Christ. Jung reads about them mostly in Hippolytus, a Church writer who wanted to prove them wrong.",
+   "inAion": "Jung calls many of them psychologists, because he thinks they described the unconscious in pictures. In their stories of magnets, rivers and a first man he finds pictures of the self.",
+   "chapters": [
+    13,
+    14,
+    12
+   ],
+   "paragraphs": [
+    267,
+    287,
+    288,
+    296,
+    297,
+    298,
+    347,
+    350,
+    428
+   ],
+   "neighbours": [
+    {
+     "id": "privatio-boni",
+     "words": "had a broader answer than"
+    },
+    {
+     "id": "alchemy",
+     "words": "are, for Jung, the forerunners of"
+    },
+    {
+     "id": "magnet",
+     "words": "compare the pull of God to a"
+    },
+    {
+     "id": "original-man",
+     "words": "begin their story with the"
+    },
+    {
+     "id": "mistaken-creator",
+     "words": "tell the story of a"
+    }
+   ]
+  },
+  {
+   "id": "original-man",
+   "name": "Original Man",
+   "group": "gnosis",
+   "short": "The first human being of the old stories, heavenly and whole.",
+   "meaning": "Several Gnostic groups told of such a being, called Anthropos in Greek. To know him, they said, is the first step toward knowing God.",
+   "inAion": "Jung reads this figure as a picture of the self. It stands at the top of his chain of diagrams, and at the bottom it returns as the round element.",
+   "chapters": [
+    13,
+    14
+   ],
+   "paragraphs": [
+    307,
+    308,
+    313,
+    318,
+    358,
+    361,
+    388
+   ],
+   "neighbours": [
+    {
+     "id": "god-image",
+     "words": "is, for Jung, also an"
+    },
+    {
+     "id": "gnostics",
+     "words": "goes by many names among the"
+    },
+    {
+     "id": "moses-quaternio",
+     "words": "stands at the top of the"
+    },
+    {
+     "id": "rotundum",
+     "words": "is one, at bottom, with the"
+    }
+   ]
+  },
+  {
+   "id": "mistaken-creator",
+   "name": "Mistaken Creator",
+   "group": "gnosis",
+   "short": "A maker of the world who thinks he is the highest God.",
+   "meaning": "Some Gnostics told of a lower god who made our world and knew of nothing above himself. His Greek name is demiurge.",
+   "inAion": "Jung compares him with the I, which believes that it rules alone. Both have to learn that something greater stands above them.",
+   "chapters": [
+    13,
+    14
+   ],
+   "paragraphs": [
+    296,
+    297,
+    299,
+    366
+   ],
+   "neighbours": [
+    {
+     "id": "ego",
+     "words": "learns the same lesson as the"
+    },
+    {
+     "id": "gnostics",
+     "words": "comes from the stories of the"
+    }
+   ]
+  },
+  {
+   "id": "serpent",
+   "name": "Serpent",
+   "group": "gnosis",
+   "short": "An animal that stands for wisdom, healing and the devil.",
+   "meaning": "Old texts use the same animal for Christ and for the devil. It tempts in Paradise, and it is also a sign of wisdom.",
+   "inAion": "Jung places it at the center of his long chain of diagrams, where the opposites pull hardest. It also stands for the cold, instinctive part of the mind.",
+   "chapters": [
+    14,
+    13
+   ],
+   "paragraphs": [
+    291,
+    366,
+    370,
+    385,
+    390,
+    402
+   ],
+   "neighbours": [
+    {
+     "id": "collective-unconscious",
+     "words": "stands, among other things, for the"
+    },
+    {
+     "id": "opposites",
+     "words": "holds the strongest tension between the"
+    },
+    {
+     "id": "leviathan",
+     "words": "is also a name for the monster"
+    },
+    {
+     "id": "magnet",
+     "words": "draws souls home like a"
+    },
+    {
+     "id": "shadow-quaternio",
+     "words": "forms the lowest point of the"
+    }
+   ]
+  },
+  {
+   "id": "quaternity",
+   "name": "Quaternity",
+   "group": "four",
+   "short": "A whole made of four parts.",
+   "meaning": "Think of north, south, east and west. Once all four are named, no direction is missing.",
+   "inAion": "Jung finds such fours in crosses, rivers, family stories and dreams. He takes them as a sign that a picture stands for something whole.",
+   "chapters": [
+    14,
+    13,
+    5,
+    4
+   ],
+   "paragraphs": [
+    59,
+    115,
+    117,
+    288,
+    304,
+    351,
+    381
+   ],
+   "neighbours": [
+    {
+     "id": "mandala",
+     "words": "gives its four parts to the"
+    },
+    {
+     "id": "completeness",
+     "words": "is a sign of"
+    },
+    {
+     "id": "marriage-quaternio",
+     "words": "takes human form in the"
+    }
+   ]
+  },
+  {
+   "id": "marriage-quaternio",
+   "name": "Marriage Quaternio",
+   "group": "four",
+   "short": "Four figures, two male and two female, joined crosswise.",
+   "meaning": "Quaternio simply means a group of four. The pattern comes from an old marriage custom: a man, his sister, his wife and the brother of his wife.",
+   "inAion": "In a man’s case the four are the man, the woman he meets, the anima and a wise old man. Jung uses the same plan to read old Gnostic stories.",
+   "chapters": [
+    3,
+    13,
+    14
+   ],
+   "paragraphs": [
+    42,
+    328,
+    329,
+    363,
+    381
+   ],
+   "neighbours": [
+    {
+     "id": "anima",
+     "words": "joins a man and a woman with the"
+    },
+    {
+     "id": "animus",
+     "words": "includes, in a woman’s case, the"
+    },
+    {
+     "id": "quaternity",
+     "words": "is a family version of the"
+    },
+    {
+     "id": "moses-quaternio",
+     "words": "has an old example in the"
+    }
+   ]
+  },
+  {
+   "id": "moses-quaternio",
+   "name": "Moses Quaternio",
+   "group": "four",
+   "short": "Moses, his sister, his wife and his wise father-in-law.",
+   "meaning": "The Bible calls them Moses, Miriam, Zipporah and Jethro. A Gnostic text took these four as one holy pattern.",
+   "inAion": "Jung puts this group at the top of his chain, just below the Original Man. It is the bright side and has a dark reflection beneath it.",
+   "chapters": [
+    14,
+    13
+   ],
+   "paragraphs": [
+    328,
+    329,
+    359,
+    360,
+    361,
+    370
+   ],
+   "neighbours": [
+    {
+     "id": "original-man",
+     "words": "leads upward to the"
+    },
+    {
+     "id": "marriage-quaternio",
+     "words": "is an early example of the"
+    },
+    {
+     "id": "shadow-quaternio",
+     "words": "casts a dark reflection, the"
+    }
+   ]
+  },
+  {
+   "id": "shadow-quaternio",
+   "name": "Shadow Quaternio",
+   "group": "four",
+   "short": "The dark reflection of the Moses group.",
+   "meaning": "The Bible also tells dark things about these four, such as Miriam’s leprosy. Taken together, these lower sides make a second group of four.",
+   "inAion": "Jung builds this group himself and says that no Gnostic text contains it. He hangs it below the first, and its lowest point is the serpent.",
+   "chapters": [
+    14
+   ],
+   "paragraphs": [
+    361,
+    364,
+    365,
+    369,
+    370,
+    384
+   ],
+   "neighbours": [
+    {
+     "id": "shadow",
+     "words": "draws in four parts the"
+    },
+    {
+     "id": "serpent",
+     "words": "ends at the bottom in the"
+    },
+    {
+     "id": "moses-quaternio",
+     "words": "is the dark reflection of the"
+    }
+   ]
+  },
+  {
+   "id": "rotundum",
+   "name": "Rotundum",
+   "group": "four",
+   "short": "The round element from which the stone is made.",
+   "meaning": "Rotundum is Latin for the round thing. The alchemists thought of something simple and round at the bottom of all matter.",
+   "inAion": "Jung sets it at the lower end of his chain. Because it equals the Original Man at the top, the chain closes into a ring.",
+   "chapters": [
+    14
+   ],
+   "paragraphs": [
+    376,
+    388,
+    389,
+    406
+   ],
+   "neighbours": [
+    {
+     "id": "first-matter",
+     "words": "is the round form of the"
+    },
+    {
+     "id": "stone",
+     "words": "is the source of the"
+    },
+    {
+     "id": "original-man",
+     "words": "coincides, for Jung, with the"
+    },
+    {
+     "id": "uroboros",
+     "words": "closes the chain into the"
+    }
+   ]
+  },
+  {
+   "id": "uroboros",
+   "name": "Uroboros",
+   "group": "four",
+   "short": "A serpent with its tail in its own mouth.",
+   "meaning": "It is an old picture of a ring. What is lowest and what is highest touch each other in it.",
+   "inAion": "Jung uses it for the moment when his chain of diagrams closes. The whole then turns, he says, and comes back to its start on a higher level.",
+   "chapters": [
+    14,
+    13
+   ],
+   "paragraphs": [
+    297,
+    389,
+    407,
+    410
+   ],
+   "neighbours": [
+    {
+     "id": "individuation",
+     "words": "is, for Jung, a picture of"
+    },
+    {
+     "id": "enantiodromia",
+     "words": "returns to its start by"
+    },
+    {
+     "id": "rotundum",
+     "words": "joins the highest point to the"
+    }
+   ]
+  }
+ ]
+}

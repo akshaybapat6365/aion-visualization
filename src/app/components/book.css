@@ -1,0 +1,81 @@
+/* What the cover and the table of contents share: margins, headings, running text, round buttons. */
+
+.book {
+  --book-margin: clamp(1.25rem, 5.5vw, 7rem);
+  background: #000;
+  color: var(--g-ink);
+}
+
+.book :where(h1, h2, h3, p) {
+  margin: 0;
+}
+
+.book h1,
+.book h2 {
+  max-width: none;
+  color: var(--g-ink);
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.book h1 {
+  font-size: clamp(2.75rem, 1.7rem + 4.6vw, 5.5rem);
+  line-height: 1;
+}
+
+.book h2 {
+  font-size: clamp(2.125rem, 1.6rem + 2.2vw, 3.5rem);
+  line-height: 1.08;
+}
+
+.book__note {
+  color: var(--g-soft);
+  font: 400 1.125rem/1.5 var(--font-body);
+  text-wrap: pretty;
+}
+
+.engraving {
+  display: block;
+  width: 100%;
+}
+
+.round-button {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  border-radius: 50%;
+  background: #000;
+  cursor: pointer;
+}
+
+.round-button svg {
+  fill: none;
+  stroke: var(--g-gold-soft);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.round-button:hover {
+  border-color: var(--g-gold-soft);
+}
+
+.round-button[aria-disabled='true'] {
+  border-color: var(--g-hair);
+  cursor: default;
+}
+
+.round-button[aria-disabled='true'] svg {
+  stroke: #7b766c;
+}
+
+.book :focus-visible {
+  outline: 2px solid var(--g-gold-soft);
+  outline-offset: 3px;
+}

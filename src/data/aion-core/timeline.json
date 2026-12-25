@@ -1,0 +1,769 @@
+{
+  "events": [
+    {
+      "id": "three-meetings",
+      "year": -7,
+      "date": "7 B.C.",
+      "title": "Jupiter meets Saturn three times",
+      "what": "Three times in one year the two planets come close to each other in the sign of the Fishes. Jung uses dates from a scholar named Gerhardt, and today’s figures set the planets farther apart.",
+      "why": "Jung reads this as a union of extreme opposites, because an old tradition gives life to Jupiter and death to Saturn.",
+      "chapter": 6,
+      "step": 3,
+      "paragraphs": [
+        130
+      ],
+      "line": "age",
+      "weight": 3,
+      "general": false
+    },
+    {
+      "id": "first-fish",
+      "year": 1,
+      "date": "about A.D. 1",
+      "title": "The spring point enters the Fishes",
+      "what": "The place of the sun at the start of spring reaches the stars of the first fish. Such dates are uncertain, because the old star pictures have no fixed borders.",
+      "why": "For Jung a new age begins here, though he says no link between sky and history can be proved.",
+      "chapter": 6,
+      "step": 2,
+      "paragraphs": [
+        148,
+        149
+      ],
+      "line": "age",
+      "weight": 3,
+      "general": false
+    },
+    {
+      "id": "temple-falls",
+      "year": 70,
+      "date": "A.D. 70",
+      "title": "The Temple in Jerusalem falls",
+      "what": "Roman soldiers destroy the Temple. A Jewish legend says that the Messiah was born at that very hour and that a storm carried him away.",
+      "why": "Jung sets this child beside the child in Revelation who is also taken away after birth.",
+      "chapter": 8,
+      "step": 3,
+      "paragraphs": [
+        167,
+        168
+      ],
+      "line": "age",
+      "weight": 2,
+      "general": true
+    },
+    {
+      "id": "revelation",
+      "year": 90,
+      "date": "about A.D. 90",
+      "title": "The Book of Revelation",
+      "what": "A Christian named John writes down visions in which a dragon hunts a woman crowned with stars and a lamb has seven horns. Jung says about A.D. 90, while many scholars today say about A.D. 95.",
+      "why": "Jung sees in this angry lamb a shadow of Christ.",
+      "chapter": 8,
+      "step": 2,
+      "paragraphs": [
+        163,
+        167,
+        171
+      ],
+      "line": "age",
+      "weight": 3,
+      "general": false
+    },
+    {
+      "id": "pious-fishes",
+      "year": 100,
+      "date": "about A.D. 100",
+      "title": "The faithful are compared to fishes",
+      "what": "An old Jewish comparison says that devout people live in the holy teaching like fishes in water. Jung reports it from the scholar Scheftelowitz.",
+      "why": "For Jung such older fish lore explains the Christian fish better than the zodiac alone.",
+      "chapter": 8,
+      "step": 6,
+      "paragraphs": [
+        178
+      ],
+      "line": "age",
+      "weight": 1,
+      "general": false
+    },
+    {
+      "id": "valentinus",
+      "year": 140,
+      "date": "about A.D. 140",
+      "title": "Valentinus speaks of Christ’s shadow",
+      "what": "The Gnostic teacher Valentinus says that Christ was born with a kind of shadow. Later, he says, Christ threw it off.",
+      "why": "Here a dark side of Christ is named early, and Jung builds on that.",
+      "chapter": 8,
+      "step": 3,
+      "paragraphs": [
+        171
+      ],
+      "line": "age",
+      "weight": 1,
+      "general": false
+    },
+    {
+      "id": "two-hands",
+      "year": 150,
+      "date": "about A.D. 150",
+      "title": "Good and evil as God’s hands",
+      "what": "In the Clementine Homilies, an early Christian book, Jung finds good and evil as the right and left hand of God. He dates the book to about A.D. 150, while others place it in the 3rd or 4th century.",
+      "why": "The picture shows Jung that one God could once hold both sides.",
+      "chapter": 5,
+      "step": 5,
+      "paragraphs": [
+        99
+      ],
+      "line": "age",
+      "weight": 2,
+      "general": false
+    },
+    {
+      "id": "clement",
+      "year": 195,
+      "date": "about A.D. 200",
+      "title": "Clement: know yourself, know God",
+      "what": "Clement of Alexandria teaches that whoever knows himself will know God.",
+      "why": "Jung quotes this early Christian voice because it joins knowledge of oneself with knowledge of God.",
+      "chapter": 3,
+      "step": 6,
+      "paragraphs": [
+        42
+      ],
+      "line": "age",
+      "weight": 1,
+      "general": true
+    },
+    {
+      "id": "fish-sign",
+      "year": 200,
+      "date": "about A.D. 200",
+      "title": "The fish becomes a Christian sign",
+      "what": "Jung writes, after the scholar Doelger, that the fish first appears as a Christian sign in Alexandria in Egypt. Traces just as early are known from Asia Minor.",
+      "why": "The sign turns up early in the age that carries the name of the Fishes.",
+      "chapter": 6,
+      "step": 1,
+      "paragraphs": [
+        145
+      ],
+      "line": "age",
+      "weight": 3,
+      "general": false
+    },
+    {
+      "id": "hippolytus",
+      "year": 230,
+      "date": "about A.D. 230",
+      "title": "Hippolytus describes the Gnostics",
+      "what": "A Church writer collects the teachings of many Gnostic groups in order to refute them. Scholars today doubt that the author was Hippolytus.",
+      "why": "Jung takes the magnet, the serpent and the Original Man from this book.",
+      "chapter": 13,
+      "step": 1,
+      "paragraphs": [
+        287,
+        288,
+        328
+      ],
+      "line": "age",
+      "weight": 2,
+      "general": false
+    },
+    {
+      "id": "origen",
+      "year": 240,
+      "date": "about A.D. 240",
+      "title": "Origen: evil is missing good",
+      "what": "Origen of Alexandria, who dies about A.D. 254, explains evil as a lack of good.",
+      "why": "Jung sees here the beginning of a teaching that he fights in this book.",
+      "chapter": 5,
+      "step": 3,
+      "paragraphs": [
+        70,
+        74
+      ],
+      "line": "age",
+      "weight": 2,
+      "general": false
+    },
+    {
+      "id": "basil",
+      "year": 370,
+      "date": "about A.D. 370",
+      "title": "Basil: evil has no substance",
+      "what": "Basil the Great, a bishop in what is now Turkey, preaches that evil does not exist by itself. It arises, he says, from an injury of the soul.",
+      "why": "Jung answers that an injury of the soul is itself something real.",
+      "chapter": 5,
+      "step": 3,
+      "paragraphs": [
+        82,
+        83,
+        85
+      ],
+      "line": "age",
+      "weight": 1,
+      "general": false
+    },
+    {
+      "id": "augustine",
+      "year": 400,
+      "date": "about A.D. 400",
+      "title": "Augustine completes the teaching",
+      "what": "Augustine, bishop in North Africa, teaches that evil is only the loss of something good.",
+      "why": "Jung links this firm denial of evil to Augustine’s fight against the Manichaeans, who believed in two hostile powers.",
+      "chapter": 5,
+      "step": 3,
+      "paragraphs": [
+        80,
+        89
+      ],
+      "line": "age",
+      "weight": 2,
+      "general": false
+    },
+    {
+      "id": "benedict",
+      "year": 529,
+      "date": "A.D. 529",
+      "title": "Benedict founds his monastery",
+      "what": "By tradition Benedict founds his first monastery in this year. Jung says it was a few years later.",
+      "why": "Six centuries later Joachim of Flora counts the hidden start of a new age from Benedict.",
+      "chapter": 6,
+      "step": 5,
+      "paragraphs": [
+        137
+      ],
+      "line": "age",
+      "weight": 1,
+      "general": false
+    },
+    {
+      "id": "islam",
+      "year": 589,
+      "date": "A.D. 589",
+      "title": "A star date for Islam",
+      "what": "Much later the churchman Pierre d’Ailly counts history in periods of about 300 years, ten rounds of Saturn each. He connects the one that ends in A.D. 589 with the coming of Islam.",
+      "why": "The same count leads him on to the year 1789.",
+      "chapter": 7,
+      "step": 4,
+      "paragraphs": [
+        156
+      ],
+      "line": "age",
+      "weight": 1,
+      "general": false
+    },
+    {
+      "id": "morienus",
+      "year": 700,
+      "date": "about A.D. 700",
+      "title": "Morienus: you are the ore",
+      "what": "In an Arabic text a monk called Morienus tells a prince that the matter of the stone comes from the prince himself. Jung places him in the 7th or 8th century, while later research finds the text about two hundred years younger.",
+      "why": "Jung sees here an early hint that the stone means the person.",
+      "chapter": 11,
+      "step": 6,
+      "paragraphs": [
+        256
+      ],
+      "line": "age",
+      "weight": 2,
+      "general": false
+    },
+    {
+      "id": "north-wind",
+      "year": 850,
+      "date": "before A.D. 856",
+      "title": "The devil in the north wind",
+      "what": "Rhabanus Maurus, a German churchman, explains the north wind in the Bible as the devil.",
+      "why": "This old fear helps Jung explain why Nostradamus expects the enemy from the North.",
+      "chapter": 7,
+      "step": 5,
+      "paragraphs": [
+        157
+      ],
+      "line": "age",
+      "weight": 1,
+      "general": false
+    },
+    {
+      "id": "middle-of-age",
+      "year": 1000,
+      "date": "about A.D. 1000",
+      "title": "The middle of the age",
+      "what": "The spring point stands about halfway between the two fishes. From the early 11th century on, new religious movements arise in Europe.",
+      "why": "Here, by Jung’s reckoning, the long turn into the opposite begins.",
+      "chapter": 6,
+      "step": 5,
+      "paragraphs": [
+        139,
+        141,
+        149
+      ],
+      "line": "age",
+      "weight": 3,
+      "general": false
+    },
+    {
+      "id": "bogomil",
+      "year": 1110,
+      "date": "about A.D. 1110",
+      "title": "A secret teaching comes out",
+      "what": "Basil, the leader of the Bogomils, tells his teaching to the emperor Alexius, who then condemns him. Jung gives the year 1111. The Bogomils believed in a God with two sons, one evil and one good.",
+      "why": "A text from this circle speaks of two fishes under one yoke, which Jung compares with the zodiac.",
+      "chapter": 10,
+      "step": 5,
+      "paragraphs": [
+        225,
+        229
+      ],
+      "line": "age",
+      "weight": 2,
+      "general": false
+    },
+    {
+      "id": "round-fish",
+      "year": 1150,
+      "date": "about the 12th century",
+      "title": "A round fish without bones",
+      "what": "An alchemical text in Latin tells of a round fish in the sea that has no bones and begins to shine. Jung thinks the image is older than the 11th century.",
+      "why": "Jung thinks of a jellyfish, and he shows how this fish later became a sign for the stone.",
+      "chapter": 10,
+      "step": 1,
+      "paragraphs": [
+        193,
+        194,
+        195,
+        196
+      ],
+      "line": "age",
+      "weight": 2,
+      "general": false
+    },
+    {
+      "id": "joachim",
+      "year": 1202,
+      "date": "before 1202",
+      "title": "Joachim announces the Holy Ghost",
+      "what": "The Italian abbot Joachim of Flora teaches that a third age, the age of the Holy Ghost, is near. He dies in 1202.",
+      "why": "Jung sees in him a leading voice of the great unrest in the middle of the age.",
+      "chapter": 6,
+      "step": 5,
+      "paragraphs": [
+        137,
+        140,
+        141
+      ],
+      "line": "age",
+      "weight": 3,
+      "general": false
+    },
+    {
+      "id": "roger-bacon",
+      "year": 1270,
+      "date": "about 1270",
+      "title": "Roger Bacon looks at nature",
+      "what": "Roger Bacon, an English friar, asks for experiments and mathematics in the study of nature.",
+      "why": "Jung counts him among the first signs of the turn from spirit toward matter.",
+      "chapter": 14,
+      "step": 5,
+      "paragraphs": [
+        404
+      ],
+      "line": "age",
+      "weight": 1,
+      "general": true
+    },
+    {
+      "id": "eckhart",
+      "year": 1320,
+      "date": "about 1320",
+      "title": "Meister Eckhart’s nameless Godhead",
+      "what": "The German preacher Meister Eckhart speaks of a Godhead beyond God. Nothing can be said of it except that it is and that it is one.",
+      "why": "Jung compares this Godhead with the unconscious.",
+      "chapter": 13,
+      "step": 3,
+      "paragraphs": [
+        301,
+        302
+      ],
+      "line": "age",
+      "weight": 2,
+      "general": false
+    },
+    {
+      "id": "dailly",
+      "year": 1414,
+      "date": "1414",
+      "title": "Pierre d’Ailly reckons toward 1789",
+      "what": "The French cardinal Pierre d’Ailly works out from Saturn’s path that great changes will come in 1789, if the world still exists.",
+      "why": "Jung finds the date telling, since the French Revolution began in that year.",
+      "chapter": 7,
+      "step": 3,
+      "paragraphs": [
+        153,
+        156
+      ],
+      "line": "age",
+      "weight": 3,
+      "general": false
+    },
+    {
+      "id": "brother-klaus",
+      "year": 1467,
+      "date": "1467",
+      "title": "Brother Klaus leaves his family",
+      "what": "The Swiss farmer Niklaus von Flüe leaves his wife and children and becomes a hermit.",
+      "why": "Jung names him to show that giving up duties in the world can also take moral strength.",
+      "chapter": 4,
+      "step": 2,
+      "paragraphs": [
+        47
+      ],
+      "line": "age",
+      "weight": 1,
+      "general": true
+    },
+    {
+      "id": "reformation",
+      "year": 1517,
+      "date": "1517",
+      "title": "The Reformation begins",
+      "what": "Martin Luther’s protest splits the Western Church. By Jung’s reckoning the spring point reaches the second fish in the same century.",
+      "why": "Jung connects this second fish with the Antichrist and with the spirit of modern times.",
+      "chapter": 6,
+      "step": 6,
+      "paragraphs": [
+        149
+      ],
+      "line": "age",
+      "weight": 3,
+      "general": true
+    },
+    {
+      "id": "nostradamus",
+      "year": 1558,
+      "date": "June 27, 1558",
+      "title": "Nostradamus writes to the king",
+      "what": "The French physician Nostradamus addresses a letter full of prophecies to King Henry II of France. He ties a great persecution of the Church to the year 1792 and writes that people will take that year for a new age.",
+      "why": "Jung asks what this date tells about the soul of the time.",
+      "chapter": 7,
+      "step": 2,
+      "paragraphs": [
+        151,
+        152,
+        155
+      ],
+      "line": "age",
+      "weight": 3,
+      "general": false
+    },
+    {
+      "id": "dorn",
+      "year": 1580,
+      "date": "late 16th century",
+      "title": "Gerhard Dorn turns the work inward",
+      "what": "The alchemist Gerhard Dorn writes that nobody can know himself without knowing first what he is.",
+      "why": "For Jung the question who I am leads to the ego, and the question what I am leads to the self.",
+      "chapter": 11,
+      "step": 5,
+      "paragraphs": [
+        249,
+        250,
+        252
+      ],
+      "line": "age",
+      "weight": 2,
+      "general": false
+    },
+    {
+      "id": "remora-text",
+      "year": 1620,
+      "date": "17th century",
+      "title": "A fish for the wise",
+      "what": "An unknown French alchemist writes of the remora, a tiny fish in the middle of the great sea. A magnet known to the wise can draw it up.",
+      "why": "For Jung the tiny fish is the self in the sea of the unconscious.",
+      "chapter": 10,
+      "step": 4,
+      "paragraphs": [
+        217,
+        218,
+        219
+      ],
+      "line": "age",
+      "weight": 2,
+      "general": false
+    },
+    {
+      "id": "faith-knowledge",
+      "year": 1750,
+      "date": "18th century",
+      "title": "Faith and knowledge break apart",
+      "what": "Science trusts in facts alone, and faith goes its own way beside it.",
+      "why": "From then on, Jung says, belief had no experience behind it, and science forgot the soul.",
+      "chapter": 12,
+      "step": 2,
+      "paragraphs": [
+        268
+      ],
+      "line": "age",
+      "weight": 2,
+      "general": false
+    },
+    {
+      "id": "new-calendar",
+      "year": 1792,
+      "date": "September 22, 1792",
+      "title": "France counts from Year One",
+      "what": "The new French Republic makes this day the first of its Year One. The calendar of the Revolution follows a year later and begins with this day.",
+      "why": "It is the very year that Nostradamus had named in his letter.",
+      "chapter": 7,
+      "step": 4,
+      "paragraphs": [
+        155,
+        156
+      ],
+      "line": "age",
+      "weight": 3,
+      "general": false
+    },
+    {
+      "id": "materialism",
+      "year": 1850,
+      "date": "19th century",
+      "title": "Matter becomes the highest thing",
+      "what": "Many scientists now explain everything by matter alone.",
+      "why": "Jung says that matter now took the place that God had held before.",
+      "chapter": 14,
+      "step": 5,
+      "paragraphs": [
+        368,
+        406
+      ],
+      "line": "age",
+      "weight": 1,
+      "general": false
+    },
+    {
+      "id": "proof",
+      "year": 1895,
+      "date": "end of the 19th century",
+      "title": "Psychology finds a hidden mind",
+      "what": "Doctors and psychologists show by observation that part of the mind works outside consciousness.",
+      "why": "From then on, Jung says, the ego can no longer count as the center of the whole person.",
+      "chapter": 1,
+      "step": 5,
+      "paragraphs": [
+        11
+      ],
+      "line": "age",
+      "weight": 2,
+      "general": false
+    },
+    {
+      "id": "myth-1933",
+      "year": 1933,
+      "date": "1933",
+      "title": "A myth seizes a nation",
+      "what": "Hitler comes to power in Germany.",
+      "why": "From this year on, Jung says, old myths of heroes and monsters took hold of whole nations.",
+      "chapter": 4,
+      "step": 6,
+      "paragraphs": [
+        67
+      ],
+      "line": "age",
+      "weight": 2,
+      "general": true
+    },
+    {
+      "id": "war-ends",
+      "year": 1945,
+      "date": "1945",
+      "title": "The war and the camps",
+      "what": "The Second World War ends in ruins, and the world sees the concentration camps.",
+      "why": "Jung says it would be mockery to call such evil a mere lack.",
+      "chapter": 5,
+      "step": 4,
+      "paragraphs": [
+        96
+      ],
+      "line": "age",
+      "weight": 3,
+      "general": true
+    },
+    {
+      "id": "assumption",
+      "year": 1950,
+      "date": "November 1, 1950",
+      "title": "Mary is taken up to heaven",
+      "what": "Pope Pius XII declares it an article of faith that Mary was taken up to heaven with her body.",
+      "why": "Jung stresses that ordinary believers had asked for it, and he sees an archetype pressing forward in them.",
+      "chapter": 6,
+      "step": 6,
+      "paragraphs": [
+        142
+      ],
+      "line": "age",
+      "weight": 2,
+      "general": true
+    },
+    {
+      "id": "born",
+      "year": 1875,
+      "date": "July 26, 1875",
+      "title": "Carl Gustav Jung is born",
+      "what": "Jung is born in Kesswil in Switzerland. His father is a Protestant pastor.",
+      "why": "The Christian pictures that this book examines are around him from childhood.",
+      "chapter": 12,
+      "step": 4,
+      "paragraphs": [
+        276
+      ],
+      "line": "jung",
+      "weight": 3,
+      "general": true
+    },
+    {
+      "id": "clinic",
+      "year": 1900,
+      "date": "1900",
+      "title": "Work at the Burghölzli clinic",
+      "what": "Jung becomes a doctor at a large psychiatric clinic in Zurich.",
+      "why": "Experience with patients runs through the book, such as the man whom projections had cut off from the world.",
+      "chapter": 2,
+      "step": 5,
+      "paragraphs": [
+        17
+      ],
+      "line": "jung",
+      "weight": 2,
+      "general": true
+    },
+    {
+      "id": "word-tests",
+      "year": 1906,
+      "date": "1906",
+      "title": "Studies with word tests",
+      "what": "Jung publishes tests in which people answer one word with the next that comes to mind. Long pauses point to hidden feelings.",
+      "why": "The shadow, too, shows itself in feelings that nobody has chosen.",
+      "chapter": 2,
+      "step": 3,
+      "paragraphs": [
+        15
+      ],
+      "line": "jung",
+      "weight": 1,
+      "general": true
+    },
+    {
+      "id": "meets-freud",
+      "year": 1907,
+      "date": "1907",
+      "title": "Jung meets Sigmund Freud",
+      "what": "Jung visits Freud in Vienna for the first time. They work closely together for several years.",
+      "why": "Both study the unconscious, which Jung places beyond the borders of the ego in this book.",
+      "chapter": 1,
+      "step": 2,
+      "paragraphs": [
+        2
+      ],
+      "line": "jung",
+      "weight": 2,
+      "general": true
+    },
+    {
+      "id": "breaks-with-freud",
+      "year": 1913,
+      "date": "1913",
+      "title": "Jung breaks with Freud",
+      "what": "The friendship ends. Jung begins to follow his own inner pictures and to write them down.",
+      "why": "He later calls this active imagination, and in this book it is one way to learn about anima and animus.",
+      "chapter": 3,
+      "step": 4,
+      "paragraphs": [
+        39
+      ],
+      "line": "jung",
+      "weight": 2,
+      "general": true
+    },
+    {
+      "id": "psychology-alchemy",
+      "year": 1944,
+      "date": "1944",
+      "title": "Psychology and Alchemy appears",
+      "what": "In this large book Jung reads the pictures of the alchemists as pictures of the soul.",
+      "why": "Aion takes up the thread and asks how fish, stone and Christ belong together.",
+      "chapter": 12,
+      "step": 6,
+      "paragraphs": [
+        284
+      ],
+      "line": "jung",
+      "weight": 2,
+      "general": true
+    },
+    {
+      "id": "essay-self",
+      "year": 1948,
+      "date": "1948",
+      "title": "An essay about the self",
+      "what": "Jung’s paper about the self appears in the yearbook for 1948 of the Eranos meetings in Switzerland.",
+      "why": "It becomes chapter 4 of this book.",
+      "chapter": 4,
+      "step": 1,
+      "paragraphs": [
+        43
+      ],
+      "line": "jung",
+      "weight": 1,
+      "general": false
+    },
+    {
+      "id": "aion-german",
+      "year": 1951,
+      "date": "1951",
+      "title": "Aion appears in German",
+      "what": "The book comes out in Zurich. Jung is in his mid seventies.",
+      "why": "It gathers his thoughts about the self, about Christ and about two thousand years of history.",
+      "chapter": 14,
+      "step": 6,
+      "paragraphs": [
+        422,
+        429
+      ],
+      "line": "jung",
+      "weight": 3,
+      "general": true
+    },
+    {
+      "id": "aion-english",
+      "year": 1959,
+      "date": "1959",
+      "title": "Aion appears in English",
+      "what": "R. F. C. Hull has translated the book for Jung’s Collected Works.",
+      "why": "The numbers after the sign ¶ on this site are the paragraph numbers of this translation.",
+      "chapter": 1,
+      "step": 1,
+      "paragraphs": [
+        1
+      ],
+      "line": "jung",
+      "weight": 2,
+      "general": true
+    },
+    {
+      "id": "dies",
+      "year": 1961,
+      "date": "June 6, 1961",
+      "title": "Jung dies in Küsnacht",
+      "what": "Jung dies in his house by the Lake of Zurich at the age of 85.",
+      "why": "At the end of Aion he had called his book a mere sketch that may contain mistakes.",
+      "chapter": 14,
+      "step": 6,
+      "paragraphs": [
+        429
+      ],
+      "line": "jung",
+      "weight": 2,
+      "general": true
+    }
+  ]
+}

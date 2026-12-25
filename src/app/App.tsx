@@ -1,16 +1,18 @@
-import { useEffect } from 'react';
-import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router';
+import { lazy, Suspense, useEffect } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate, useNavigationType, useParams } from 'react-router';
 
 import Shell from './components/Shell';
-import { getChapterById, getChapterRoute, normalizeChapterId } from './data/aionData';
+import { getChapterRoute, normalizeChapterId } from './data/aionData';
 import AboutPage from './pages/AboutPage';
 import AtlasPage from './pages/AtlasPage';
-import ChapterPage from './pages/ChapterPage';
-import ChaptersPage from './pages/ChaptersPage';
 import HomePage from './pages/HomePage';
+import PlatePage from './pages/PlatePage';
 import SymbolsPage from './pages/SymbolsPage';
 import TimelinePage from './pages/TimelinePage';
 import { APP_ROUTES } from './routes';
+
+const ChaptersPage = lazy(() => import('./pages/ChaptersPage'));
+const GuidedChapterPage = lazy(() => import('./pages/GuidedChapterPage'));
 
 function routePath(name: (typeof APP_ROUTES)[number]['name']) {
   const route = APP_ROUTES.find((candidate) => candidate.name === name);
@@ -26,12 +28,9 @@ function LegacyChapterRedirect() {
   return <Navigate to={getChapterRoute(id)} replace />;
 }
 
-function ChapterGate() {
+function ChapterRoute() {
   const { chapterId } = useParams();
-  const id = normalizeChapterId(chapterId);
-  const chapter = getChapterById(id);
-  if (!chapter) return <Navigate to="/" replace />;
-  return <ChapterPage chapterId={id} />;
+  return <GuidedChapterPage chapterId={normalizeChapterId(chapterId)} />;
 }
 
 function StoredRedirect() {
@@ -47,13 +46,35 @@ function StoredRedirect() {
   return null;
 }
 
-function ScrollToRouteTop() {
-  const { pathname, hash } = useLocation();
+/** How far each page was scrolled when the visitor left it. */
+const places = new Map<string, number>();
+
+/** A new page starts at its top. Going back leads to the place from which one left. */
+function ScrollPlace() {
+  const { pathname, hash, key } = useLocation();
+  const back = useNavigationType() === 'POP';
 
   useEffect(() => {
-    if (hash) return;
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-  }, [pathname, hash]);
+    if (hash) return undefined;
+    const place = (back && places.get(key)) || 0;
+    const until = performance.now() + 1500;
+    let frame = 0;
+    /* a page that is still loading may be too short at first */
+    const go = () => {
+      window.scrollTo({ top: place, left: 0, behavior: 'instant' });
+      if (place && window.scrollY < place - 2 && performance.now() < until) frame = requestAnimationFrame(go);
+    };
+    const stop = () => cancelAnimationFrame(frame);
+    const keep = () => places.set(key, window.scrollY);
+    go();
+    window.addEventListener('scroll', keep, { passive: true });
+    for (const name of ['wheel', 'touchstart', 'keydown']) window.addEventListener(name, stop, { passive: true });
+    return () => {
+      stop();
+      window.removeEventListener('scroll', keep);
+      for (const name of ['wheel', 'touchstart', 'keydown']) window.removeEventListener(name, stop);
+    };
+  }, [pathname, hash, key, back]);
 
   return null;
 }
@@ -64,8 +85,20 @@ export default function App() {
   return (
     <BrowserRouter basename={basename === '/' ? undefined : basename}>
       <StoredRedirect />
-      <ScrollToRouteTop />
-      <Shell>
+      <ScrollPlace />
+      <Routes>
+        <Route path="/plate/:chapterId/:step" element={<PlatePage />} />
+        <Route path="*" element={<Pages />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+/** Every page with the header above it. */
+function Pages() {
+  return (
+    <Shell>
+      <Suspense fallback={<div className="guided-loading" />}>
         <Routes>
           <Route path={routePath('home')} element={<HomePage />} />
           <Route path={routePath('chapters')} element={<ChaptersPage />} />
@@ -73,11 +106,11 @@ export default function App() {
           <Route path={routePath('timeline')} element={<TimelinePage />} />
           <Route path={routePath('symbols')} element={<SymbolsPage />} />
           <Route path={routePath('about')} element={<AboutPage />} />
-          <Route path={routePath('chapter')} element={<ChapterGate />} />
+          <Route path={routePath('chapter')} element={<ChapterRoute />} />
           <Route path="/chapters/:legacyChapter" element={<LegacyChapterRedirect />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
-      </Shell>
-    </BrowserRouter>
+      </Suspense>
+    </Shell>
   );
 }

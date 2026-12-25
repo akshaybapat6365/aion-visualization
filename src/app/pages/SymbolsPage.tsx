@@ -1,251 +1,106 @@
-import { useMemo, useState } from 'react';
-import { Link } from 'react-router';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import type { CSSProperties } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router';
 
-import { getChapters, getChapterRoute, getConcepts, getSymbols } from '../data/aionData';
+import MedalInHand from '../components/MedalInHand';
+import { getMedals } from '../data/medals';
+import type { Side } from '../data/medals';
+import type { Cabinet } from '../guided/scenes/medals/cabinet';
 
+import '../components/book.css';
 import './SymbolsPage.css';
 
-const symbolProfiles: Record<string, { axis: string; polarity: string; movement: string }> = {
-  fish: {
-    axis: 'Aeon / shadow',
-    polarity: 'paired carriers',
-    movement: 'Opposition held in one image',
-  },
-  mandala: {
-    axis: 'Self / quaternity',
-    polarity: 'fourfold center',
-    movement: 'Totality ordered around a center',
-  },
-  dragon: {
-    axis: 'Shadow / adversary',
-    polarity: 'threatening double',
-    movement: 'Rejected force made visible',
-  },
-  sophia: {
-    axis: 'Anima / wisdom',
-    polarity: 'mediating figure',
-    movement: 'Relation opens toward the unconscious',
-  },
-  sword: {
-    axis: 'Animus / logos',
-    polarity: 'dividing blade',
-    movement: 'Judgment separates and clarifies',
-  },
-  lapis: {
-    axis: 'Alchemy / stone',
-    polarity: 'fixed result',
-    movement: 'Transformation becomes stable form',
-  },
-  cross: {
-    axis: 'Christ / Self',
-    polarity: 'vertical and horizontal',
-    movement: 'A totality organized by tension',
-  },
-  ouroboros: {
-    axis: 'Return / opus',
-    polarity: 'self-consuming circle',
-    movement: 'The end returns to the beginning',
-  },
-  zodiac: {
-    axis: 'Aeon / time',
-    polarity: 'cosmic wheel',
-    movement: 'History read as symbolic rhythm',
-  },
-};
+const medals = getMedals();
+/** These lie with the dark side up until someone turns them. */
+const DARK_UP = new Set(['lion', 'magnet-and-remora', 'circle', 'north', 'tree']);
+/** How each medal lies: moved to the right and down (in hundredths of its width), turned (in degrees), and its size. */
+const LYING: readonly [right: number, down: number, turn: number, size: number][] = [
+  [2, 1, -5, 1], [0, 5, 3, 1.05], [-2, 0, 6, 0.98], [3, 0, 4, 1.06], [-4, 3, -6, 1.02],
+  [0, 2, 5, 1.02], [2, -2, -3, 0.97], [-1, 4, -7, 1.03], [-3, 1, -4, 1.04], [4, -1, 6, 1.02],
+  [1, 3, 4, 0.99], [-2, -1, -6, 1.05], [0, 4, 3, 1], [2, 0, -4, 1.05], [-3, 3, 5, 1.03],
+];
 
-function SymbolMark({ symbolId, className = '' }: { symbolId: string; className?: string }) {
-  return (
-    <span className={`symbol-mark symbol-mark--${symbolId} ${className}`.trim()} aria-hidden="true">
-      <span />
-    </span>
-  );
-}
-
-const toneBySymbol: Record<string, string> = {
-  fish: 'cyan',
-  mandala: 'gold',
-  dragon: 'rose',
-  sophia: 'green',
-  sword: 'cyan',
-  lapis: 'gold',
-  cross: 'gold',
-  ouroboros: 'green',
-  zodiac: 'cyan',
-};
-
+/** The cabinet of medals: every great symbol with its bright and its dark side. */
 export default function SymbolsPage() {
-  const symbols = getSymbols();
-  const concepts = getConcepts();
-  const chapters = getChapters();
-  const [activeSymbolId, setActiveSymbolId] = useState(symbols[0]?.id || '');
-  const activeSymbol = symbols.find((symbol) => symbol.id === activeSymbolId) || symbols[0];
-  const activeSymbolIndex = Math.max(0, symbols.findIndex((symbol) => symbol.id === activeSymbol.id));
-  const activeConcepts = useMemo(
-    () => concepts.filter((concept) => activeSymbol.conceptIds.includes(concept.id)),
-    [activeSymbol.conceptIds, concepts],
-  );
-  const relatedChapters = useMemo(
-    () => chapters.filter((chapter) => chapter.keyConceptIds.some((conceptId) => activeSymbol.conceptIds.includes(conceptId))),
-    [activeSymbol.conceptIds, chapters],
-  );
-  const activeProfile = symbolProfiles[activeSymbol.id] || {
-    axis: activeSymbol.historicPeriod,
-    polarity: activeSymbol.motif,
-    movement: 'Trace this image across the atlas',
+  const { hash, pathname, state } = useLocation();
+  const navigate = useNavigate();
+  const asked = medals.findIndex(({ id }) => `#${id}` === hash);
+  /* the medal stays in front until it has gone back to its place */
+  const [front, setFront] = useState(asked);
+  const [sides, setSides] = useState<readonly Side[]>(() => medals.map(({ id }) => (DARK_UP.has(id) ? 'dark' : 'bright')));
+  const shown = asked >= 0 ? asked : front;
+  const page = useRef<HTMLDivElement>(null);
+  const cabinet = useRef<Cabinet | null>(null);
+  const busy = useRef(shown >= 0);
+
+  useEffect(() => {
+    if (asked >= 0) setFront(asked);
+  }, [asked]);
+
+  useEffect(() => {
+    let gone = false;
+    import('../guided/scenes/medals/cabinet')
+      .then(({ hangMedals }) => {
+        if (gone || !page.current) return;
+        cabinet.current = hangMedals(page.current, medals);
+        cabinet.current.pause(busy.current);
+      })
+      .catch(() => undefined);
+    return () => {
+      gone = true;
+      cabinet.current?.dispose();
+      cabinet.current = null;
+    };
+  }, []);
+
+  useEffect(() => cabinet.current?.refresh(), [sides]);
+  useEffect(() => {
+    busy.current = shown >= 0;
+    cabinet.current?.pause(busy.current);
+  }, [shown]);
+
+  const onSide = useCallback((index: number, side: Side) => {
+    setSides((all) => (all[index] === side ? all : all.map((old, step) => (step === index ? side : old))));
+  }, []);
+  const onClose = (): void => {
+    if ((state as { cabinet?: boolean } | null)?.cabinet) navigate(-1);
+    else navigate({ pathname, hash: '' }, { replace: true });
   };
-  const symbolFieldLabel = `${activeSymbol.label} symbol field: ${activeSymbol.motif}. Linked concepts: ${activeConcepts.map((concept) => concept.label).join(', ') || 'none'}. Related chapters: ${relatedChapters.map((chapter) => `Chapter ${chapter.order}, ${chapter.title}`).join('; ') || 'none'}.`;
+  const onGone = useCallback(() => setFront(-1), []);
+
+  /* after the way back the focus lies on the place of the medal again */
+  const last = useRef(-1);
+  useEffect(() => {
+    if (shown < 0 && last.current >= 0) document.getElementById(`medal-${medals[last.current].id}`)?.focus({ preventScroll: true });
+    last.current = shown;
+  }, [shown]);
 
   return (
-    <div className="page symbols-page">
-      <section className="page-header page-header--visual symbols-hero section-band">
-        <div>
-          <p className="eyebrow">Symbols</p>
-          <h1>Lexicon of recurring images</h1>
-          <p className="lede">Symbols act as navigational objects, each carrying threads through chapters and concepts.</p>
-          <div className="symbols-hero__metrics" aria-label="Symbols route counts">
-            <span><strong>{String(symbols.length).padStart(2, '0')}</strong> images</span>
-            <span><strong>{String(activeConcepts.length).padStart(2, '0')}</strong> active threads</span>
-            <span><strong>{String(relatedChapters.length).padStart(2, '0')}</strong> chapter links</span>
-          </div>
-        </div>
-        <div className="symbol-orbit symbol-orbit--interactive" aria-label="Symbol orbit">
-          <div id="symbol-selected-orbit-detail" className="symbol-orbit__center" aria-live="polite">
-            <SymbolMark symbolId={activeSymbol.id} className="symbol-mark--core" />
-            <strong>{activeSymbol.label}</strong>
-            <em>{activeProfile.axis}</em>
-          </div>
-          {symbols.slice(0, 9).map((symbol, index) => (
-            <button
-              key={symbol.id}
-              className={symbol.id === activeSymbol.id ? 'symbol-orbit__node symbol-orbit__node--active' : 'symbol-orbit__node'}
-              type="button"
-              style={{ ['--node-index' as string]: index, ['--node-count' as string]: Math.min(symbols.length, 9) }}
-              onClick={() => setActiveSymbolId(symbol.id)}
-              aria-controls="symbol-selected-detail symbol-selected-orbit-detail symbol-field"
-              aria-label={`Select ${symbol.label}: ${symbol.motif}`}
-              aria-pressed={symbol.id === activeSymbol.id}
-            >
-              <SymbolMark symbolId={symbol.id} />
-            </button>
-          ))}
-        </div>
-      </section>
-
-      <section className="symbol-lab section-band section-band--tight" aria-labelledby="symbol-lab-title">
-        <div className="section-heading">
-          <p className="eyebrow">Active symbol field</p>
-          <h2 id="symbol-lab-title">Trace how an image carries concepts</h2>
-        </div>
-        <div className="symbol-lab__layout">
-          <div
-            id="symbol-field"
-            className="symbol-field"
-            data-tone={toneBySymbol[activeSymbol.id] || 'gold'}
-            role="img"
-            aria-label={symbolFieldLabel}
-          >
-            <span className="symbol-field__ring symbol-field__ring--outer" aria-hidden="true" />
-            <span className="symbol-field__ring symbol-field__ring--inner" aria-hidden="true" />
-            <span className="symbol-field__axis symbol-field__axis--horizontal" aria-hidden="true" />
-            <span className="symbol-field__axis symbol-field__axis--vertical" aria-hidden="true" />
-            <span className="symbol-field__glyph symbol-field__specimen" aria-hidden="true">
-              <SymbolMark symbolId={activeSymbol.id} className="symbol-mark--specimen" />
-              <strong>{activeSymbol.label}</strong>
-              <em>{activeProfile.polarity}</em>
-            </span>
-            <span className="symbol-field__index" aria-hidden="true">{String(activeSymbolIndex + 1).padStart(2, '0')}</span>
-            {relatedChapters.slice(0, 7).map((chapter, index) => (
-              <span
-                key={`${chapter.id}-thread`}
-                className="symbol-field__thread"
-                style={{ ['--node-index' as string]: index, ['--node-count' as string]: Math.min(relatedChapters.length, 7) }}
-                aria-hidden="true"
-              />
-            ))}
-            {activeConcepts.slice(0, 6).map((concept, index) => (
-              <span
-                key={concept.id}
-                className="symbol-field__concept"
-                style={{ ['--node-index' as string]: index, ['--node-count' as string]: Math.min(activeConcepts.length, 6) }}
-                aria-hidden="true"
-              >
-                {concept.label}
-              </span>
-            ))}
-            {relatedChapters.slice(0, 7).map((chapter, index) => (
-              <span
-                key={chapter.id}
-                className="symbol-field__chapter"
-                style={{ ['--node-index' as string]: index, ['--node-count' as string]: Math.min(relatedChapters.length, 7) }}
-                aria-hidden="true"
-              >
-                {String(chapter.order).padStart(2, '0')}
-              </span>
-            ))}
-          </div>
-
-          <aside
-            id="symbol-selected-detail"
-            className="symbol-detail"
-            data-tone={toneBySymbol[activeSymbol.id] || 'gold'}
-            aria-live="polite"
-            aria-atomic="true"
-          >
-            <p className="eyebrow">{activeSymbol.historicPeriod}</p>
-            <h2>{activeSymbol.label}</h2>
-            <p>{activeSymbol.motif}</p>
-            <div className="symbol-detail__specimen">
-              <SymbolMark symbolId={activeSymbol.id} className="symbol-mark--detail" />
-              <div>
-                <strong>{activeProfile.axis}</strong>
-                <span>{activeProfile.movement}</span>
-              </div>
-            </div>
-            <div className="symbol-detail__thread-group" aria-label="Linked concepts">
-              {activeConcepts.map((concept) => (
-                <span key={concept.id}>{concept.label}</span>
-              ))}
-            </div>
-            <div className="symbol-detail__chapter-links" aria-label="Related chapters">
-              {relatedChapters.slice(0, 5).map((chapter) => (
-                <Link key={chapter.id} to={getChapterRoute(chapter.id)}>
-                  {String(chapter.order).padStart(2, '0')} · {chapter.title}
+    <div className="book symbols" ref={page}>
+      <div className={asked >= 0 ? 'symbols__all is-covered' : 'symbols__all'} inert={shown >= 0}>
+        <header className="symbols__head">
+          <h1>Symbols</h1>
+          <p className="book__note">Every great symbol has two sides, like a medal. Touch one, then turn it over.</p>
+        </header>
+        <ul className="cabinet">
+          {medals.map((medal, index) => {
+            const [right, down, turn, size] = LYING[index];
+            const lies = { '--right': right, '--down': down, '--lean': turn, '--size': size } as CSSProperties;
+            return (
+              <li key={medal.id} style={lies}>
+                <Link id={`medal-${medal.id}`} className={index === shown ? 'cabinet__medal is-away' : 'cabinet__medal'} to={{ hash: medal.id }} state={{ cabinet: true }}>
+                  <span className="cabinet__place">
+                    <canvas data-medal={medal.id} data-side={sides[index]} aria-hidden="true" />
+                  </span>
+                  <span className="sr-only">{medal.name}: </span>
+                  <span className="cabinet__question">{medal.question}</span>
                 </Link>
-              ))}
-            </div>
-          </aside>
-        </div>
-      </section>
-
-      <section className="symbol-grid section-band section-band--tight" aria-label="Recurring symbol index">
-        {symbols.map((symbol) => {
-          const linked = concepts.filter((concept) => symbol.conceptIds.includes(concept.id));
-          const isActive = symbol.id === activeSymbol.id;
-          return (
-            <article key={symbol.id} id={`symbol-${symbol.id}`} className={isActive ? 'symbol-panel symbol-panel--active' : 'symbol-panel'}>
-              <button
-                className="symbol-panel__activate"
-                type="button"
-                onClick={() => setActiveSymbolId(symbol.id)}
-                aria-controls="symbol-selected-detail symbol-selected-orbit-detail symbol-field"
-                aria-label={`Focus ${symbol.label} in the symbol field`}
-                aria-pressed={isActive}
-              >
-                <SymbolMark symbolId={symbol.id} className="symbol-panel__glyph" />
-                <span>{isActive ? 'In field' : 'Focus'}</span>
-              </button>
-              <p className="eyebrow">{symbol.historicPeriod}</p>
-              <h2>{symbol.label}</h2>
-              <p>{symbol.motif}</p>
-              <div className="chip-row">
-                {linked.slice(0, 5).map((concept) => (
-                  <span key={concept.id}>{concept.label}</span>
-                ))}
-              </div>
-            </article>
-          );
-        })}
-      </section>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+      {shown >= 0 && <MedalInHand medals={medals} index={shown} sides={sides} cabinet={cabinet} leaving={asked < 0} trail={state} onSide={onSide} onClose={onClose} onGone={onGone} />}
     </div>
   );
 }

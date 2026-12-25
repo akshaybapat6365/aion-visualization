@@ -1,0 +1,316 @@
+/*
+ * The strip with the fourteen plates. Columns part them, a rail with the degrees
+ * of the wheel runs above and below, and the gold thread hangs from column to
+ * column with the number of each chapter on it.
+ */
+
+.frieze {
+  --plate: 78vw;
+  --column: 20px;
+  --rail: 15px;
+  --frame: calc(var(--plate) * 0.75 + var(--rail) * 2);
+  --thread: 4.5rem;
+  padding: 4.5rem 0 1.5rem;
+}
+
+.frieze__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding: 0 var(--book-margin);
+}
+
+.frieze__head p {
+  max-width: 34rem;
+  margin-top: 0.75rem;
+}
+
+.frieze__buttons {
+  display: none;
+  flex: none;
+  gap: 0.75rem;
+}
+
+.frieze__strip {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  margin-top: 2rem;
+  padding-bottom: 0.5rem;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.frieze__strip::-webkit-scrollbar {
+  display: none;
+}
+
+.frieze__strip.is-pulled,
+.frieze__strip.is-pulled a {
+  cursor: grabbing;
+}
+
+/* ---------- the fields ---------- */
+
+.frieze__fields {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  margin: 0;
+  padding: 0 var(--column) 0 0;
+  background-image: var(--rail-top), var(--rail-foot);
+  background-position: 0 0, 0 calc(var(--frame) - var(--rail));
+  background-repeat: repeat-x;
+  background-size: auto var(--rail);
+  list-style: none;
+}
+
+.frieze__field {
+  position: relative;
+  flex: none;
+  width: calc(var(--plate) + var(--column));
+  text-align: center;
+}
+
+.frieze__frame {
+  height: var(--frame);
+  padding: var(--rail) 0 var(--rail) var(--column);
+}
+
+/* The columns: one before every plate and one after the last. */
+.frieze__field::before,
+.frieze__fields::after {
+  position: absolute;
+  top: var(--rail);
+  left: 0;
+  width: var(--column);
+  height: calc(var(--frame) - var(--rail) * 2);
+  background-image: var(--column-head), var(--column-foot), var(--column-shaft);
+  background-position: 0 0, 0 100%, 0 0;
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-size: 100% auto, 100% auto, 100% 100%;
+  content: '';
+}
+
+.frieze__fields::after {
+  right: 0;
+  left: auto;
+}
+
+.frieze .plate::after {
+  position: absolute;
+  inset: 0;
+  border: 1px solid transparent;
+  content: '';
+}
+
+.frieze__field:has(a:focus-visible) .plate::after {
+  border-color: var(--g-gold);
+}
+
+/* ---------- the gold thread ---------- */
+
+.frieze__thread,
+.frieze__cord {
+  position: absolute;
+  fill: none;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.frieze__thread {
+  top: calc(var(--frame) - 1px);
+  left: calc(var(--column) / 2);
+  width: 100%;
+  height: 40px;
+}
+
+.frieze__thread path,
+.frieze__cord path {
+  stroke: var(--g-gold);
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+}
+
+.frieze__number {
+  position: absolute;
+  top: calc(var(--frame) - 1px + 32px);
+  left: calc(50% + var(--column) / 2);
+  display: grid;
+  place-items: center;
+  width: 2.375rem;
+  height: 2.375rem;
+  border: 1.4px solid var(--g-gold);
+  border-radius: 50%;
+  background: #000;
+  color: var(--g-gold-soft);
+  font: 500 1.125rem/1 var(--font-display);
+  transform: translate(-50%, 0);
+  transform-origin: 50% 0;
+}
+
+.frieze__field h3 {
+  margin: calc(var(--thread) + 0.5rem) 0 0 var(--column);
+  padding: 0 0.5rem;
+  font: 500 1.375rem/1.2 var(--font-display);
+  text-wrap: balance;
+}
+
+.frieze__field p {
+  max-width: 27rem;
+  margin: 0.5rem auto 0;
+  padding: 0 0.5rem 0 calc(var(--column) + 0.5rem);
+  color: var(--g-soft);
+  font: 400 1.0625rem/1.45 var(--font-body);
+  text-wrap: balance;
+}
+
+.frieze__field a {
+  color: inherit;
+  text-decoration: none;
+  -webkit-user-drag: none;
+}
+
+/* The whole field opens the chapter. */
+.frieze__field a::after {
+  position: absolute;
+  inset: 0 0 0 var(--column);
+  content: '';
+}
+
+.frieze__field a:focus-visible {
+  text-decoration: underline;
+  text-decoration-color: var(--g-gold);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+.frieze__field a:focus-visible {
+  outline: none;
+}
+
+.frieze__field a:focus-visible::after {
+  outline: 2px solid var(--g-gold-soft);
+  outline-offset: -2px;
+}
+
+/* ---------- the two Fishes ---------- */
+
+.frieze__end {
+  position: relative;
+  flex: none;
+  height: calc(var(--frame) + 40px);
+}
+
+.frieze__end .engraving {
+  position: absolute;
+  display: block;
+}
+
+.frieze__end--first {
+  --fish: calc(var(--frame) * 0.39);
+  width: calc(var(--book-margin) + var(--fish) + 0.5rem);
+}
+
+.frieze__end--first .engraving {
+  top: 0;
+  left: var(--book-margin);
+  width: var(--fish);
+}
+
+/* The cord is tied at the root of the tail and runs to the foot of the first column. */
+.frieze__end--first .frieze__cord {
+  top: calc(var(--fish) * 1.655);
+  right: calc(var(--column) / -2);
+  width: calc(var(--fish) * 0.594 + 0.5rem + var(--column) / 2);
+  height: calc(var(--frame) + 2px - var(--fish) * 1.655);
+}
+
+.frieze__end--last {
+  --fish: calc(var(--frame) * 0.92);
+  width: calc(var(--book-margin) + var(--fish) + 1rem);
+}
+
+.frieze__end--last .engraving {
+  top: calc(var(--frame) * 0.16);
+  left: 1rem;
+  width: var(--fish);
+}
+
+.frieze__end--last .frieze__cord {
+  top: calc(var(--frame) * 0.16 + var(--fish) * 0.282);
+  left: calc(var(--column) / -2);
+  width: calc(var(--fish) * 0.274 + 1rem + var(--column) / 2);
+  height: calc(var(--frame) * 0.84 + 2px - var(--fish) * 0.282);
+}
+
+@media (hover: hover) {
+  .frieze__field:hover .plate::after {
+    border-color: var(--g-gold);
+  }
+
+  .frieze__field:hover a {
+    text-decoration: underline;
+    text-decoration-color: var(--g-gold);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+  }
+}
+
+/* Under a finger the strip always comes to rest with a plate in the middle. */
+@media (hover: none) {
+  .frieze__strip {
+    scroll-snap-type: x mandatory;
+  }
+
+  .frieze__field {
+    scroll-snap-align: center;
+  }
+
+  .frieze__end--first {
+    scroll-snap-align: start;
+  }
+
+  .frieze__end--last {
+    scroll-snap-align: end;
+  }
+}
+
+@media (min-width: 40rem) {
+  .frieze {
+    --plate: min(62vw, max(20rem, calc((100svh - 9rem) * 1.3333)));
+    --column: 26px;
+    --rail: 20px;
+    padding: 6rem 0 3.5rem;
+  }
+
+  .frieze__buttons {
+    display: flex;
+  }
+
+  .frieze__strip {
+    margin-top: 2.5rem;
+  }
+
+  .frieze__field h3 {
+    font-size: 1.625rem;
+  }
+
+  .frieze__field p {
+    max-width: 31rem;
+    font-size: 1.125rem;
+  }
+}
+
+@media (min-width: 60rem) {
+  .frieze {
+    --plate: clamp(24rem, min(44vw, calc((100svh - 25.5rem) * 1.3333)), 50rem);
+    --column: 30px;
+  }
+}

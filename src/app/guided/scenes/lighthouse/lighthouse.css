@@ -1,0 +1,145 @@
+.lighthouse {
+  display: grid;
+  grid-template-rows: auto auto;
+  min-width: 0;
+  color: #f4f0e8;
+  container-type: inline-size;
+}
+
+/* The picture takes the room that other chapters give to a control, so the whole figure keeps its height. */
+.lighthouse__picture {
+  position: relative;
+  width: 100%;
+  height: calc(var(--guided-chart-height, 22rem) + 2.8125rem);
+  min-height: 14rem;
+  background: #000;
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.lighthouse__canvas,
+.lighthouse__svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lighthouse__svg {
+  pointer-events: none;
+}
+
+/* The three things that hang on the rope: the whole thing is the grip, the number shows it. */
+.lighthouse__grip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  padding: 0;
+  border: 0;
+  border-radius: 0.75rem;
+  background: none;
+  color: #d4af37;
+  font: inherit;
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.lighthouse__grip[hidden] {
+  display: none;
+}
+
+.lighthouse.is-pulling .lighthouse__grip {
+  cursor: grabbing;
+}
+
+.lighthouse__number {
+  position: absolute;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  border: 1.5px solid #d4af37;
+  border-radius: 50%;
+  background: #000;
+  color: #d4af37;
+  font-family: var(--font-ui, 'Outfit', sans-serif);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.lighthouse__grip.is-held .lighthouse__number {
+  background: #d4af37;
+  color: #000;
+}
+
+@media (hover: hover) {
+  .lighthouse__grip:hover .lighthouse__number {
+    background: #d4af37;
+    color: #000;
+  }
+}
+
+.lighthouse__grip:focus-visible {
+  outline: 2px solid #ffe39c;
+  outline-offset: 0;
+}
+
+.lighthouse__line {
+  box-sizing: border-box;
+  min-height: 2.375rem;
+  margin: 0;
+  padding: 0.5rem 0.75rem 0.55rem;
+  border-top: 1px solid rgba(212, 175, 55, 0.38);
+  background: #000;
+  color: #cfc8ba;
+  font-family: var(--font-ui, 'Outfit', sans-serif);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+
+.lighthouse__line strong {
+  margin-right: 0.25rem;
+  color: #d4af37;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lighthouse__number {
+    transition: none;
+  }
+}
+
+@container (max-width: 46rem) {
+  .lighthouse__line {
+    min-height: 3.5625rem;
+  }
+}
+
+/* below this width the scene draws for a phone */
+@container (max-width: 37.4375rem) {
+  .lighthouse__number {
+    width: 1.375rem;
+    height: 1.375rem;
+    font-size: 0.8125rem;
+  }
+}
+
+@container (max-width: 31.5rem) {
+  .lighthouse__picture {
+    min-height: 13rem;
+  }
+
+  .lighthouse__line {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+  }
+}

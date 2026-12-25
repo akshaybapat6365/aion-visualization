@@ -1,0 +1,569 @@
+{
+  "symbols": [
+    {
+      "id": "fish",
+      "name": "Fish",
+      "question": "How can the sign of Christ also be an unclean animal?",
+      "bright": {
+        "title": "Sign of Christ",
+        "text": "Early Christians used the fish as a sign for Christ. In older stories one fish heals a blind man, and another saves a man from the great flood.",
+        "paragraphs": [
+          145,
+          174,
+          176
+        ]
+      },
+      "dark": {
+        "title": "Greedy and unclean",
+        "text": "Other old texts call the fish greedy and unclean and see lost souls in it. Jung reads the second fish of the zodiac as the Antichrist.",
+        "paragraphs": [
+          174,
+          177,
+          187
+        ]
+      },
+      "forJung": "The fish carries both sides at once. Jung sees in it a bridge between the Christ of history and the depths of the soul.",
+      "forJungParagraphs": [
+        187,
+        285
+      ],
+      "chapters": [
+        9,
+        8,
+        6,
+        12
+      ],
+      "picture": {
+        "chapter": 9,
+        "step": 4
+      },
+      "drawBright": "A fish leaps upright out of the waves, with a small cross above its head.",
+      "drawDark": "A large fish with open jaws lies flat in black water and swallows smaller fishes."
+    },
+    {
+      "id": "serpent",
+      "name": "Serpent",
+      "question": "Why does the same animal tempt and heal?",
+      "bright": {
+        "title": "Wisdom and healing",
+        "text": "One Gnostic group saw the Son of God himself in the form of a serpent. Other old texts make it a sign of wisdom and healing.",
+        "paragraphs": [
+          291,
+          385,
+          402
+        ]
+      },
+      "dark": {
+        "title": "Tempter and devil",
+        "text": "In Paradise the serpent talks Eve into eating the forbidden fruit, and it also stands for the devil. Jung connects it with the cold and instinctive part of our nature.",
+        "paragraphs": [
+          366,
+          370,
+          372
+        ]
+      },
+      "forJung": "In Jung’s long chain of diagrams the serpent sits in the middle, where light and dark pull hardest. Most people do not feel this pull, he says, because it stays unconscious.",
+      "forJungParagraphs": [
+        390
+      ],
+      "chapters": [
+        14,
+        13
+      ],
+      "picture": {
+        "chapter": 14,
+        "step": 3
+      },
+      "drawBright": "A serpent rises calmly along a staff, with rays of light behind its head.",
+      "drawDark": "A serpent winds around a dead branch and bares its teeth."
+    },
+    {
+      "id": "lamb-and-ram",
+      "name": "Lamb and Ram",
+      "question": "Since when does a lamb have seven horns?",
+      "bright": {
+        "title": "The gentle lamb",
+        "text": "Christians picture Christ as a lamb that lets itself be killed for others. He was born, Jung notes, when the age of the Ram passed into the age of the Fishes.",
+        "paragraphs": [
+          162,
+          167
+        ]
+      },
+      "dark": {
+        "title": "Seven horns and anger",
+        "text": "In the Book of Revelation the lamb has seven horns and just as many eyes. The mighty of the earth hide from its anger, and Jung is reminded of a wild ram.",
+        "paragraphs": [
+          167
+        ]
+      },
+      "forJung": "In the angry lamb with seven horns Jung sees a shadow of Jesus, with traits that the gentle picture leaves out. He adds that it is not the Antichrist.",
+      "forJungParagraphs": [
+        167
+      ],
+      "chapters": [
+        8
+      ],
+      "picture": {
+        "chapter": 8,
+        "step": 2
+      },
+      "drawBright": "A small lamb lies on an altar and looks up into a ray of light.",
+      "drawDark": "A ram with seven horns stands on a mountain while tiny kings run into caves."
+    },
+    {
+      "id": "lion",
+      "name": "Lion",
+      "question": "Can Christ and the devil share one animal?",
+      "bright": {
+        "title": "Lion of Judah",
+        "text": "The Book of Revelation calls Christ the lion from the tribe of Judah. In the same vision he is also a lamb.",
+        "paragraphs": [
+          127,
+          167
+        ]
+      },
+      "dark": {
+        "title": "Face of the enemy",
+        "text": "Christian texts also use the lion for the devil. Some Gnostics gave a lion’s face to the lower god who made the world.",
+        "paragraphs": [
+          127,
+          128
+        ]
+      },
+      "forJung": "Jung lists several animals that stand for Christ and also for the devil, and the lion is one of them. Such signs, he says, hold more than a simple comparison.",
+      "forJungParagraphs": [
+        127
+      ],
+      "chapters": [
+        6,
+        8,
+        5
+      ],
+      "picture": {
+        "chapter": 5,
+        "step": 1
+      },
+      "drawBright": "A lion with a crown stands upright in front of a rising sun.",
+      "drawDark": "A lion’s head with burning eyes looks out of a dark ring of planets."
+    },
+    {
+      "id": "leviathan",
+      "name": "Leviathan",
+      "question": "Why would God need a monster?",
+      "bright": {
+        "title": "Meal of the faithful",
+        "text": "Old Jewish legends promise a great meal when the Messiah comes. The meat of Leviathan is then the food of those who are saved.",
+        "paragraphs": [
+          178,
+          180,
+          181
+        ]
+      },
+      "dark": {
+        "title": "Enemy from the deep",
+        "text": "The Bible tells how God fights the sea monster. Church writers see the devil in it and say that God caught it with a hook, and that the hook was the Cross.",
+        "paragraphs": [
+          181,
+          183,
+          285
+        ]
+      },
+      "forJung": "Jung thinks the monster was at first the dark side of God himself. Later legends moved this conflict out of God and made it a fight between two monsters.",
+      "forJungParagraphs": [
+        183,
+        184
+      ],
+      "chapters": [
+        9,
+        8,
+        12
+      ],
+      "picture": {
+        "chapter": 9,
+        "step": 1
+      },
+      "drawBright": "People sit at a long table under a tent, and a huge fish lies on the plate.",
+      "drawDark": "A coiled sea monster drags at a fishing line that comes down from the clouds."
+    },
+    {
+      "id": "star-of-the-sea",
+      "name": "Star of the Sea",
+      "question": "What burns in the sea and gives no light?",
+      "bright": {
+        "title": "Fire of love",
+        "text": "Old books tell of a starfish so hot that everything it touches begins to burn. One writer compares it with the Holy Ghost and his fire.",
+        "paragraphs": [
+          197,
+          198
+        ]
+      },
+      "dark": {
+        "title": "Fire without light",
+        "text": "The same writer also compares it with a fire that burns and does not shine, like the fire of hell.",
+        "paragraphs": [
+          199
+        ]
+      },
+      "forJung": "Old writers often gave one picture two opposite meanings and did not notice it. For Jung this shows that both meanings may belong to one thing.",
+      "forJungParagraphs": [
+        200
+      ],
+      "chapters": [
+        10
+      ],
+      "picture": {
+        "chapter": 10,
+        "step": 2
+      },
+      "drawBright": "A starfish on the sea floor sends warm rays up to the surface.",
+      "drawDark": "The same star glows in a black sea, and the water around it boils without any light."
+    },
+    {
+      "id": "magnet-and-remora",
+      "name": "Magnet and Remora",
+      "question": "How can something tiny stop a great ship?",
+      "bright": {
+        "title": "The pull toward home",
+        "text": "Three Gnostic groups tell of a force like a magnet that gathers what belongs together. The alchemists wanted to draw a precious little fish from the sea with it.",
+        "paragraphs": [
+          239,
+          240,
+          288,
+          291,
+          292
+        ]
+      },
+      "dark": {
+        "title": "The ship stands still",
+        "text": "The same little fish, the remora, held the emperor Caligula’s ship fast, and soon afterward he was murdered. The magnet has only a faint dark side: Augustine shivered at its hidden power.",
+        "paragraphs": [
+          223,
+          243
+        ]
+      },
+      "forJung": "Jung compares the self with both. It is tiny in the wide unconscious, and yet it draws and holds the whole person.",
+      "forJungParagraphs": [
+        219,
+        223,
+        297
+      ],
+      "chapters": [
+        10,
+        11,
+        13
+      ],
+      "picture": {
+        "chapter": 11,
+        "step": 1
+      },
+      "drawBright": "A small magnet hangs from a line, and fishes and iron rings float gently toward it.",
+      "drawDark": "A great warship with full sails stands still because a tiny fish clings to its rudder."
+    },
+    {
+      "id": "stone",
+      "name": "Stone",
+      "question": "Why should the most precious thing look worthless?",
+      "bright": {
+        "title": "Goal of the work",
+        "text": "The stone is the goal of all the alchemists’ work. They also call it the elixir of life and set it beside Christ.",
+        "paragraphs": [
+          122,
+          194
+        ]
+      },
+      "dark": {
+        "title": "A thing without value",
+        "text": "The same stone is called worthless. It is put together from parts that fight each other, and a seam stays visible.",
+        "paragraphs": [
+          57,
+          388,
+          390
+        ]
+      },
+      "forJung": "For Jung the stone is a picture of the whole person, thrown outward into matter. He adds that this whole always reaches beyond what we can know.",
+      "forJungParagraphs": [
+        264
+      ],
+      "chapters": [
+        11,
+        14,
+        10,
+        5,
+        4
+      ],
+      "picture": {
+        "chapter": 11,
+        "step": 6
+      },
+      "drawBright": "A clear, many-sided stone shines on a cushion between sun and moon.",
+      "drawDark": "A rough gray stone lies in the mud of a street, and a cart rolls past it."
+    },
+    {
+      "id": "cross",
+      "name": "Cross",
+      "question": "What does a cross have to do with the four directions?",
+      "bright": {
+        "title": "Four arms, one center",
+        "text": "A cross has four arms that meet in one point. Jung counts it among the old pictures of a whole in four parts.",
+        "paragraphs": [
+          206,
+          304
+        ]
+      },
+      "dark": {
+        "title": "Between two thieves",
+        "text": "On the Cross a man is torn between opposites. On either side of Christ hangs a thief: one will go up and the other down.",
+        "paragraphs": [
+          79,
+          123,
+          402
+        ]
+      },
+      "forJung": "Whoever wants to become whole, Jung says, has to bear the pull of opposites. He finds this suffering pictured in the Cross.",
+      "forJungParagraphs": [
+        79,
+        123,
+        125
+      ],
+      "chapters": [
+        5,
+        14,
+        13,
+        10
+      ],
+      "picture": {
+        "chapter": 5,
+        "step": 6
+      },
+      "drawBright": "An even cross with four equal arms stands inside a circle, with a light in the middle.",
+      "drawDark": "Three crosses stand on a hill, and the sky is bright on one side and black on the other."
+    },
+    {
+      "id": "circle",
+      "name": "Circle",
+      "question": "Why do troubled people draw circles?",
+      "bright": {
+        "title": "Order and center",
+        "text": "Circles with a center appear in many religions as pictures of the whole. Jung recalls an old saying that calls God a circle.",
+        "paragraphs": [
+          59,
+          60,
+          237
+        ]
+      },
+      "dark": {
+        "title": "Wheel of fire",
+        "text": "A circle can also burn. The Bible knows a wheel of birth lit by the fire of hell, and one old book puts hell at the Pole, the hub of the turning sky.",
+        "paragraphs": [
+          209,
+          210,
+          211
+        ]
+      },
+      "forJung": "Jung says his patients draw circles mostly in times of confusion. The circle then sets an order against the chaos.",
+      "forJungParagraphs": [
+        60
+      ],
+      "chapters": [
+        4,
+        10
+      ],
+      "picture": {
+        "chapter": 4,
+        "step": 5
+      },
+      "drawBright": "A round garden with four gates lies around a quiet fountain.",
+      "drawDark": "A burning wheel turns in the night, and small figures cling to its rim."
+    },
+    {
+      "id": "water",
+      "name": "Water",
+      "question": "When does water save, and when does it drown?",
+      "bright": {
+        "title": "Living water",
+        "text": "Some Gnostics speak of a water that gives every creature what suits it. Church writers promise a spring of eternal life within the soul.",
+        "paragraphs": [
+          289,
+          312,
+          336
+        ]
+      },
+      "dark": {
+        "title": "The dark deep",
+        "text": "In a Jewish legend a storm carries the newborn Messiah into the sea. Another story tells of dark water that holds a spark of light prisoner.",
+        "paragraphs": [
+          168,
+          292
+        ]
+      },
+      "forJung": "For Jung the sea is a picture of the unconscious. Things sink into it, and things rise from it, like the fish that became a sign for Christ.",
+      "forJungParagraphs": [
+        168,
+        219,
+        285
+      ],
+      "chapters": [
+        13,
+        8,
+        10,
+        12
+      ],
+      "picture": {
+        "chapter": 13,
+        "step": 1
+      },
+      "drawBright": "A clear spring flows from a rock, and animals and people drink from it side by side.",
+      "drawDark": "A tiny spark sinks into black water while a storm drives high waves over it."
+    },
+    {
+      "id": "north",
+      "name": "North",
+      "question": "Does God live in the North, or the devil?",
+      "bright": {
+        "title": "Seat of the gods",
+        "text": "Several old peoples placed their highest gods in the North and turned that way in prayer. In the Bible Ezekiel’s vision of God comes from there.",
+        "paragraphs": [
+          189,
+          190,
+          191
+        ]
+      },
+      "dark": {
+        "title": "The devil’s wind",
+        "text": "Church writers heard the devil in the cold north wind. Nostradamus expected the great enemy from the North.",
+        "paragraphs": [
+          156,
+          157
+        ]
+      },
+      "forJung": "Jung says that early peoples saw no problem in this, because their gods held both sides. Only when people begin to reflect do the two sides fall apart.",
+      "forJungParagraphs": [
+        191
+      ],
+      "chapters": [
+        9,
+        7
+      ],
+      "picture": {
+        "chapter": 9,
+        "step": 6
+      },
+      "drawBright": "The stars turn in circles around the Pole, and a throne stands at the still point.",
+      "drawDark": "An icy face blows a storm out of a black northern sky."
+    },
+    {
+      "id": "sun-and-moon",
+      "name": "Sun and Moon",
+      "question": "Can the sun be black?",
+      "bright": {
+        "title": "The new light",
+        "text": "Church writers call Christ the new sun. The alchemists compare the whitening of their matter with the full moon or with sunrise.",
+        "paragraphs": [
+          230,
+          366
+        ]
+      },
+      "dark": {
+        "title": "The black sun",
+        "text": "The alchemists also know a black sun and link it with Saturn. It has a double nature, dark and light in one.",
+        "paragraphs": [
+          215,
+          307
+        ]
+      },
+      "forJung": "Jung says that a thing without value by day can stand for the highest in a dream. The light of day does not show everything.",
+      "forJungParagraphs": [
+        53,
+        57
+      ],
+      "chapters": [
+        10,
+        4,
+        13,
+        14
+      ],
+      "picture": {
+        "chapter": 4,
+        "step": 4
+      },
+      "drawBright": "The sun rises over calm water while a pale full moon goes down opposite.",
+      "drawDark": "A black disk with thin rays stands over a leaden landscape."
+    },
+    {
+      "id": "paradise",
+      "name": "Paradise with Four Rivers",
+      "question": "What flows out of Paradise?",
+      "bright": {
+        "title": "Four rivers",
+        "text": "Four rivers leave Paradise. One Gnostic group read three of them as sight, hearing and smell, and the fourth as the mouth that eats and prays.",
+        "paragraphs": [
+          288,
+          311,
+          373
+        ]
+      },
+      "dark": {
+        "title": "The serpent in the garden",
+        "text": "The serpent is at home in the same garden. In Jung’s chain of diagrams Paradise lies below the serpent, on the way down to the stone.",
+        "paragraphs": [
+          372,
+          374,
+          386
+        ]
+      },
+      "forJung": "For Jung the four rivers show a whole in four parts. The garden is a place of innocence, and the way into heavy matter also leads through it.",
+      "forJungParagraphs": [
+        288,
+        373,
+        374
+      ],
+      "chapters": [
+        14,
+        13
+      ],
+      "picture": {
+        "chapter": 13,
+        "step": 4
+      },
+      "drawBright": "A round garden is seen from above, and four rivers flow from its center to the four sides.",
+      "drawDark": "A serpent lies across the garden gate, and behind it steps lead down into dark rock."
+    },
+    {
+      "id": "tree",
+      "name": "Tree",
+      "question": "How deep do the roots of a good tree go?",
+      "bright": {
+        "title": "Seed and crown",
+        "text": "Jesus compares the kingdom of God with a tiny mustard seed that becomes a great tree. Jung counts this among the pictures of the whole.",
+        "paragraphs": [
+          69,
+          310
+        ]
+      },
+      "dark": {
+        "title": "Roots in hell",
+        "text": "Jung repeats an old saying: a tree that wants to touch heaven needs roots in hell. In Paradise, he adds, the serpent is the voice of the tree that tempts Eve.",
+        "paragraphs": [
+          78,
+          372
+        ]
+      },
+      "forJung": "Beside the flower, the tree is the plant that Jung names first as a picture of the self. Its dark roots belong to it as much as its crown.",
+      "forJungParagraphs": [
+        78,
+        356
+      ],
+      "chapters": [
+        5,
+        14,
+        13
+      ],
+      "picture": {
+        "chapter": 13,
+        "step": 1
+      },
+      "drawBright": "A wide tree full of birds stands in the sun, and a tiny seed lies at its foot.",
+      "drawDark": "The same tree is cut open below the ground, and its roots reach into a cave of flames."
+    }
+  ]
+}

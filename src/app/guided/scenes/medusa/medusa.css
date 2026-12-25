@@ -1,0 +1,137 @@
+.medusa {
+  display: grid;
+  grid-template-rows: auto auto;
+  min-width: 0;
+  color: #f4f0e8;
+}
+
+.medusa__stage {
+  position: relative;
+  width: 100%;
+  height: var(--guided-chart-height, 22rem);
+  min-height: 11.5rem;
+  background: #000;
+  overflow: hidden;
+}
+
+.medusa__canvas,
+.medusa__svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.medusa__svg {
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Only the jellyfish and its ring answer to the pointer; names never cover them. */
+.medusa__svg * {
+  pointer-events: none;
+}
+
+.medusa__svg .medusa__grip {
+  pointer-events: all;
+  cursor: grab;
+  touch-action: none;
+}
+
+.medusa.is-dragging .medusa__grip {
+  cursor: grabbing;
+}
+
+.medusa__controls {
+  display: grid;
+  align-content: center;
+  gap: 0.35rem;
+  min-height: 5.1875rem;
+  padding: 0.5rem 0.75rem 0.6rem;
+  border-top: 1px solid rgba(212, 175, 55, 0.38);
+  background: #000;
+  container-type: inline-size;
+}
+
+.medusa__readout {
+  min-height: 1.35em;
+  margin: 0;
+  font-family: var(--font-ui, 'Outfit', sans-serif);
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: #cfc8ba;
+}
+
+.medusa__readout strong {
+  margin-right: 0.55rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  color: #d4af37;
+}
+
+/* Where the sentence needs a second line, the room for it stays, so the picture keeps its height from step to step. */
+@container (max-width: 31.5rem) {
+  .medusa__readout {
+    min-height: 2.7em;
+  }
+}
+
+@media (max-width: 31.5rem) {
+  .medusa__controls {
+    min-height: 6.375rem;
+  }
+}
+
+.medusa__row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.medusa__row[hidden] {
+  display: none;
+}
+
+.medusa__button {
+  flex: none;
+  min-width: 8.2rem;
+  min-height: 2.5rem;
+  padding: 0 0.85rem;
+  border: 1px solid #d4af37;
+  border-radius: 999px;
+  background: transparent;
+  color: #f4f0e8;
+  font: 500 0.875rem/1 var(--font-ui, 'Outfit', sans-serif);
+  cursor: pointer;
+}
+
+.medusa__button:hover {
+  background: #d4af37;
+  color: #000;
+}
+
+.medusa__slider-label {
+  flex: none;
+  font: 500 0.8125rem/1.2 var(--font-ui, 'Outfit', sans-serif);
+  color: #cfc8ba;
+}
+
+.medusa__slider {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 2.5rem;
+  margin: 0;
+  background: transparent;
+  accent-color: #d4af37;
+  cursor: pointer;
+}
+
+.medusa__button:focus-visible,
+.medusa__slider:focus-visible {
+  outline: 2px solid #ffe39c;
+  outline-offset: 3px;
+}

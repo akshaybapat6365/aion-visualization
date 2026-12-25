@@ -1,0 +1,53 @@
+/*
+ * The page frame: black paper, the inks of the book, and the height of the header.
+ * A guided chapter answers to the width of the page it stands in.
+ */
+
+.app-shell {
+  --guided-header: 3.25rem;
+  --g-ink: #f4f0e8;
+  --g-soft: #cfc8ba;
+  --g-gray: #a7a29a;
+  --g-gold: #d4af37;
+  --g-gold-soft: #ffe39c;
+  --g-line: rgba(212, 175, 55, 0.38);
+  --g-hair: rgba(244, 240, 232, 0.16);
+  min-height: 100svh;
+  background: #000;
+  color: var(--g-ink);
+}
+
+/* The first stop of the Tab key: it stays above the window until it has the focus. */
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 60;
+  transform: translateY(-160%);
+  border-radius: 999px;
+  background: var(--g-gold);
+  color: #000;
+  font: 600 1rem/1.2 var(--font-ui);
+  padding: 0.7rem 1.125rem;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.app-shell--guided .app-main {
+  container: guided / inline-size;
+  min-height: 0;
+}
+
+.app-shell--guided :focus-visible {
+  outline: 2px solid var(--g-gold-soft);
+  outline-offset: 3px;
+}
+
+/* Shown for the moment in which a page loads. */
+.guided-loading {
+  min-height: 100svh;
+  background: #000;
+}
