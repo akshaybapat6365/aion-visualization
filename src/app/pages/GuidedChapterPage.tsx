@@ -185,6 +185,16 @@ export default function GuidedChapterPage({ chapterId }: { chapterId: ChapterId 
     goToStep(step);
   };
 
+  /* On a narrow phone the words under the picture can need one line more at the next step. The picture then grows, and the page aims once more. */
+  useEffect(() => {
+    if (!figureRef.current || typeof ResizeObserver === 'undefined') return undefined;
+    const watcher = new ResizeObserver(() => {
+      if (performance.now() < heading.current.until) goToStep(heading.current.step);
+    });
+    watcher.observe(figureRef.current);
+    return () => watcher.disconnect();
+  }, [chapterId, goToStep]);
+
   /* An address that ends in #step-3 opens the chapter at that step, and leaves a visitor who moves alone. */
   useEffect(() => {
     const index = Number(/^#step-(\d)$/.exec(hash)?.[1] ?? 0) - 1;

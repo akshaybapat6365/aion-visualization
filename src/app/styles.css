@@ -20,9 +20,11 @@
   box-sizing: border-box;
 }
 
+/* The header stays on top: whatever the keyboard or a link brings into view stops below it. */
 html {
   background: #000;
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--guided-header, 3.25rem) + 0.625rem);
   overflow-x: hidden;
 }
 

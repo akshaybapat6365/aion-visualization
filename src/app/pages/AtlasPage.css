@@ -476,9 +476,7 @@
     display: none;
   }
 
-  /* The keyboard comes to this name from below: it must not stop under the header. */
   .ideas__groups button {
-    scroll-margin-top: calc(var(--guided-header) + 0.625rem);
     font-size: 1.5rem;
     pointer-events: none;
   }
