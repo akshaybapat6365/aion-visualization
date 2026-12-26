@@ -32,6 +32,7 @@ export interface TimelineOptions extends GuidedSceneOptions {
 const FAR = 0.5;
 /** Time for printing plates in one frame, in milliseconds. */
 const PRINT_TIME = 9;
+const LETTERS = `400 13px ${LABEL_FONT}`;
 
 const smooth = (low: number, high: number, value: number): number => {
   const t = clamp((value - low) / (high - low));
@@ -199,14 +200,13 @@ export default function createTimeline(host: HTMLElement, options: TimelineOptio
     wanted.push({ key: 'small-first', far: 95 }, { key: 'small-second', far: 96 });
     wanted.sort((a, b) => a.far - b.far);
     for (const { key } of wanted) shelf.keep(key);
-    for (const { key } of wanted) {
-      if (shelf.ready(key)) continue;
-      if (performance.now() - start > PRINT_TIME) {
-        request();
-        break;
-      }
-      shelf.print(key);
+    const open = wanted.filter(({ key }) => !shelf.ready(key));
+    for (let next = open.shift(); next; next = open.shift()) {
+      shelf.print(next.key);
+      if (performance.now() - start > PRINT_TIME) break;
     }
+    if (open.length) request();
+    host.classList.toggle('is-printed', !open.length && document.fonts?.check?.(LETTERS) !== false);
 
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     ctx.globalAlpha = 1;
@@ -459,7 +459,7 @@ export default function createTimeline(host: HTMLElement, options: TimelineOptio
     watcher.observe(host);
     watcher.observe(guide);
   }
-  void document.fonts?.load?.(`400 13px ${LABEL_FONT}`).then(request, () => undefined);
+  void document.fonts?.load?.(LETTERS).then(request, () => undefined);
 
   return {
     setStep(index) {
@@ -494,7 +494,7 @@ export default function createTimeline(host: HTMLElement, options: TimelineOptio
       }
       guide.remove();
       strip.remove();
-      host.classList.remove('is-moving');
+      host.classList.remove('is-moving', 'is-printed');
     },
   };
 }

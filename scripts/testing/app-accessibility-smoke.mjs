@@ -14,6 +14,7 @@ const controls = [
 const complete = {
   '/atlas': '.ideas-scene.is-ready',
   '/symbols': '.cabinet:not(:has(canvas:not(.is-printed)))',
+  '/timeline': '.years__scene.is-printed',
 };
 
 async function checkControls(page, report) {
