@@ -7,13 +7,28 @@
   font-weight: 300 900;
 }
 
+/* Source Serif 4, cut to the sizes and weights of the text. Its license asks for another name after a change. */
+@font-face {
+  font-family: 'Aion Text';
+  src: url('../../assets/fonts/Aion-Text-Variable-latin.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 400 600;
+}
+
+@font-face {
+  font-family: 'Outfit';
+  src: url('../../assets/fonts/Outfit-Variable-latin.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 100 900;
+}
+
 :root {
   color-scheme: dark;
   --text: #f4f0e8;
   --gold-soft: #ffe39c;
-  --font-display: 'Aion Fraunces', 'Instrument Serif', ui-serif, serif;
+  --font-display: 'Aion Fraunces', ui-serif, serif;
   --font-ui: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-body: 'Source Serif 4', ui-serif, Georgia, serif;
+  --font-body: 'Aion Text', ui-serif, Georgia, serif;
 }
 
 * {
@@ -58,7 +73,8 @@ input {
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
-summary:focus-visible {
+summary:focus-visible,
+h1:focus-visible {
   outline: 2px solid var(--gold-soft);
   outline-offset: 4px;
 }

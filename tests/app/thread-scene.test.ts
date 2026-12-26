@@ -29,6 +29,8 @@ const PICTURE_SIZES: readonly (readonly [number, number])[] = [
   [868, 645],
   [960, 640],
   [1024, 700],
+  /* phones on their side */
+  [331, 235], [346, 250], [386, 253], [443, 233], [443, 283],
 ];
 
 
@@ -236,6 +238,13 @@ describe('scene of the gold thread', () => {
           });
         }
         for (const label of Array.from(host.querySelectorAll('svg text')).filter(isShown)) expect([INK, GOLD, SOFT]).toContain(label.getAttribute('fill'));
+        if (step === 5) {
+          /* the switch is 40 px high, with a line round it, and stands free between the words and the ground */
+          const middle = Number.parseFloat(host.querySelector<HTMLElement>('.thread-scene__switch')!.style.top);
+          const words = Math.max(...labelBoxes(host).filter(({ text }) => /quaternio|pattern/.test(text)).map(({ y1 }) => y1));
+          expect(middle - 21, `the switch at ${size.join(' x ')}`).toBeGreaterThan(words + 4);
+          expect(middle + 21, `the switch at ${size.join(' x ')}`).toBeLessThan(frameOf(...size).ground - 4);
+        }
       }
       handle.dispose();
     }

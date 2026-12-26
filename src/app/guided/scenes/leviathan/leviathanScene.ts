@@ -67,6 +67,11 @@ const FLAME: Pt = [500, 666];
 const FISH_MOUTH: Pt = [440, 478];
 const BIG_FISH: readonly Pt[] = [[806, 348], [742, 351], [652, 358], [540, 364], [420, 362], [326, 350], [258, 332], [212, 310]];
 const SMALL_FISH: readonly Pt[] = [[214, 552], [196, 557], [170, 569], [142, 588], [118, 612], [102, 640]];
+/** The animal wades: its hooves are just under the water. */
+const HIND_FOOT: Pt = [312, 638];
+const WADE = 634;
+/** In a wide, low picture it wades farther out, so that they stay clear of its name at the edge. */
+export const wadeOf = (height: number, scale: number, narrow: boolean): number => Math.min(WADE, STAGE / 2 + (height / 2 - (narrow ? 16.5 : 26)) / scale);
 const SOUL_FISH: readonly Pt[] = [[388, 544], [368, 544], [336, 546], [302, 545], [272, 540], [250, 532]];
 /** Fish and bull at the place where the serpent has let go of them. */
 const WHOLE: BeastPose = { split: 1, rise: 1, apart: 0 };
@@ -75,11 +80,11 @@ const WHOLE: BeastPose = { split: 1, rise: 1, apart: 0 };
 const PARTS = {
   sky: [-224, -6, 1224, 1012],
   rain: [-50, 104, 1026, 422], 'bank-left': [-108, -87, 378, 196], 'bank-right': [631, -83, 1112, 189], heaven: [299, -38, 703, 291],
-  mountain: [617, 79, 1238, 668], beach: [332, 576, 1072, 788], beasts: [-91, 150, 1010, 690], bull: [560, 256, 969, 485], fish: [-28, 316, 448, 576],
+  mountain: [617, 79, 1410, 668], beach: [332, 576, 1410, 788], beasts: [-91, 150, 1010, 690], bull: [560, 256, 969, 485], fish: [-28, 316, 448, 576],
   temple: [614, 40, 1168, 458], pool: [60, 396, 1256, 551], pylon: [-68, 186, 232, 412], 'fish-gray': [76, 128, 814, 481], 'fish-gold': [76, 128, 814, 481],
   rim: [60, 515, 1335, 570], bier: [-740, 482, 1740, 694], priest: [10, 361, 196, 606], worshipper: [796, 359, 970, 605],
   'soul-gray': [192, 474, 396, 584], 'soul-gold': [192, 474, 396, 584],
-  'small-fish': [45, 522, 222, 684], hind: [215, 464, 430, 660], man: [432, 309, 622, 650],
+  'small-fish': [45, 522, 222, 684], hind: [215, 452, 430, 648], man: [432, 309, 622, 650],
   osiris: [464, 8, 545, 224], 'osiris-glory': [418, -19, 580, 143], twin: [395, 250, 605, 635], flame: [0, 530, 1160, 735],
 } as const satisfies Record<string, Room>;
 type Part = keyof typeof PARTS;
@@ -169,7 +174,7 @@ const createLeviathanScene: GuidedSceneFactory = (host, options) => {
   readout.setAttribute('aria-live', 'polite');
   const readoutName = document.createElement('strong');
   const readoutText = document.createElement('span');
-  readout.append(readoutName, readoutText);
+  readout.append(readoutName, ' ', readoutText);
   const row = document.createElement('div');
   row.className = 'leviathan__row';
   const playButton = document.createElement('button');
@@ -572,8 +577,11 @@ const createLeviathanScene: GuidedSceneFactory = (host, options) => {
     /* then the animal on four feet */
     const a = smooth(0.24, 0.62, s);
     if (a > 0.01) {
-      emerge(ctx, mix(636, 646, a), () => lay(ctx, 'hind', '', (c) => plateOf('hind', 'all', (plate) => drawHind(plate, [312, 650], 1.14, fine, 0.12)).print(c, inks(INK, 1)), (1 - a) * -52, (1 - a) * 92));
-      plateOf('wade', 'all', (plate) => drawRipples(plate, 316, 646, 74, 3, 1, 8)).print(ctx, [tint(INK, 0.8 * a)]);
+      const wade = wadeOf(height, scale, narrow);
+      emerge(ctx, mix(wade - 10, wade, a), () => lay(ctx, 'hind', '', (c) => plateOf('hind', 'all', (plate) => drawHind(plate, HIND_FOOT, 1.14, fine, 0.12)).print(c, inks(INK, 1)), (1 - a) * -52, (1 - a) * 92 + wade - WADE));
+      place(ctx, 0, wade + drop());
+      plateOf('wade', 'all', (plate) => drawRipples(plate, 316, 0, 74, 3, 1, 8)).print(ctx, [tint(INK, 0.8 * a)]);
+      place(ctx);
     }
     /* last the man */
     if (come > 0.01) {
@@ -770,6 +778,8 @@ const createLeviathanScene: GuidedSceneFactory = (host, options) => {
       layer.show(mixOf[index]);
       if (mixOf[index] <= 0.01) return;
       layer.begin();
+      /* on a phone the names of the series go down to the edge, clear of the feet above them */
+      field.margin = narrow ? (index === 2 ? 2 : 5) : 10;
       for (const mark of marksOf(index, stage, { fight: mixPt(a, b, 0.5), narrow })) drawMark(layer, mark, mixOf[index]);
       layer.end();
     });

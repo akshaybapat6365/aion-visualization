@@ -31,9 +31,9 @@ export interface Stop {
 export const STOPS: readonly Stop[] = [
   { year: -11, mark: '11 B.C.', date: '11 B.C.', name: 'Christ', short: 'Christ', text: 'The first door is open: Christ. Now move Saturn.', figure: christ },
   { year: 289, mark: '289', date: 'A.D. 289', name: 'the religion of Mani', short: 'Mani', text: 'The clock strikes: the religion of Mani, light against darkness.', figure: twoPowers },
-  { year: 589, mark: '589', date: 'A.D. 589', name: 'Islam', short: 'Islam', text: 'The clock strikes: Islam. Its sign is the crescent.', figure: crescent },
+  { year: 589, mark: '589', date: 'A.D. 589', name: 'Islam', short: 'Islam', text: 'The clock strikes: Islam, which in fact began about 610. Its sign is the crescent.', figure: crescent },
   { year: 889, mark: '889', date: 'A.D. 889', name: 'no event named', short: 'no event', text: 'The clock strikes, but nobody comes out. Jung names no event here.', figure: null },
-  { year: 1189, mark: '1189', date: 'A.D. 1189', name: 'Pope Innocent III', short: 'Innocent III', text: 'The clock strikes: Pope Innocent III, at the height of papal power.', figure: pope },
+  { year: 1189, mark: '1189', date: 'A.D. 1189', name: 'Pope Innocent III', short: 'Innocent III', text: 'The clock strikes: Pope Innocent III, who in fact reigned from 1198 to 1216.', figure: pope },
   { year: 1489, mark: '1489', date: 'A.D. 1489', name: 'a split in the Church', short: 'Church splits', text: 'The clock strikes: a split in the Church.', figure: splitChurch },
   { year: 1789, mark: '1789', date: 'A.D. 1789', name: 'the Antichrist', short: 'Antichrist', text: 'Twelve o’clock: the Antichrist. He was simply the next stroke.', figure: enemy },
 ];
@@ -372,8 +372,8 @@ export const cardinalAt = (art: Art): Pt => {
 /** Middle of the great fish in the last step. */
 export const greatAt = ({ width: w, height: h, narrow }: Frame): Pt => [(narrow ? 0.60 : 0.62) * w, 0.697 * h];
 
-/** Keep the meeting of the planets visible just to the left of the glass. */
-export const glassAt = (look: Look, r: number): Pt => [look.x + 0.765 * r, look.y - RIM * look.r - 0.035 * r];
+/** Keep the meeting of the planets visible just to the left of the glass, and its handle inside a low picture. */
+export const glassAt = (look: Look, r: number): Pt => [look.x + 0.765 * r, Math.max(look.y - RIM * look.r - 0.035 * r, 1.02 * r)];
 
 /** Foot of Nostradamus at his desk. */
 export const writerAt = (art: Art): Pt => {

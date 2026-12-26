@@ -73,10 +73,11 @@ export function labelsOf(step: number, art: Art, look: Look, size: number): Labe
   if (step === 3) {
     const [a, b] = art.ladder.gap;
     const middle = (a + b) / 2;
+    const below = near.ground - (narrow ? row + 7 : 34 * n);
     return [
       { key: 'pictures', lines: narrow ? lines(INK, 'the pictures', 'of the Church') : lines(INK, 'the pictures of the Church'), spots: [spot(near.axis + near.half + 40 * n, near.spring - 30 * n, 'start')] },
-      { key: 'believed', lines: lines(GOLD, 'believed,', 'no longer', 'experienced'), spots: [spot(left, middle - row * 0.62, 'end')] },
-      { key: 'ladder', lines: narrow ? lines(INK, 'from dogma', 'to experience') : lines(INK, 'from dogma to', 'inner experience'), spots: [spot(left, near.ground - (narrow ? row + 7 : 34 * n), 'end')] },
+      { key: 'believed', lines: lines(GOLD, 'believed,', 'no longer', 'experienced'), spots: [spot(left, Math.min(middle - row * 0.62, below - 2 * row - 14), 'end')] },
+      { key: 'ladder', lines: narrow ? lines(INK, 'from dogma', 'to experience') : lines(INK, 'from dogma to', 'inner experience'), spots: [spot(left, below, 'end')] },
       { key: 'person', lines: lines(INK, 'person', 'of today'), spots: [spot(beside + (narrow ? 3 : 6), py - 0.56 * art.personSize, 'start')] },
     ];
   }

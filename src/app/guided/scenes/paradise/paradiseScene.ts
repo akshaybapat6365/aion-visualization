@@ -115,7 +115,7 @@ const createParadiseScene: GuidedSceneFactory = (host, options) => {
   line.setAttribute('aria-live', 'polite');
   const lineName = document.createElement('strong');
   const lineText = document.createElement('span');
-  line.append(lineName, lineText);
+  line.append(lineName, ' ', lineText);
   root.append(picture, line);
   host.appendChild(root);
 

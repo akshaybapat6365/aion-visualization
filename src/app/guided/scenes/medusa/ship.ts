@@ -3,7 +3,7 @@
  * with its bow to the right; the point 0, 0 is the waterline under its main mast.
  */
 
-import { BLACK, GRAY, INK, SOFT, Sketch, along, between, chance, curve, even, hatch, mix, reversed, trace } from './ink';
+import { BLACK, GRAY, INK, SOFT, Sketch, between, chance, curve, even, hatch, mix, reversed, trace } from './ink';
 import type { Dot, Ink, Line } from './ink';
 
 /** A sail that the wind from the left fills: both sides swing to the right, the foot lifts. */
@@ -59,9 +59,11 @@ function shrouds(ink: Ink, x: number, top: number, foot: number, from: number, t
   }
 }
 
-const keel = curve([[58, 27], [0, 29], [-70, 29], [-93, 26]], 6);
-/** The remora grips the flat run of the keel, a little aft of the main mast. */
-export const KEEL_CONTACT = along(keel, 0.64);
+/** The rudder lies between the stern post and its free edge, both drawn from the foot up. */
+const POST: readonly Dot[] = [[-95, 29], [-97, 6], [-103, -13]];
+const FREE_EDGE: readonly Dot[] = [[-120, 29], [-117, 6], [-110, -13]];
+/** The remora grips the foot of the rudder. */
+export const RUDDER_CONTACT: Dot = [-111, 29];
 
 export function makeShip(coarse: number): Sketch {
   const ink = new Sketch();
@@ -71,6 +73,7 @@ export function makeShip(coarse: number): Sketch {
   const deck = curve([[-118, -66], [-96, -60], [-76, -55]], 6);
   const decks: Dot[] = [[-76, -55], [-74, -45], [-38, -38], [-36, -31], [0, -27], [44, -29], [46, -39], [84, -45], [99, -47]];
   const stem = curve([[99, -47], [103, -34], [101, -16], [92, 4], [76, 20], [58, 27]], 6);
+  const keel = curve([[58, 27], [0, 29], [-70, 29], [-93, 26]], 6);
   const stern = curve([[-93, 26], [-96, 6], [-102, -10], [-112, -26], [-119, -46], [-118, -66]], 6);
   const hull = [...deck, ...decks.flat(), ...stem, ...keel, ...stern];
 
@@ -173,10 +176,18 @@ export function makeShip(coarse: number): Sketch {
   /* rail posts */
   for (let x = -30; x < 42; x += 6 * coarse) ink.line([x, -30, x, -34], 0.7, INK, 0.9, 'none');
   ink.line([-34, -36, 0, -33, 43, -35], 0.9, INK, 1, 'none');
-  /* rudder */
-  const rudder = [-96, 0, -106, 2, -109, 27, -95, 28];
+  /* rudder: a broad blade of upright planks under iron straps, brighter than the hull under water */
+  const post = even(curve(POST, 6), 12);
+  const free = even(curve(FREE_EDGE, 6), 12);
+  const rudder = [...post, ...reversed(free)];
   ink.area(rudder, BLACK, 1);
-  ink.line([...rudder, -96, 0], 1.2, GRAY, 1, 'none');
+  if (fine) {
+    ink.inside(rudder, () => {
+      for (const plank of [5, 10, 15, 20]) ink.line(post.map((value, index) => (index % 2 ? value : value - plank)), 0.6, INK, 0.7, 'none');
+    });
+  }
+  for (const i of fine ? [3, 7] : [5]) ink.line([post[2 * i], post[2 * i + 1], free[2 * i], free[2 * i + 1]], fine ? 1.8 : 1.2, INK, 1, 'none');
+  ink.line([...rudder, rudder[0], rudder[1]], 1.5, INK, 1, 'none');
   return ink;
 }
 

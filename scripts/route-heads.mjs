@@ -1,7 +1,10 @@
 // Gives every address of the site its own title, description and picture, so that a shared link
-// (in a message, in a search result) shows the page it leads to. Runs at the end of every build.
+// (in a message, in a search result) shows the page it leads to, and its words for readers without
+// JavaScript. Runs at the end of every build.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+
+import { escape, plainPages, withPlain } from './plain-pages.mjs';
 
 const SITE = 'https://aion-jung.vercel.app';
 export const PAGES = [
@@ -11,8 +14,6 @@ export const PAGES = [
   ['/symbols', 'Symbols', 'Fish, serpent, lion, stone: the great symbols of the book and the two sides of each.'],
   ['/about', 'About', 'What this book says, how these pages tell it, and where others disagree with Jung.'],
 ];
-
-const escape = (text) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 /**
  * Writes the words of one page into the head of index.html.
@@ -36,9 +37,18 @@ export function headFor(html, { route, title, text, picture, alt }) {
   return page;
 }
 
-export async function writeRouteHeads(root, dist) {
-  const read = async (name) => JSON.parse(await readFile(path.join(root, 'src/data/aion-core', name), 'utf8')).chapters;
-  const [chapters, contents] = await Promise.all([read('chapters.json'), read('chapter-content.json')]);
+/** The files that hold the words of the site, as plainPages takes them. */
+export async function readWords(root) {
+  const read = async (name) => JSON.parse(await readFile(path.join(root, name), 'utf8'));
+  const names = ['chapters', 'chapter-content', 'ideas', 'timeline', 'symbols-two-sides', 'about'];
+  const [{ chapters }, { chapters: contents }, ideas, { events }, { symbols }, about] = await Promise.all(names.map((name) => read(`src/data/aion-core/${name}.json`)));
+  return { chapters, contents, ideas, events, symbols, about, plates: await read('scripts/plates/steps.json') };
+}
+
+export async function writeRouteHeads(root, dist, base) {
+  const words = await readWords(root);
+  const { chapters, contents } = words;
+  const plain = plainPages(words, base);
   const html = await readFile(path.join(dist, 'index.html'), 'utf8');
   const pages = PAGES.map(([route, title, text]) => ({ route, title, text }));
   for (const chapter of chapters) {
@@ -53,8 +63,9 @@ export async function writeRouteHeads(root, dist) {
   for (const page of pages) {
     const file = path.join(dist, page.route, 'index.html');
     await mkdir(path.dirname(file), { recursive: true });
-    await writeFile(file, headFor(html, page));
+    await writeFile(file, withPlain(headFor(html, page), plain[page.route]));
   }
+  await writeFile(path.join(dist, 'index.html'), withPlain(html, plain['/']));
   return pages.length;
 }
 
@@ -67,7 +78,7 @@ export function routeHeads() {
       config = resolved;
     },
     async closeBundle() {
-      await writeRouteHeads(config.root, path.resolve(config.root, config.build.outDir));
+      await writeRouteHeads(config.root, path.resolve(config.root, config.build.outDir), config.base);
     },
   };
 }

@@ -13,7 +13,7 @@ import { Shelf } from '../../src/app/guided/scenes/timeline/shelf';
 import { Sky } from '../../src/app/guided/scenes/timeline/sky';
 import createTimeline from '../../src/app/guided/scenes/timeline/timelineScene';
 import { Burin } from '../../src/app/guided/scenes/timeline/tools';
-import { CENTURIES, EVENTS, FIELD, JOINT, PLACES, centuryOf, nearestEvent, shareOf, xOf, yearAt, yearName, yearOfShare } from '../../src/app/guided/scenes/timeline/years';
+import { CENTURIES, EVENTS, FIELD, JOINT, LAST, PLACES, centuryOf, nearestEvent, shareOf, xOf, yearAt, yearName, yearOfShare } from '../../src/app/guided/scenes/timeline/years';
 import TimelinePage from '../../src/app/pages/TimelinePage';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -179,6 +179,29 @@ describe('the strip', () => {
     expect(guide.getAttribute('aria-valuetext')).toBe('before 1202: Joachim announces the Holy Ghost');
     scene.dispose();
     expect(container.childElementCount).toBe(0);
+  });
+
+  test.each([320, 363, 468, 640])('gives every event a place of 40 pixels in a strip %i high, and no two of them share one', (high) => {
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+    layOut(390, high);
+    const { scene, strip, marks } = build();
+    const k = (Number.parseFloat((strip.firstElementChild as HTMLElement).style.width) - 390) / LAST;
+    const places = marks.map(({ style, parentElement }, index) => {
+      const [left, top, wide, tall] = [style.left, style.top, style.width, style.height].map((value) => Number.parseFloat(value));
+      const x0 = Number.parseFloat(parentElement!.style.left) + left;
+      return { name: EVENTS[index].title, own: 195 + PLACES[index] * k, x0, x1: x0 + wide, y0: top, y1: top + tall };
+    });
+    places.forEach(({ name, own, x0, x1, y0, y1 }, index) => {
+      expect(Math.min(x1 - x0, y1 - y0), name).toBeGreaterThanOrEqual(39.99);
+      expect(own - x0, name).toBeGreaterThanOrEqual(0);
+      expect(x1 - own, name).toBeGreaterThanOrEqual(0);
+      expect(y1, name).toBeLessThanOrEqual(high + 0.01);
+      for (const other of places.slice(index + 1)) {
+        const shared = Math.min(x1, other.x1) - Math.max(x0, other.x0) > 0.01 && Math.min(y1, other.y1) - Math.max(y0, other.y0) > 0.01;
+        expect(shared, `${name} and ${other.name}`).toBe(false);
+      }
+    });
+    scene.dispose();
   });
 
   test('brings an event under the needle and says when it rests', () => {

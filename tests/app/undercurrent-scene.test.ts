@@ -31,6 +31,8 @@ const PICTURE_SIZES: readonly (readonly [number, number])[] = [
   [868, 645],
   [960, 640],
   [1024, 700],
+  /* phones on their side */
+  [331, 253], [346, 224], [346, 268], [443, 233], [443, 283],
 ];
 
 /** The words that every step must show, wide and on a phone. */
@@ -377,7 +379,7 @@ describe('the picture of chapter 12', () => {
       expect(lampOf(host).year).toBe(year);
       expect(lampOf(host).open).toBe(Math.round(openingOf(year) * 100));
       expect(range.getAttribute('aria-valuetext')).toBe(`${nameOfCentury(year)}: ${wordsOfYear(year)}`);
-      expect(lineOf(host)).toBe(`${nameOfCentury(year)}.${wordsOfYear(year)}`);
+      expect(lineOf(host)).toBe(`${nameOfCentury(year)}. ${wordsOfYear(year)}`);
       told.add(wordsOfYear(year));
     }
     expect(told.size).toBe(5);

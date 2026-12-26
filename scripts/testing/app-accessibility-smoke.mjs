@@ -4,8 +4,9 @@ import {
   readText, routes, runSuite,
 } from './page-frame.mjs';
 
+// A heading can take the focus when the page moves to it. That does not make it a control.
 const controls = [
-  'a[href]', 'button', 'input:not([type=hidden])', 'select', 'textarea', 'summary', '[onclick]', '[tabindex]',
+  'a[href]', 'button', 'input:not([type=hidden])', 'select', 'textarea', 'summary', '[onclick]', '[tabindex]:not(h1, h2)',
   '[role=button]', '[role=link]', '[role=checkbox]', '[role=radio]', '[role=switch]', '[role=slider]', '[role=tab]',
 ].join(',');
 

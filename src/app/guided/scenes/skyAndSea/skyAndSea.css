@@ -1,4 +1,5 @@
 .sky-sea {
+  position: relative;
   display: grid;
   grid-template-rows: auto auto;
   min-width: 0;
@@ -31,30 +32,59 @@
   user-select: none;
 }
 
-/* A thread answers along its whole length; the drawing under it shows the state. */
+.sky-sea__handles {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* A thread answers along its whole length, a name in a field around the word; the drawing under them shows the state. */
+.sky-sea__strand,
 .sky-sea__thread {
   position: absolute;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sky-sea__strand {
+  cursor: grab;
+  touch-action: none;
+}
+
+.sky-sea.is-pulling .sky-sea__strand {
+  cursor: grabbing;
+}
+
+.sky-sea__strand i {
+  position: absolute;
+  width: 26px;
+  transform-origin: 50% 100%;
+}
+
+.sky-sea__strand i[hidden] {
+  display: none;
+}
+
+.sky-sea__thread {
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: 10px;
   background: transparent;
   color: transparent;
   font-size: 0;
-  cursor: grab;
-  touch-action: none;
-  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* The field of the second name reaches down beside the first one and must not lie on its word. */
+.sky-sea__thread:first-of-type {
+  z-index: 1;
 }
 
 .sky-sea__thread[hidden] {
   display: none;
 }
 
-.sky-sea.is-pulling .sky-sea__thread {
-  cursor: grabbing;
-}
-
-/* The keyboard focus is a second ring round the end of the thread, so that it crosses no word. */
+/* The ring of the focus keeps close to the word, so that it crosses no other. */
 .sky-sea__thread:focus-visible {
   outline: none;
 }
@@ -62,13 +92,13 @@
 .sky-sea__thread:focus-visible::after {
   content: '';
   position: absolute;
-  top: calc(var(--ring-y) - var(--ring-size) / 2);
-  left: calc(var(--ring-x) - var(--ring-size) / 2);
+  top: calc(var(--word-y) - 5px);
+  left: calc(var(--word-x) - 7px);
   box-sizing: border-box;
-  width: var(--ring-size);
-  height: var(--ring-size);
+  width: calc(var(--word-width) + 14px);
+  height: calc(var(--word-height) + 10px);
   border: 2px solid #ffe39c;
-  border-radius: 50%;
+  border-radius: 6px;
 }
 
 .sky-sea__line {
@@ -85,7 +115,7 @@
 }
 
 .sky-sea__line strong {
-  margin-right: 0.5rem;
+  margin-right: 0.25rem;
   color: #d4af37;
   font-weight: 600;
 }

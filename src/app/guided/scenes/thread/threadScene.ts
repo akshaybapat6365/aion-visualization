@@ -12,12 +12,12 @@
 import { BLACK, GOLD, INK, LABEL_FONT, LabelField, Layer, SVG_NS, ease, followPointer } from '../../sceneKit';
 import type { LabelLine, Spot } from '../../sceneKit';
 import type { GuidedSceneFactory } from '../../types';
-import { CARRIERS, CARRIER_PLACES, LONG, ROLES, SHORT, cast, frameOf, innerX, locketAt, onSag, relief, sag, square, threads, yoked } from './compose';
+import { CARRIERS, CARRIER_PLACES, LONG, ROLES, SHORT, cast, frameOf, innerX, locketAt, onSag, relief, sag, threads, yoked } from './compose';
 import type { Frame, Role, Stand, Threads } from './compose';
 import { TAU, clamp, lerp, smooth } from './engrave';
 import type { Palette, Plate, Pt } from './engrave';
 import { PORTRAITS } from './figures';
-import { CARRIER_NAMES, cornersOf, labelSizeOf, labelsOf, ringOf, rowOf } from './labels';
+import { CARRIER_NAMES, cornersOf, inSquare, labelSizeOf, labelsOf, ringOf, rowOf } from './labels';
 import type { LabelSpec } from './labels';
 import { earth, hills, road, stairs } from './land';
 import { POSES, begin, father, girl, head, lady, limb, man, mixPose, mother, profileHead, son } from './people';
@@ -235,7 +235,7 @@ const createThreadScene: GuidedSceneFactory = (host, options) => {
   line.setAttribute('aria-live', 'polite');
   const lineName = document.createElement('strong');
   const lineText = document.createElement('span');
-  line.append(lineName, lineText);
+  line.append(lineName, ' ', lineText);
   root.append(picture, line);
   host.appendChild(root);
 
@@ -1148,8 +1148,7 @@ const createThreadScene: GuidedSceneFactory = (host, options) => {
       const right = Math.min(width - 2, x + wide / 2);
       Object.assign(button.style, { left: `${x - wide / 2}px`, top: `${top}px`, width: `${right - x + wide / 2}px`, height: `${low - top}px` });
     });
-    const { top: upper } = square(frame);
-    four.style.top = `${lerp(upper, frame.ground, frame.narrow ? 0.66 : 0.6)}px`;
+    four.style.top = `${inSquare(frame).four}px`;
     prepareAll();
     updateWords();
     showLabels();

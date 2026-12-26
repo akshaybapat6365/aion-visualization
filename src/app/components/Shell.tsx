@@ -7,6 +7,8 @@ import { pageTitle, resolveRoute } from '../routes';
 import Header from './Header';
 
 import '../guided/guided-shell.css';
+/* what the pages share comes before their own styles, which arrive later */
+import './book.css';
 
 export default function Shell({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();

@@ -22,6 +22,8 @@ export function labelsOf(step: number, frame: Frame, look: Look, art: Art, size:
   const mid = w / 2;
   const row = size + 3;
   const under = ground + size + (narrow ? 1 : 4);
+  /** In a flat picture two labels have a second place, where the first is too close to another. */
+  const flat = narrow && h < 262;
   const spot = (x: number, y: number, anchor: Spot['anchor'] = 'middle'): Spot => ({ x, y, anchor });
 
   if (step === 0) {
@@ -31,7 +33,7 @@ export function labelsOf(step: number, frame: Frame, look: Look, art: Art, size:
       { key: 'ram-age', lines: lines(INK, narrow ? 'the Ram' : 'Age of the Ram'), spots: [spot(narrow ? 5 : 12, rim(narrow ? 40 : 66), 'start')] },
       { key: 'fish-age', lines: lines(INK, narrow ? 'the Fishes' : 'Age of the Fishes'), spots: [spot(w - (narrow ? 5 : 12), rim(w - (narrow ? 40 : 66)), 'end')] },
       { key: 'overlap', lines: lines(GOLD, short ? 'first century' : 'first century: both ages'), spots: [spot(mid, rim(mid))] },
-      { key: 'same', lines: short ? lines(GOLD, 'staff, ram, fish') : lines(GOLD, 'both with staff,', 'ram and fish'), spots: [spot(mid, look.heroY - 0.187 * 1.5 * look.heroSize - (narrow ? 4 : short ? 8 : 10 + row))] },
+      { key: 'same', lines: short ? lines(GOLD, 'staff, ram, fish') : lines(GOLD, 'both with staff,', 'ram and fish'), spots: [spot(mid, look.heroY - 0.187 * 1.5 * look.heroSize - (narrow ? 4 : short ? 8 : 10 + row)), ...(flat ? [spot(mid, under)] : [])] },
       { key: 'attis', lines: lines(INK, 'Attis'), spots: [spot(mid - art.stand, under)] },
       { key: 'christ', lines: lines(INK, 'Christ'), spots: [spot(mid + art.stand, under)] },
     ];
@@ -51,7 +53,7 @@ export function labelsOf(step: number, frame: Frame, look: Look, art: Art, size:
       { key: 'sides', lines: lines(INK, narrow ? 'later: two Messiahs' : 'later tradition: two Messiahs'), spots: [spot(mid - 0.02 * u, 0.36 * h), spot(mid, 0.33 * h)] },
       { key: 'joseph', lines: lines(INK, 'son of Joseph, dies'), spots: narrow ? [spot(5, under, 'start')] : [spot(kings.left - 0.01 * u, under + 6)] },
       { key: 'david', lines: lines(INK, 'son of David, wins'), spots: [spot(kings.right, under + (narrow ? 0 : 6)), spot(w - (narrow ? 5 : 14), under + (narrow ? 0 : 4), 'end')] },
-      { key: 'child', lines: lines(GOLD, narrow ? 'older: the hidden child' : 'older legend: the child hidden in the sea'), spots: [spot(mid, low)] },
+      { key: 'child', lines: lines(GOLD, narrow ? 'older: the hidden child' : 'older legend: the child hidden in the sea'), spots: [spot(mid, low), ...(flat ? [spot(mid, 0.555 * h)] : [])] },
     ];
   }
   if (step === 3) {

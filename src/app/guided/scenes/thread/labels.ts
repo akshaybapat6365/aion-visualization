@@ -23,6 +23,21 @@ export const rowOf = (size: number): number => size + 3;
 /** The ring before the name of a woman: its radius and the room that it takes. */
 export const ringOf = (narrow: boolean): { r: number; room: number } => (narrow ? { r: 3.4, room: 10 } : { r: 5, room: 17 });
 
+/** Height of the switch in the square of the last picture. */
+export const SWITCH = 42;
+
+/** The first of the two lines in that square, and the middle of the switch under them: a low picture sets them closer. */
+export function inSquare(frame: Frame): { words: number; four: number } {
+  const { narrow, ground } = frame;
+  const { top } = square(frame);
+  const size = labelSizeOf(frame);
+  const tall = ground - top;
+  const under = rowOf(size) + 0.24 * size;
+  const gap = (tall - SWITCH - under - 0.72 * size) / 3;
+  const words = top + Math.min((narrow ? 1.75 : 2.6) * size, gap + 0.72 * size);
+  return { words, four: Math.max(top + (narrow ? 0.66 : 0.6) * tall, words + under + Math.min(6, gap) + SWITCH / 2) };
+}
+
 /** The names of the three women, as the picture and the buttons over them show them. */
 export const CARRIER_NAMES = ['mother', 'first love', 'later love'] as const;
 
@@ -147,7 +162,7 @@ export function labelsOf(step: number, frame: Frame, course: Threads, size: numb
     { key: 'woman', lines: lines(INK, 'woman'), spots: [spot(people.lady.x, band)] },
     { key: 'world', lines: lines(SOFT, 'in the world'), spots: [spot(0.5 * w, band)] },
     { key: 'beyond', lines: narrow ? lines(SOFT, 'beyond', 'consciousness') : lines(SOFT, 'beyond consciousness'), spots: [spot((x0 + 2.15 * head + x1 - 2.15 * head) / 2, top - size * 0.55 - (narrow ? row : 0))] },
-    { key: 'quaternio', lines: lines(GOLD, 'marriage quaternio:', 'a pattern for the self'), spots: [spot(0.5 * w, top + (narrow ? 1.75 : 2.6) * size)] },
+    { key: 'quaternio', lines: lines(GOLD, 'marriage quaternio:', 'a pattern for the self'), spots: [spot(0.5 * w, inSquare(frame).words)] },
   ];
 }
 

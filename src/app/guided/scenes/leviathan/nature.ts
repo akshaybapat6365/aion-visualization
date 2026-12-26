@@ -258,6 +258,10 @@ function crag(plate: Plate, apex: Pt, left: Pt, right: Pt, seed: number, fine: b
   });
 }
 
+/** The land goes on past the side of a very wide picture. */
+const LAND_END = 1400;
+const onward = (edge: readonly Pt[], seed: number): Pt[] => Array.from({ length: 24 }, (_, i) => [mix(1060, LAND_END, (i + 1) / 24), edge[edge.length - 1][1] + 2 * drift(i * 0.7, seed)] as Pt);
+
 const LEDGE_TOP: readonly Pt[] = [[626, 500], [642, 482], [690, 473], [770, 470], [850, 472], [930, 468], [1060, 462]];
 
 export function drawMountain(plate: Plate, fine: boolean): void {
@@ -267,12 +271,14 @@ export function drawMountain(plate: Plate, fine: boolean): void {
   crag(plate, [1002, 252], [850, 440], [1170, 440], 47, fine);
   const top = curve(LEDGE_TOP, 60);
   const edge: Pt[] = Array.from({ length: 60 }, (_, i) => [top.x[i], top.y[i] + 2.4 * drift(i * 0.8, 71)]);
-  const cliff = pathOf((p) => form(p, [...edge, [1060, 660], [965, 600], [868, 566], [780, 542], [712, 518], [664, 504]]));
+  const far = onward(edge, 73);
+  const cliff = pathOf((p) => form(p, [...edge, ...far, [LAND_END, 860], [1060, 660], [965, 600], [868, 566], [780, 542], [712, 518], [664, 504]]));
   plate.contour(cliff, 0.4, 0);
   plate.lines((p) => {
     stroke(p, edge.filter((_, i) => i % 2 === 0), 1.5 * u, () => 1, 80);
+    stroke(p, [edge[58], ...far], 1.5 * u, even, 40);
     for (let row = 0; row < 3; row += 1) {
-      for (let i = 0; i < (fine ? 64 : 30); i += 1) {
+      for (let i = 0; i < (fine ? 120 : 56); i += 1) {
         const f = (i + chance(i + row * 90)) / (fine ? 64 : 30);
         const x = mix(660, 1050, f);
         const y = 496 + row * 27 + 60 * (f - 0.2) * row * 0.5 + 8 * drift(f * 9, row);
@@ -282,12 +288,12 @@ export function drawMountain(plate: Plate, fine: boolean): void {
       }
     }
     const count = fine ? 150 : 74;
-    for (let i = 0; i < count; i += 1) {
+    for (let i = 0; i < count * 1.78; i += 1) {
       const f = (i + 0.5) / count;
       const j = Math.min(58, Math.floor(f * 59));
       const a = edge[j];
       const group = drift(f * 17, 9);
-      const long = (group > 0 ? 62 : 30) * (0.5 + 0.7 * chance(i * 3)) * mix(0.35, 1.1, f);
+      const long = (group > 0 ? 62 : 30) * (0.5 + 0.7 * chance(i * 3)) * mix(0.35, 1.1, Math.min(1, f));
       const x = mix(edge[0][0], edge[59][0], f);
       stroke(p, [[x, a[1] + 1.5], [x + 3 + 5 * drift(i * 0.4, 4), a[1] + long * 0.5], [x - 2, a[1] + long]], u * mix(0.6, 1, chance(i)), fade, 8);
     }
@@ -307,18 +313,20 @@ export function drawBeach(plate: Plate, fine: boolean): void {
   const { u } = plate;
   const top = curve(BEACH, 70);
   const edge: Pt[] = Array.from({ length: 70 }, (_, i) => [top.x[i], top.y[i] + 2 * drift(i * 0.7, 12)]);
-  const land = pathOf((p) => form(p, [...edge, [1060, 780], [340, 780]]));
+  const far = onward(edge, 12);
+  const land = pathOf((p) => form(p, [...edge, ...far, [LAND_END, 780], [340, 780]]));
   plate.contour(land, 0.4, 0);
   plate.lines((p) => {
     stroke(p, edge.filter((_, i) => i % 2 === 0), 1.35 * u, (t) => 0.5 + 0.5 * t, 90);
+    stroke(p, [edge[68], ...far], 1.35 * u, even, 40);
     /* the last thin wave that runs out on the sand */
     for (let k = 0; k < 3; k += 1) {
       const shift = 7 + k * 6;
       stroke(p, edge.slice(2 + k * 2, 42 - k * 6).filter((_, i) => i % 3 === 0).map(([x, y]) => [x + shift * 0.9, y + shift * 0.75] as Pt), (0.8 - k * 0.15) * u, swell, 60);
     }
     const count = fine ? 330 : 130;
-    for (let i = 0; i < count; i += 1) {
-      const x = mix(420, 1040, chance(i * 3 + 7));
+    for (let i = 0; i < count * 1.58; i += 1) {
+      const x = i < count ? mix(420, 1040, chance(i * 3 + 7)) : mix(1040, LAND_END, chance(i * 3 + 7));
       const base = edge[clamp(Math.round(((x - 352) / 708) * 69), 0, 69)][1];
       const y = base + 12 + 90 * Math.pow(chance(i * 7 + 3), 1.4);
       const long = mix(3, 16, chance(i * 11)) * (0.6 + (y - base) / 60);

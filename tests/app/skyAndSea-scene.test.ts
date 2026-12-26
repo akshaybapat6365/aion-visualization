@@ -1,8 +1,10 @@
 // @vitest-environment jsdom
+import { readFileSync } from 'node:fs';
+
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import { BLACK, GOLD, INK, MIN_LABEL_SIZE, estimateTextWidth } from '../../src/app/guided/sceneKit';
-import { Art, GROUPS, STEP_COUNT, THREADS, frameOf, looksOf, posed } from '../../src/app/guided/scenes/skyAndSea/compose';
+import { Art, GROUPS, STEP_COUNT, THREADS, frameOf, looksOf, posed, rimAt } from '../../src/app/guided/scenes/skyAndSea/compose';
 import type { Plate, Pt } from '../../src/app/guided/scenes/skyAndSea/engrave';
 import createSkyAndSeaScene, { notes } from '../../src/app/guided/scenes/skyAndSea/skyAndSeaScene';
 import type { GuidedSceneHandle } from '../../src/app/guided/types';
@@ -29,6 +31,22 @@ const PICTURE_SIZES: readonly (readonly [number, number])[] = [
   [868, 645],
   [960, 640],
   [1024, 700],
+  /* phones on their side */
+  [331, 235], [346, 250], [386, 253], [443, 233], [443, 283],
+];
+
+/** Phones on their side, where the page is as high as the window. */
+const LOW_SIZES: readonly (readonly [number, number])[] = [
+  [346, 224],
+  [346, 250],
+  [352, 235],
+  [366, 268],
+  [366, 250],
+  [418, 583],
+  [444, 283],
+  [464, 283],
+  [464, 238],
+  [563, 367],
 ];
 
 /** The words that every step must show, wide and on a phone. */
@@ -78,7 +96,19 @@ const wordsOf = (host: Element): string => labelBoxes(host).map(({ text }) => te
 
 const buttonsOf = (host: Element): HTMLButtonElement[] => Array.from(host.querySelectorAll<HTMLButtonElement>('.sky-sea__thread'));
 
+/** The threads themselves, which can be tapped and pulled. */
+const strandsOf = (host: Element): HTMLElement[] => Array.from(host.querySelectorAll<HTMLElement>('.sky-sea__strand'));
+
+/** Where a control lies in the picture. */
+function areaOf({ style }: HTMLElement) {
+  const [x0, y0, wide, high] = [style.left, style.top, style.width, style.height].map((value) => Number.parseFloat(value));
+  return { x0, y0, wide, high, x1: x0 + wide, y1: y0 + high };
+}
+
 const gapOf = (host: Element, key: string): number => Number(host.querySelector(`[data-thread-line="${key}"]`)?.getAttribute('data-gap'));
+
+type Area = Record<'x0' | 'x1' | 'y0' | 'y1', number>;
+const meet = (a: Area, b: Area): boolean => Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0) > 0 && Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0) > 0;
 
 /** Every cut of the Christian fish, as it hangs in a step. */
 function fishPoints(width: number, height: number, step: number): Pt[] {
@@ -314,12 +344,65 @@ describe('the picture of chapter 8', () => {
   test('gives every thread room for a finger on the smallest phone', () => {
     setPictureSize(320, 255);
     open({ initialStep: 4 });
-    const areas = buttonsOf(host).map(({ style }) => ({ x: Number.parseFloat(style.left), wide: Number.parseFloat(style.width), high: Number.parseFloat(style.height) }));
-    areas.forEach(({ x, wide, high }, index) => {
+    const areas = strandsOf(host).map(areaOf);
+    expect(areas).toHaveLength(6);
+    areas.forEach(({ x0, wide, high }, index) => {
       expect(wide).toBeGreaterThanOrEqual(28);
       expect(high).toBeGreaterThanOrEqual(80);
-      if (index) expect(x).toBeGreaterThanOrEqual(areas[index - 1].x + areas[index - 1].wide - 1);
+      if (index) expect(x0).toBeGreaterThanOrEqual(areas[index - 1].x1 - 1);
     });
+  });
+
+  test('makes every name a control with room for a finger, and no two of them share a place on a phone', () => {
+    for (const [width, height] of [...PICTURE_SIZES, ...LOW_SIZES]) {
+      setPictureSize(width, height);
+      const handle = open({ initialStep: 4 });
+      const fish = fishPoints(width, height, 4);
+      const areas = buttonsOf(host).map(areaOf);
+      const words = THREADS.map(({ name }) => labelBoxes(host).find(({ text }) => text.replace(/^\d /, '').replace('&', 'and') === name)!);
+      areas.forEach((area, index) => {
+        const where = `${width} x ${height}: ${words[index].text}`;
+        expect(Math.min(area.wide, area.high), where).toBeGreaterThanOrEqual(40);
+        expect(Math.min(words[index].x0 - area.x0, words[index].y0 - area.y0, area.x1 - words[index].x1, area.y1 - words[index].y1), where).toBeGreaterThanOrEqual(0);
+        expect(area.x0, where).toBeGreaterThanOrEqual(0);
+        expect(area.x1, where).toBeLessThanOrEqual(width);
+        /* the lower row may reach over the edge, into the free space above the caption */
+        expect(area.y1, where).toBeLessThanOrEqual(height + 12);
+        areas.forEach((other, i) => {
+          if (i === index || !meet(area, other)) return;
+          /* only in the wide picture the lowest name on each side lies on the field beside it, which keeps room enough of its own */
+          expect(width, `${where} and ${words[i].text}`).toBeGreaterThanOrEqual(740);
+          expect(['01', '10', '45', '54']).toContain(`${index}${i}`);
+          if (index !== 0 && index !== 5) return;
+          expect(meet(area, words[i]), `${where} on ${words[i].text}`).toBe(false);
+          expect(index ? area.x0 - other.x0 : other.x1 - area.x1, where).toBeGreaterThanOrEqual(40);
+        });
+      });
+      /* the key leaves the fish and the sea their room, and the note stays under the sky */
+      if (width < 740) expect(Math.max(...fish.map(([, y]) => y)), `${width} x ${height}`).toBeLessThan(height - 49);
+      const note = labelBoxes(host).find(({ text }) => text === 'no old text')!;
+      expect(note.y0, `${width} x ${height}`).toBeGreaterThan(rimAt(frameOf(width, height), note.x1, looksOf(frameOf(width, height))[4].rise) + 2);
+      handle.dispose();
+    }
+    /* the last button lies on the one before it by itself, the first one needs a rule */
+    expect(readFileSync('src/app/guided/scenes/skyAndSea/skyAndSea.css', 'utf8')).toMatch(/\.sky-sea__thread:first-of-type \{\s*z-index: 1;/);
+  });
+
+  test('chooses the name that is clicked, and shows it', () => {
+    for (const [width, height] of [[390, 319], [868, 645]]) {
+      setPictureSize(width, height);
+      const handle = open({ initialStep: 4 });
+      const buttons = buttonsOf(host);
+      for (const index of [3, 0, 5, 1]) {
+        /* a click of the mouse or of a finger has detail 1 */
+        buttons[index].dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }));
+        expect(host.querySelector('.sky-sea')?.getAttribute('data-thread')).toBe(THREADS[index].key);
+        expect(buttons.map((button) => button.getAttribute('aria-pressed'))).toEqual(THREADS.map((_, i) => String(i === index)));
+        const words = THREADS.map(({ key }) => host.querySelector(`[data-label="${width < 740 ? 'key' : 'name'}-${key}"]`)!.getAttribute('fill'));
+        expect(words).toEqual(THREADS.map((_, i) => i === index ? GOLD : INK));
+      }
+      handle.dispose();
+    }
   });
 
   test('pairs each number with a ring and a name in the two-row key, in gold only when chosen', () => {
@@ -344,11 +427,12 @@ describe('the picture of chapter 8', () => {
       });
       expect(numberRoom(host, fish), `${width} px`).toBeGreaterThan(4);
       buttonsOf(host).forEach((button, chosen) => {
+        const strand = strandsOf(host)[chosen];
         expect(button.textContent).toBe(`${chosen + 1} ${THREADS[chosen].name}`);
-        point(button, 'pointerdown', 100);
-        point(button, 'pointermove', 900);
+        point(strand, 'pointerdown', 100);
+        point(strand, 'pointermove', 900);
         expect(numberRoom(host, fish), `${width} px, pulling ${button.textContent}`).toBeGreaterThan(2);
-        point(button, 'pointerup', 900);
+        point(strand, 'pointerup', 900);
         for (const set of [numbers, names]) {
           expect(set.map((label) => label.getAttribute('fill'))).toEqual(THREADS.map((_, i) => i === chosen ? GOLD : INK));
         }
@@ -507,9 +591,14 @@ describe('the picture of chapter 8', () => {
     expect(chosen()).toBe('cross');
     expect(buttons.filter((button) => button.tabIndex === 0)).toEqual([buttons[0]]);
     /* a drag that ends elsewhere does not swallow the next press of the Enter key */
-    point(buttons[2], 'pointerdown', 100);
-    point(buttons[2], 'pointerup', 180);
+    const strands = strandsOf(host);
+    point(strands[2], 'pointerdown', 100);
+    point(strands[2], 'pointerup', 180);
     expect(chosen()).toBe('virgin');
+    /* the browser gives the focus to the thread that is pressed; it goes on to the name, where the arrow keys work */
+    strands[2].focus();
+    expect(document.activeElement).toBe(buttons[2]);
+    expect(strands.every((strand) => strand.tabIndex === -1 && strand.getAttribute('aria-hidden') === 'true')).toBe(true);
     buttons[4].click();
     expect(chosen()).toBe('danger');
   });
@@ -521,7 +610,7 @@ describe('the picture of chapter 8', () => {
     clock.run(800);
     const buttons = buttonsOf(host);
     expect(buttons.every((button) => button.hidden)).toBe(true);
-    point(buttons[2], 'pointerdown');
+    point(strandsOf(host)[2], 'pointerdown');
     buttons[3].click();
     press(buttons[0], 'End');
     clock.run(600);
@@ -532,7 +621,7 @@ describe('the picture of chapter 8', () => {
   test('ignores a second finger on another thread and lets go when motion is reduced', () => {
     const clock = handClock();
     const handle = open({ reducedMotion: false, initialStep: 4 });
-    const [one, two] = buttonsOf(host);
+    const [one, two] = strandsOf(host);
     const free = gapOf(host, 'cross');
     point(one, 'pointerdown', 100);
     point(two, 'pointerdown', 200, 2);
@@ -551,13 +640,14 @@ describe('the picture of chapter 8', () => {
   test('remembers the selected thread but leaves the following step alone', () => {
     const handle = open({ initialStep: 4 });
     const button = buttonsOf(host)[3];
+    const strand = strandsOf(host)[3];
     const key = THREADS[3].key;
-    point(button, 'pointerdown', 100);
-    point(button, 'pointermove', 240);
+    point(strand, 'pointerdown', 100);
+    point(strand, 'pointermove', 240);
     handle.setStep(5);
     const free = gapOf(host, key);
-    point(button, 'pointermove', 400);
-    point(button, 'pointerup', 400);
+    point(strand, 'pointermove', 400);
+    point(strand, 'pointerup', 400);
     expect(gapOf(host, key)).toBe(free);
     expect(host.querySelector('.is-pulling')).toBeNull();
     handle.setStep(4);
@@ -570,13 +660,13 @@ describe('the picture of chapter 8', () => {
         setPictureSize(width, height);
         const clock = handClock();
         const handle = open({ reducedMotion, initialStep: 4 });
-        const button = buttonsOf(host)[3];
+        const strand = strandsOf(host)[3];
         const { key } = THREADS[3];
         const free = gapOf(host, key);
-        point(button, 'pointerdown', 100);
+        point(strand, 'pointerdown', 100);
         clock.run(1500);
         const gaps = [110, 130, 180, 400].map((clientY) => {
-          point(button, 'pointermove', clientY);
+          point(strand, 'pointermove', clientY);
           clock.run(32);
           return gapOf(host, key);
         });
@@ -584,8 +674,8 @@ describe('the picture of chapter 8', () => {
         expect(gaps[2]).toBeLessThan(gaps[0]);
         /* the ring at the end of the thread needs 6 px on a phone and 9 px elsewhere */
         expect(gaps[3]).toBeGreaterThan(width < 560 ? 7 : 11);
-        point(button, 'pointerup', 400);
-        point(button, 'click', 400);
+        point(strand, 'pointerup', 400);
+        point(strand, 'click', 400);
         clock.run(1500);
         expect(gapOf(host, key)).toBe(free);
         expect(host.querySelector('.sky-sea')?.getAttribute('data-thread')).toBe(key);

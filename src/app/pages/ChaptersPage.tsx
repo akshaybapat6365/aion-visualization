@@ -19,7 +19,7 @@ export default function ChaptersPage() {
     <div className="book contents" ref={page}>
       <header className="contents__head">
         <h1>The fourteen chapters</h1>
-        <p className="book__note">One picture for each chapter. Open the one that draws you.</p>
+        <p className="book__note">One picture for each chapter. Open the one that draws you. The book’s short Conclusion is told at the end of chapter 14.</p>
       </header>
 
       {getParts().map(({ title, chapters }, part) => (

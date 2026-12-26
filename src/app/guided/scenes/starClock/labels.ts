@@ -5,6 +5,7 @@ import type { LabelLine, Spot } from '../../sceneKit';
 import { GLASS_MARK, angleOf, polar } from './clockwork';
 import { LAST_STOP, LAST_YEAR, RAY, RIM, cardinalAt, glassAt, greatAt, kingName, on } from './compose';
 import type { Art, Frame, Look } from './compose';
+import { clamp } from './engrave';
 
 export interface LabelSpec {
   key: string;
@@ -88,7 +89,7 @@ export function labelsOf(step: number, frame: Frame, look: Look, art: Art, size:
     return [
       { key: 'ailly', lines: lines(GOLD, '1414: d’Ailly'), spots: [spot(ax - (narrow ? 7 : 14), ay - 3, 'end')] },
       { key: 'nostradamus', lines: lines(INK, '1558: Nostradamus'), spots: [spot(ax - (narrow ? 6 : 8), 0.18 * h, 'end')] },
-      { key: 'meet', lines: lines(INK, '1693: the planets meet'), spots: [spot(mx - (narrow ? 5 : 9), my - 1, 'end')] },
+      { key: 'meet', lines: lines(INK, '1693: due to meet'), spots: [spot(mx - (narrow ? 5 : 9), my - 1, 'end')] },
       { key: 'cardinal', lines: lines(INK, 'Cardinal', 'Pierre d’Ailly'), spots: [spot(cx, 0.46 * h - row - (narrow ? 7 : 15))] },
       date(LAST_STOP, -1, GOLD),
       date(LAST_YEAR, 1, INK),
@@ -112,11 +113,13 @@ export function labelsOf(step: number, frame: Frame, look: Look, art: Art, size:
     const { left, names, wrap } = crownColumn(frame, look, size);
     const [fx, fy] = greatAt(frame);
     const long = art.greatLong;
+    /* in a very low picture the line to Nero ends where the last words would stand */
+    const crowded = narrow && h < 240;
     return [
       { key: 'first', lines: wrap ? lines(SOFT, 'a first', 'Antichrist?') : lines(SOFT, 'a first Antichrist?'), spots: [spot(left, names[0].y - row * (wrap ? 2.6 : 1.8), 'start')] },
       ...names.map(({ key, name, y }) => ({ key, lines: lines(INK, name), spots: [spot(left, y, 'start')] })),
       { key: 'king', lines: short ? lines(INK, 'second', 'Antichrist') : lines(INK, 'second Antichrist'), spots: [spot(...kingName(frame), narrow ? 'end' : 'middle')] },
-      { key: 'voice', lines: narrow ? lines(GOLD, 'mouthpiece of his age') : lines(GOLD, 'mouthpiece of the antichristian age'), spots: [spot(fx + (narrow ? 0.05 : 0.19) * long, narrow ? h - 9 : fy + 0.19 * 1.62 * long + size), spot(w - edge, h - (narrow ? 8 : 14), 'end')] },
+      { key: 'voice', lines: narrow ? lines(GOLD, 'mouthpiece of his age') : lines(GOLD, 'mouthpiece of the antichristian age'), spots: [...(crowded ? [] : [spot(fx + (narrow ? 0.05 : 0.19) * long, narrow ? h - 9 : fy + 0.19 * 1.62 * long + size)]), spot(w - edge, h - (narrow ? 8 : 14), 'end')] },
     ];
   }
   return [];
@@ -162,7 +165,9 @@ export function saturnLabel(dial: Look, year: number, size: number): Spot {
   const side = y < dial.y ? -1 : 1;
   const height = Math.abs(y - dial.y);
   const width = estimateTextWidth('Saturn', size);
-  const gap = Math.max(0.16 * r, 19);
+  /* on a very small dial the name comes closer near six, where the ring would push it up to the banner */
+  const closer = side < 0 ? 0 : clamp(1.5 * (86 - r), 0, 9) * clamp(1 - Math.abs(x - dial.x) / (0.25 * r));
+  const gap = Math.max(0.16 * r, 19) - closer;
   if (height >= 0.45 * r) {
     const right = x + gap + width - dial.x;
     const inside = Math.sqrt(Math.max(0, (0.913 * r) ** 2 - Math.max(0, right) ** 2)) - size * 0.6;

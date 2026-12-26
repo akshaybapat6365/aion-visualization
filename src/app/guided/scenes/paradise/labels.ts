@@ -46,7 +46,7 @@ export function labelsOf(step: number, frame: Frame, look: Look, size: number): 
       { key: 'light', lines: narrow ? two('the Logos', 'Sethians') : two('the Logos, light from above', 'Sethians'), spots: [spot(px + 0.045 * u, narrow ? 20 : 34, 'end')] },
       { key: 'water', lines: narrow ? two('water', 'Naassenes') : two('the water of Paradise', 'Naassenes'), spots: [spot(cx - (narrow ? 0.18 : 0.195) * u, low - row, 'end')] },
       { key: 'spark', lines: narrow ? lines(GOLD, 'spark') : lines(GOLD, 'a spark from', 'the dark water'), spots: [spot(w - edge, py + 0.075 * u, 'end')] },
-      { key: 'part', lines: lines(GOLD, narrow ? 'divine part' : 'the divine part', 'of man'), spots: [spot(edge, my + (narrow ? 16 : (w < 760 ? 0.034 : 0.045) * u), 'start')] },
+      { key: 'part', lines: lines(GOLD, narrow ? 'divine part' : 'the divine part', 'of man'), spots: [spot(edge, my + (narrow ? 15 : (w < 760 ? 0.034 : 0.045) * u), 'start')] },
       ...(narrow ? [] : [{ key: 'drink', lines: lines(SOFT, 'each being takes', 'what is its own'), spots: [spot(cx + 0.28 * u, low - row, 'start'), spot(w - edge, low - row, 'end')] }]),
     ];
   }

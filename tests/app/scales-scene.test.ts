@@ -29,6 +29,8 @@ const PICTURE_SIZES: readonly (readonly [number, number])[] = [
   [868, 645],
   [960, 640],
   [1024, 700],
+  /* phones on their side */
+  [331, 235], [346, 224], [346, 250], [386, 253], [443, 233], [443, 283],
 ];
 
 /** The words that every step must show, wide and on a phone. */
