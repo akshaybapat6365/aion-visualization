@@ -73,13 +73,13 @@ export function labelsOf(view: View, frame: Frame, look: Look, art: Art, size: n
           index === 4
             ? spot(mid + (brief ? -low : low), points[4][1] + size * 0.35, brief ? 'end' : 'start')
             : index === 2
-              ? spot(mid + look.coilSize * 0.74, points[index][1] + size + 2, 'start')
-              : spot(x, points[index][1] + size * 0.35 - (index === 3 && narrow ? 2.5 : index === 0 ? 2 : 0), 'start'),
+              ? spot(mid + look.coilSize * 0.74, points[index][1] + Math.min(size + 2, h / 19), 'start')
+              : spot(x, points[index][1] + size * 0.35 - (index === 3 && narrow ? clamp((272 - h) / 4, 2.5, 5.5) : index === 0 ? 2 : 0), 'start'),
         ],
       })),
       { key: 'christ', lines: one('Christ'), spots: [spot(edge, points[2][1] - (narrow ? 8 : 12), 'start')] },
       { key: 'devil', lines: one('devil', SOFT), spots: [spot(w - edge, points[2][1] - (narrow ? 8 : 12), 'end')] },
-      { key: 'rivers', lines: one('four rivers', SOFT), spots: [spot(left, h * 0.545, 'start')] },
+      { key: 'rivers', lines: one('four rivers', SOFT), spots: [spot(left, Math.max(h * 0.545, points[2][1] + size + 0.5), 'start')] },
       { key: 'elements', lines: one('four elements', SOFT), spots: [spot(left, h * (narrow ? 0.886 : 0.854), 'start')] },
     ];
   }

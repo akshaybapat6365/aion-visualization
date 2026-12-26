@@ -110,6 +110,8 @@ export function pieceLabels(frame: Frame, look: Look, night: number): LabelSpec[
   const rig = rigOf(frame, { ...look, a0: 0, a2: 0, a3: 1, a5: 0 }, { story: FINISHED, seconds: 0, night });
   const specs: LabelSpec[] = [];
   const gap = (narrow ? 5 : 9 * k) + size;
+  const brief = w < 800;
+  const last = h - 8 - (brief ? row : 0);
   let floor = 0;
   let animaRight = 0;
   PIECE_LINES.forEach((words, index) => {
@@ -117,10 +119,13 @@ export function pieceLabels(frame: Frame, look: Look, night: number): LabelSpec[
     const texts = index === 2 ? ['anima or', 'animus'] : [...words];
     /* the two in the middle stand under the scrolls that carry the beam */
     const inner = index === 1 || index === 2;
-    const y = inner ? rig.y + SEATS[index] * rig.q * Math.sin(rig.tilt) + 43 * rig.q + size : underBeam(rig, SEATS[index]) + gap;
-    /* and clear of the head of the column */
+    const free = inner ? rig.y + SEATS[index] * rig.q * Math.sin(rig.tilt) + 43 * rig.q + size : underBeam(rig, SEATS[index]) + gap;
+    /* in a low picture these two lines move up a little, away from the two at the foot */
+    const y = narrow && index === 2 ? Math.max(free - 13, Math.min(free, last - row - 14)) : free;
+    /* and clear of the head of the column, the last one also of the words before it */
     const wide = Math.max(...texts.map((text) => estimateTextWidth(text, size, 600))) / 2;
-    const x = rig.x + Math.sign(SEATS[index]) * Math.max(Math.abs(SEATS[index]) * rig.q, inner ? 42 * rig.q + 3 + wide : 0);
+    const seat = rig.x + Math.sign(SEATS[index]) * Math.max(Math.abs(SEATS[index]) * rig.q, inner ? 42 * rig.q + 3 + wide : 0);
+    const x = narrow && index === 3 ? Math.max(seat, animaRight + 9 + wide) : seat;
     if (index === 2) {
       floor = y + row;
       animaRight = x + wide;
@@ -143,9 +148,7 @@ export function pieceLabels(frame: Frame, look: Look, night: number): LabelSpec[
   specs.push({ key: 'by-day', lines: narrow ? lines(INK, 'the ego', 'by day') : lines(INK, 'the ego by day'), spots: [{ x: kx + tall * 0.13 + 2, y: ky + (narrow ? size * 0.3 : tall * 0.06 + size * 0.5), anchor: 'start' }], opacity: smooth(0.88, 1, night) });
   const [cx, cy] = onBeam(rig, SEATS[3] - 70, 0);
   const [sx, sy] = onBeam(rig, SEATS[3] + 50, 0);
-  const brief = w < 800;
   const low = Math.max(underBeam(rig, SEATS[3]) + gap + (narrow ? row * 1.4 : 38 * k), floor + row + (narrow ? 1 : 5 * k));
-  const last = h - 8 - (brief ? row : 0);
   /* the line to the cat keeps clear of the words beside it */
   const catLine = Math.max(cx + (narrow ? 6 : 0), animaRight + 4);
   /* Leave the chain descending from the right hook clear on small screens. */

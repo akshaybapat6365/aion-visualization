@@ -343,9 +343,7 @@
 }
 
 @media (min-width: 56rem) {
-  .app-nav,
-  .app-nav--chapter {
-    position: sticky;
+  .app-nav {
     padding: 0 clamp(1.5rem, 2.5vw, 2.5rem);
   }
 
@@ -386,6 +384,13 @@
 
   .chapter-list:not([hidden]) {
     gap: clamp(2rem, 4vw, 4rem);
+  }
+}
+
+/* The header of a chapter stays once the picture stands beside the text. Above the text the picture takes its place. */
+@media (min-width: 61rem) {
+  .app-nav--chapter {
+    position: sticky;
   }
 }
 

@@ -366,16 +366,16 @@ describe('the guided chapter page', () => {
     });
     await settle();
     expect(container.querySelector('.guided__strip-count')?.textContent).toBe('Step 1 of 6');
-    expect(container.querySelector<HTMLButtonElement>('button[aria-label="Previous step"]')?.disabled).toBe(true);
+    expect(container.querySelector('button[aria-label="Previous step"]')?.getAttribute('aria-disabled')).toBe('true');
   });
 
   test('counts every press of the step button, even while the page is still on its way', async () => {
     await open('/journey/chapter/ch6', <GuidedChapterPage chapterId="ch6" />);
     await act(async () => {
-      for (let i = 0; i < 3; i += 1) container.querySelector<HTMLButtonElement>('button[aria-label="Next step"]')?.click();
+      for (let i = 0; i < 3; i += 1) container.querySelector<HTMLButtonElement>('button[aria-label="Read step 1"]')?.click();
     });
     const places = scrollTo.mock.calls.map(([place]) => (place as ScrollToOptions).top ?? 0);
-    expect(places.slice(1).map((place, index) => Math.round(place - places[index]))).toEqual([stepTops[2] - stepTops[1], stepTops[3] - stepTops[2]]);
+    expect(places.slice(1).map((place, index) => Math.round(place - places[index]))).toEqual([stepTops[1] - stepTops[0], stepTops[2] - stepTops[1]]);
   });
 
   test('lands a step just under the picture when the picture sits on top of the text', async () => {
@@ -392,20 +392,22 @@ describe('the guided chapter page', () => {
     };
     await open('/journey/chapter/ch6', <GuidedChapterPage chapterId="ch6" />);
 
-    await act(async () => {
-      container.querySelector<HTMLButtonElement>('button[aria-label="Next step"]')?.click();
-    });
-    const target = scrollTo.mock.calls[0][0] as ScrollToOptions;
-    const landed = stepTops[1] - (target.top ?? 0);
-    expect(landed).toBeGreaterThanOrEqual(pictureHeight);
-    expect(landed).toBeLessThan(pictureHeight + 40);
+    for (const [step, name] of ['Read step 1', 'Next step'].entries()) {
+      await act(async () => {
+        container.querySelector<HTMLButtonElement>(`button[aria-label="${name}"]`)?.click();
+      });
+      const target = scrollTo.mock.calls[step][0] as ScrollToOptions;
+      const landed = stepTops[step] - (target.top ?? 0);
+      expect(landed).toBeGreaterThanOrEqual(pictureHeight);
+      expect(landed).toBeLessThan(pictureHeight + 40);
 
-    scrolled = target.top ?? 0;
-    await act(async () => {
-      window.dispatchEvent(new Event('scroll'));
-    });
-    await settle();
-    expect(container.querySelector('.guided__strip-count')?.textContent).toBe('Step 2 of 6');
+      scrolled = target.top ?? 0;
+      await act(async () => {
+        window.dispatchEvent(new Event('scroll'));
+      });
+      await settle();
+      expect(container.querySelector('.guided__strip-count')?.textContent).toBe(`Step ${step + 1} of 6`);
+    }
   });
 
   test('clears the picture when the visitor leaves', async () => {

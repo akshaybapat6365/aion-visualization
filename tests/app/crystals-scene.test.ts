@@ -32,6 +32,8 @@ const PICTURE_SIZES: readonly (readonly [number, number])[] = [
   [868, 645],
   [960, 640],
   [1024, 700],
+  /* phones on their side */
+  [331, 235], [346, 250], [386, 253], [443, 283],
 ];
 
 /** The words that every step must show, wide and on a phone. */
@@ -335,6 +337,7 @@ describe('the picture of chapter 14', () => {
         const handle = open();
         WORDS.forEach((step, index) => {
           handle.setStep(index);
+          if (index === PULL_STEP) press(ballOf(host), 'End');
           const shown = wordsOf(host);
           for (const word of step[words]) expect(shown, `${words}, step ${index + 1}`).toContain(word);
         });
@@ -365,6 +368,7 @@ describe('the picture of chapter 14', () => {
         const looks = looksOf(art.frame);
         for (let step = 0; step < STEP_COUNT; step += 1) {
           handle.setStep(step);
+          if (step === PULL_STEP) press(ballOf(host), 'End');
           const where = `${width} x ${height}, step ${step + 1}`;
           const boxes = labelBoxes(host);
           /* the crystals of the first steps sway a little to both sides */
@@ -397,6 +401,28 @@ describe('the picture of chapter 14', () => {
         expect(host.querySelector('svg')?.getAttribute('aria-label')?.length ?? 0).toBeGreaterThan(60);
         expect(lineText(host).length).toBeGreaterThan(20);
       });
+    });
+  });
+
+  describe('the four ages', () => {
+    test('stand in one ordered list for a screen reader, with the words that the line shows one after the other', () => {
+      const clock = handClock();
+      const handle = open({ reducedMotion: false, initialStep: 4 });
+      const list = host.querySelector('ol') as HTMLOListElement;
+      const line = host.querySelector('.crystals__line') as HTMLElement;
+      const shown: string[] = [];
+      for (let moment = 0; moment < 600; moment += 1) {
+        clock.run(48);
+        if (!shown.includes(lineText(host))) shown.push(lineText(host));
+      }
+      expect(shown.slice(-4)).toHaveLength(4);
+      expect(Array.from(list.children, (item) => item.textContent)).toEqual(shown.slice(-4));
+      expect(list.className).toBe('sr-only');
+      for (let step = 0; step < STEP_COUNT; step += 1) {
+        handle.setStep(step);
+        expect(list.hidden, `step ${step + 1}`).toBe(step !== 4);
+        expect(line.getAttribute('aria-hidden'), `step ${step + 1}`).toBe(String(step === 4));
+      }
     });
   });
 
@@ -609,6 +635,27 @@ describe('the picture of chapter 14', () => {
       }
     });
 
+    test('never hides the ball while the ring closes, so that the keys can open it again', () => {
+      const clock = handClock();
+      open({ reducedMotion: false, initialStep: PULL_STEP });
+      clock.run(200);
+      const ball = ballOf(host);
+      ball.focus();
+      press(ball, 'End');
+      for (let moment = 0; moment < 150; moment += 1) {
+        clock.run(16);
+        expect(ball.hidden, `after ${moment * 16} ms`).toBe(false);
+        /* a key that comes too early does not move the page either */
+        if (moment === 60) expect(press(ball, 'ArrowDown').defaultPrevented).toBe(true);
+      }
+      expect(ringState(host)).toBe('closed');
+      expect(document.activeElement).toBe(ball);
+      press(ball, 'Home');
+      clock.run(2500);
+      expect(ringState(host)).toBe('open');
+      expect(document.activeElement).toBe(ball);
+    });
+
     test('keeps the names and the dashed path clear of each other while the chain waits, falls and hangs', () => {
       const problems: string[] = [];
       for (const [width, height] of PICTURE_SIZES) {
@@ -722,6 +769,7 @@ describe('the picture of chapter 14', () => {
     test('ignores a mouse returning without a button after the ball was released outside', () => {
       open({ reducedMotion: true, initialStep: PULL_STEP });
       const ball = ballOf(host);
+      press(ball, 'End');
       const at = ballAt(host);
       point(ball, 'pointerdown', at);
       point(ball, 'pointermove', [at[0] + 2, at[1] + 1]);
@@ -732,18 +780,35 @@ describe('the picture of chapter 14', () => {
       expect(ballAt(host)).toEqual(at);
     });
 
-    test('needs no movement: with reduced motion the ring is closed, opens and closes at once', () => {
+    test('needs no movement: with reduced motion the chain hangs open too, closes and opens at once', () => {
       const clock = handClock();
-      open({ reducedMotion: true, initialStep: PULL_STEP });
+      const handle = open({ reducedMotion: true, initialStep: PULL_STEP });
       const ball = ballOf(host);
+      const raised = () => Number(ball.getAttribute('aria-valuenow'));
+      expect(ringState(host)).toBe('open');
+      expect(wordsOf(host)).toContain('rotundum, the lowest point');
+      expect(ballAt(host)[1]).toBeGreaterThan(0.6 * 645);
+      /* the same after the step before */
+      handle.setStep(PULL_STEP - 1);
+      handle.setStep(PULL_STEP);
+      expect(ringState(host)).toBe('open');
+      const start = raised();
+      press(ball, 'ArrowUp');
+      expect(raised()).toBeGreaterThan(start);
+      press(ball, 'Home');
+      expect(raised()).toBe(0);
+      press(ball, 'End');
       expect(ringState(host)).toBe('closed');
       press(ball, 'ArrowDown');
       expect(ringState(host)).toBe('open');
-      const raised = Number(ball.getAttribute('aria-valuenow'));
+      const half = raised();
       press(ball, 'ArrowDown');
-      expect(Number(ball.getAttribute('aria-valuenow'))).toBeLessThan(raised);
-      press(ball, 'End');
+      expect(raised()).toBeLessThan(half);
+      const low = ballAt(host);
+      point(ball, 'pointerdown', low);
+      point(ball, 'pointermove', PEAK(868, 645));
       expect(ringState(host)).toBe('closed');
+      point(ball, 'pointerup', PEAK(868, 645));
       const top = ballAt(host);
       point(ball, 'pointerdown', top);
       point(ball, 'pointermove', [top[0] - 200, top[1] + 240]);
@@ -896,8 +961,9 @@ describe('the picture of chapter 14', () => {
       for (let step = 0; step < STEP_COUNT; step += 1) {
         handle.setStep(step);
         expect(clock.waiting.size).toBe(0);
-        for (const word of WORDS[step].wide) expect(wordsOf(host)).toContain(word);
         for (const label of Array.from(host.querySelectorAll('svg text')).filter(isShown)) expect(Number(label.getAttribute('opacity') ?? 1)).toBe(1);
+        if (step === PULL_STEP) press(ballOf(host), 'End');
+        for (const word of WORDS[step].wide) expect(wordsOf(host)).toContain(word);
       }
       handle.setReducedMotion(false);
       expect(clock.waiting.size).toBe(1);

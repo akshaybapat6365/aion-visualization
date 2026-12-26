@@ -12,7 +12,7 @@ import type { GuidedSceneHandle, GuidedSceneOptions } from '../../types';
 import { FAR_TILE, THINGS, TILE, farHills, ground } from './land';
 import type { Thing } from './land';
 import { rings } from './modern';
-import { ROWS, drawOverview, drawScale, putOverview } from './scale';
+import { FINGER, ROWS, drawOverview, drawScale, putOverview } from './scale';
 import type { OverviewSize } from './scale';
 import { Shelf } from './shelf';
 import { Sky } from './sky';
@@ -326,8 +326,9 @@ export default function createTimeline(host: HTMLElement, options: TimelineOptio
     over = { wide: nextOver, high: guide.clientHeight, edge: 18 };
     world.style.width = `${wide + LAST * k}px`;
 
-    /* the field of an event is centred on it; the places to touch meet halfway between two marks */
+    /* the field of an event is centred on it; the places to touch meet halfway between two marks, and between the two rows */
     const field = wide * 0.6;
+    const middle = Math.min((ROWS.numbers + 4) * k, high - FINGER);
     marks.forEach(({ field: box, mark: button }, index) => {
       const row = EVENTS[index].line;
       const place = PLACES[index] * k;
@@ -336,17 +337,15 @@ export default function createTimeline(host: HTMLElement, options: TimelineOptio
       const after = Math.min(Infinity, ...others.filter((spot) => spot > place));
       let left = Math.max((before + place) / 2, place - 24);
       let right = Math.min((after + place) / 2, place + 24);
-      if (right - left < 24) {
-        if (place - left < right - place) right = left + 24;
-        else left = right - 24;
-      }
+      if (place - left < right - place) right = Math.max(right, left + FINGER);
+      else left = Math.min(left, right - FINGER);
       box.style.left = `${wide / 2 + place - field / 2}px`;
       box.style.width = `${field}px`;
       button.style.left = `${field / 2 + left - place}px`;
       button.style.width = `${right - left}px`;
-      const [top, bottom] = row === 'jung' ? [ROWS.numbers + 6, ROWS.height + 6] : [ROWS.ground + 2, ROWS.numbers + 2];
-      button.style.top = `${top * k}px`;
-      button.style.height = `${(bottom - top) * k}px`;
+      const [top, bottom] = row === 'jung' ? [middle, high] : [Math.min((ROWS.ground + 2) * k, middle - FINGER), middle];
+      button.style.top = `${top}px`;
+      button.style.height = `${bottom - top}px`;
     });
 
     shelf.clear();

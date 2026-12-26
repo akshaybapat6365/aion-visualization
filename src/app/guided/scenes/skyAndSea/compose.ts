@@ -14,6 +14,8 @@ export const STEP_COUNT = 6;
 export const TIE_STEP = 4;
 /** Below this width the six names form a key at the foot of the picture. */
 export const ROOM_FOR_NAMES = 740;
+/** Height of that key. */
+export const KEY_ROOM = 49;
 
 export interface Thread {
   key: string;
@@ -190,6 +192,9 @@ export function looksOf(frame: Frame): Look[] {
     split: 1,
     horizon: 0.86 * h,
   };
+  /* above the key the fish grows only as far as the numbers over its back stay clear of the sky */
+  const keyed = w < ROOM_FOR_NAMES;
+  const tiedSize = keyed ? Math.min(0.53 * unit, (0.676 * h - KEY_ROOM - 39) / 0.534) : 0.53 * unit;
   const tied: Partial<Look> = {
     turn: -30 * DEG,
     ramTone: 0,
@@ -205,11 +210,11 @@ export function looksOf(frame: Frame): Look[] {
     sonY: 0.152 * h,
     sonTurn: 2 * DEG,
     sonSize: 0.215 * unit,
-    heroY: w < ROOM_FOR_NAMES ? Math.min(0.684 * h, h - 44 - 0.14 * unit) : 0.684 * h,
-    heroSize: 0.53 * unit,
+    heroY: keyed ? Math.min(0.684 * h, h - KEY_ROOM - 5 - 0.264 * tiedSize) : 0.684 * h,
+    heroSize: tiedSize,
     open: 1,
     threads: 1,
-    horizon: w < ROOM_FOR_NAMES ? Math.min(0.876 * h, h - 49) : 0.876 * h,
+    horizon: keyed ? Math.min(0.876 * h, h - KEY_ROOM - 10) : 0.876 * h,
   };
   return [
     base,

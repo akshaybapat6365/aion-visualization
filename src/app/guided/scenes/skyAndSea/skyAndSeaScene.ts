@@ -3,11 +3,12 @@ import './skyAndSea.css';
 import { BLACK, GOLD, INK, LABEL_FONT, LabelField, Layer, SOFT, SVG_NS, ease, estimateTextWidth, followPointer } from '../../sceneKit';
 import type { LabelLine, Spot } from '../../sceneKit';
 import type { GuidedSceneFactory, GuidedSceneNote } from '../../types';
-import { Art, GROUPS, ROOM_FOR_NAMES, STEP_COUNT, THREADS, TIE_STEP, cordOf, frameOf, looksOf, posed, rimAt } from './compose';
+import { Art, GROUPS, KEY_ROOM, ROOM_FOR_NAMES, STEP_COUNT, THREADS, TIE_STEP, cordOf, frameOf, looksOf, posed, rimAt } from './compose';
 import type { Frame, Group, Look, Pose } from './compose';
 import { clamp, curve, ellipse, lerp, mixPt, smooth } from './engrave';
 import type { Palette, Plate, Pt } from './engrave';
 import { THREAD_CAPTION, labelsOf } from './labels';
+import { keyFields, tagFields } from './names';
 import { drawSea, polar } from './sky';
 
 const TWEEN_MS = 1150;
@@ -143,9 +144,19 @@ const createSkyAndSeaScene: GuidedSceneFactory = (host, options) => {
   const tagLayer = new Layer(svg, 'thread-names');
   const stepLayers = Array.from({ length: STEP_COUNT }, (_, index) => new Layer(svg, `step-${index + 1}`));
   const handles = document.createElement('div');
+  handles.className = 'sky-sea__handles';
   handles.setAttribute('role', 'group');
   handles.setAttribute('aria-label', 'Six threads from the Fishes of the sky');
-  picture.appendChild(handles);
+  /* Each name is a button. Under the names lie the threads, which can be tapped and pulled. */
+  const strands = THREADS.map(() => {
+    const strand = document.createElement('span');
+    strand.className = 'sky-sea__strand';
+    strand.tabIndex = -1;
+    strand.setAttribute('aria-hidden', 'true');
+    strand.appendChild(document.createElement('i'));
+    handles.appendChild(strand);
+    return strand;
+  });
   const buttons = THREADS.map((thread, index) => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -161,8 +172,8 @@ const createSkyAndSeaScene: GuidedSceneFactory = (host, options) => {
   line.setAttribute('aria-live', 'polite');
   const lineName = document.createElement('strong');
   const lineText = document.createElement('span');
-  line.append(lineName, lineText);
-  root.append(picture, line);
+  line.append(lineName, ' ', lineText);
+  root.append(picture, handles, line);
   host.appendChild(root);
 
   /** Without a drawing surface the labels, the threads and the sentence still work. */
@@ -466,7 +477,7 @@ const createSkyAndSeaScene: GuidedSceneFactory = (host, options) => {
     ctx.clip();
     if (look.open > 0.5) {
       const low = [0.86, 0.96, 0.98, 1.2, 0.8, 0.96][chosen];
-      put(ctx, art.story(chosen), { x, y: y + 0.112 * long, scale: low, turn: 0, mirror: false }, 0, palette(1), look.open, shown);
+      put(ctx, art.story(chosen), { x, y: y + 0.112 * long, scale: low * pose.scale, turn: 0, mirror: false }, 0, palette(1), look.open, shown);
     }
     ctx.restore();
     ctx.strokeStyle = GOLD;
@@ -534,30 +545,39 @@ const createSkyAndSeaScene: GuidedSceneFactory = (host, options) => {
     tagLayer.shape('gap', 'path', { d: pathOf(rule), fill: 'none', stroke: SOFT, 'stroke-width': narrow ? 0.9 : 1.15 });
     const words = narrow ? ['no old text', 'makes', 'these links'] : ['no old text', 'makes these links'];
     const x = Math.min(rule[rule.length - 1][0] + (narrow ? 7 : 12), width - 4 - Math.max(...words.map((word) => estimateTextWidth(word, size))));
+    /* beside the last ring, but never on the rim of the sky */
+    const top = Math.max(last[1] + size * 0.35 - ((words.length - 1) / 2) * (size + 3), rimAt(frame, x + estimateTextWidth(words[0], size), look.rise) + size + 4);
     words.forEach((word, index) => {
-      const y = last[1] + size * 0.35 + (index - (words.length - 1) / 2) * (size + 3);
-      text(tagLayer, `gap-${index + 1}`, { text: word, color: INK }, { x, y, anchor: 'start' }, size);
+      text(tagLayer, `gap-${index + 1}`, { text: word, color: INK }, { x, y: top + index * (size + 3), anchor: 'start' }, size);
     });
   }
 
-  /** Two rows of three names on screens too narrow for a label on each thread. */
-  function drawThreadKey(size: number): void {
+  /** The six names, in a key on narrow screens and on the threads elsewhere, each under its button. */
+  function drawNames(all: Hang[], size: number): void {
     const { width, height } = frame;
-    const span = Math.min(width - 20, 26 * size);
-    const inset = (width - span) / 2;
-    tagLayer.shape('key-ground', 'rect', { x: 0, y: height - 2 * size - 13, width, height: 2 * size + 13, fill: BLACK });
-    for (const start of [0, 3]) {
-      const names = THREADS.slice(start, start + 3).map(({ name }, i) =>
-        `${start + i + 1} ${width < 340 ? name.replace(' and ', ' & ') : name}`);
-      const widths = names.map((name) => estimateTextWidth(name, size, 600));
-      const y = height - 7 - (start === 0 ? size + 4 : 0);
-      const middle = (width + widths[0] - widths[2]) / 2;
-      const spots: Spot[] = [{ x: inset, y, anchor: 'start' }, { x: middle, y, anchor: 'middle' }, { x: width - inset, y, anchor: 'end' }];
-      names.forEach((name, i) => {
-        const mine = chosen === start + i;
-        text(tagLayer, `key-${THREADS[start + i].key}`, { text: name, color: mine ? GOLD : INK }, spots[i], size);
-      });
-    }
+    const keyed = width < ROOM_FOR_NAMES;
+    if (keyed) tagLayer.shape('key-ground', 'rect', { x: -2, y: height - KEY_ROOM, width: width + 4, height: KEY_ROOM + 2, fill: BLACK });
+    const tags = all.map(({ tag: [x, y] }, index): Pt => [index === 1 ? x + 0.014 * art.unit : x, y]);
+    const fields = keyed ? keyFields(width, height, size) : tagFields(tags, size, (ROWS[0] - ROWS[1]) * height);
+    fields.forEach(({ name, spot, word, field }, index) => {
+      const { key } = THREADS[index];
+      if (!keyed) tagLayer.shape(`space-${key}`, 'rect', { x: word.x0 - 4, y: spot.y - 1.15 * size, width: word.x1 - word.x0 + 8, height: size * 1.6, fill: BLACK });
+      const label = text(tagLayer, `${keyed ? 'key' : 'name'}-${key}`, { text: name, color: index === chosen ? GOLD : INK }, spot, size);
+      const [left, top] = [Math.round(field.x0), Math.round(field.y0)];
+      const button = buttons[index];
+      const { style } = button;
+      style.left = `${left}px`;
+      style.top = `${top}px`;
+      style.width = `${Math.round(field.x1) - left}px`;
+      style.height = `${Math.round(field.y1) - top}px`;
+      if (button !== document.activeElement) return;
+      /* the ring of the focus lies around the word as it is set, which is a little narrower than the estimate */
+      const { x, width: wide } = label.getBBox?.() ?? { x: word.x0, width: word.x1 - word.x0 };
+      style.setProperty('--word-x', `${Math.round(x - left)}px`);
+      style.setProperty('--word-y', `${Math.round(word.y0 - top)}px`);
+      style.setProperty('--word-width', `${Math.round(wide)}px`);
+      style.setProperty('--word-height', `${Math.round(word.y1 - word.y0)}px`);
+    });
   }
 
   function drawThreads(): void {
@@ -601,41 +621,40 @@ const createSkyAndSeaScene: GuidedSceneFactory = (host, options) => {
         const [x, y] = points[Math.min(points.length - 1, Math.round(spark * (points.length - 1)))];
         if (y < end[1] - size / 2) threadLayer.shape('spark', 'circle', { cx: x, cy: y, r: narrow ? 3 : 4.4, fill: '#ffe39c' });
       }
-      if (named > 0.01) {
-        const color = mine ? GOLD : INK;
-        if (frame.width < ROOM_FOR_NAMES) {
-          /* The fourth and fifth numbers sit above the slope of the fin, even at full stretch. */
-          const overFin = index === 3 || index === 4;
-          text(tagLayer, `number-${key}`, { text: String(index + 1), color, weight: 600 },
-            { x: end[0] - (narrow ? 14 : 18), y: overFin ? hang.end[1] - 4 + drop / 2 : end[1] + 4, anchor: 'middle' }, size);
-        } else {
-          const name = THREADS[index].name;
-          const x = hang.tag[0] + (index === 1 ? 0.014 * art.unit : 0);
-          const y = hang.tag[1];
-          const width = estimateTextWidth(name, size, 600) + 8;
-          tagLayer.shape(`space-${key}`, 'rect', { x: x - width / 2, y: y - size * 0.8, width, height: size * 1.6, fill: BLACK });
-          text(tagLayer, `name-${key}`, { text: name, color }, { x, y: y + size * 0.35, anchor: 'middle' }, size);
-        }
+      if (named > 0.01 && frame.width < ROOM_FOR_NAMES) {
+        /* The fourth and fifth numbers sit above the slope of the fin, even at full stretch. */
+        const overFin = index === 3 || index === 4;
+        text(tagLayer, `number-${key}`, { text: String(index + 1), color: mine ? GOLD : INK, weight: 600 },
+          { x: end[0] - (narrow ? 14 : 18), y: overFin ? hang.end[1] - 4 + drop / 2 : end[1] + 4, anchor: 'middle' }, size);
       }
-      const button = buttons[index];
-      button.hidden = handles.hidden;
-      if (!button.hidden) {
+      buttons[index].hidden = handles.hidden;
+      if (!handles.hidden) {
         const pace = all[1].end[0] - all[0].end[0];
         const wide = narrow ? pace : pace * 1.04;
         const topY = Math.max(0, Math.min(hang.tag[1] - (narrow ? 14 : 18), hang.end[1] - 52));
         const x = narrow ? hang.end[0] : (hang.tag[0] + hang.end[0]) / 2;
-        button.style.left = `${Math.round(x - wide / 2)}px`;
-        button.style.width = `${Math.round(wide)}px`;
-        button.style.top = `${Math.round(topY)}px`;
+        const { style } = strands[index];
+        style.left = `${Math.round(x - wide / 2)}px`;
+        style.width = `${Math.round(wide)}px`;
+        style.top = `${Math.round(topY)}px`;
         /* a finger that lands a little too low, on the back of the fish, still catches the thread */
-        button.style.height = `${Math.round(hang.end[1] + hang.gap + 22 - topY)}px`;
-        button.style.setProperty('--ring-x', `${hang.end[0] - Math.round(x - wide / 2)}px`);
-        button.style.setProperty('--ring-y', `${hang.end[1] + (narrow ? 3 : 4.5) - Math.round(topY)}px`);
-        button.style.setProperty('--ring-size', narrow ? '19px' : '26px');
+        style.height = `${Math.round(hang.end[1] + hang.gap + 22 - topY)}px`;
+        /* where the names hang on the threads, a slanting bar carries the lane on, up to the Fishes */
+        const above = narrow ? [] : points.filter(([, y]) => y < topY);
+        const bar = strands[index].firstElementChild as HTMLElement;
+        bar.hidden = above.length < 2;
+        if (!bar.hidden) {
+          const [from, to] = [points[above.length], above[0]];
+          const long = Math.hypot(to[0] - from[0], to[1] - from[1]);
+          bar.style.left = `${Math.round(from[0] - x + wide / 2)}px`;
+          bar.style.top = `${Math.round(from[1] - long - topY)}px`;
+          bar.style.height = `${Math.round(long)}px`;
+          bar.style.transform = `translateX(-50%) rotate(${Math.atan2(to[0] - from[0], from[1] - to[1]).toFixed(3)}rad)`;
+        }
       }
     });
     if (named > 0.01) {
-      if (frame.width < ROOM_FOR_NAMES) drawThreadKey(size);
+      drawNames(all, size);
       drawGap(all, size);
     }
     threadLayer.end();
@@ -644,7 +663,7 @@ const createSkyAndSeaScene: GuidedSceneFactory = (host, options) => {
 
   /* ---------- labels ---------- */
 
-  function text(layer: Layer, key: string, entry: LabelLine, spot: Spot, size: number): void {
+  function text(layer: Layer, key: string, entry: LabelLine, spot: Spot, size: number): SVGTextElement {
     const node = layer.shape(`label-${key}`, 'text', {
       x: spot.x,
       y: spot.y,
@@ -659,6 +678,7 @@ const createSkyAndSeaScene: GuidedSceneFactory = (host, options) => {
       'data-label': key,
     });
     if (node.textContent !== entry.text) node.textContent = entry.text;
+    return node as SVGTextElement;
   }
 
   /** The labels of a step belong to its finished picture, so they are set once for each size. */
@@ -880,7 +900,7 @@ const createSkyAndSeaScene: GuidedSceneFactory = (host, options) => {
 
   const hand = followPointer(handles, {
     press(event) {
-      const index = buttons.indexOf(event.target as HTMLButtonElement);
+      const index = strands.findIndex((strand) => strand.contains(event.target as Node));
       if (index < 0 || handles.hidden || tween) return null;
       root.classList.add('is-pulling');
       choose(index);
@@ -910,8 +930,7 @@ const createSkyAndSeaScene: GuidedSceneFactory = (host, options) => {
   });
 
   function onClick(event: MouseEvent): void {
-    /* A pointer already chose on press. Enter and assistive clicks have detail 0. */
-    if (!event.detail && !handles.hidden && !tween && !hand.held) choose(buttons.indexOf(event.currentTarget as HTMLButtonElement));
+    if (!handles.hidden && !tween && !hand.held) choose(buttons.indexOf(event.currentTarget as HTMLButtonElement));
   }
 
   function onKey(event: KeyboardEvent): void {
@@ -928,9 +947,16 @@ const createSkyAndSeaScene: GuidedSceneFactory = (host, options) => {
     buttons[chosen].focus({ preventScroll: true });
   }
 
+  /** A thread that is pressed hands the focus to its button, so that the arrow keys go on from there. */
+  function onStrandFocus(event: FocusEvent): void {
+    buttons[strands.indexOf(event.currentTarget as HTMLElement)].focus({ preventScroll: true });
+  }
+
+  for (const strand of strands) strand.addEventListener('focus', onStrandFocus);
   for (const button of buttons) {
     button.addEventListener('click', onClick);
     button.addEventListener('keydown', onKey);
+    button.addEventListener('focus', drawThreads);
   }
 
   function onResize(): void {
@@ -1002,9 +1028,11 @@ const createSkyAndSeaScene: GuidedSceneFactory = (host, options) => {
       if (observer) observer.disconnect();
       else if (typeof window !== 'undefined') window.removeEventListener('resize', onResize);
       sight?.disconnect();
+      for (const strand of strands) strand.removeEventListener('focus', onStrandFocus);
       for (const button of buttons) {
         button.removeEventListener('click', onClick);
         button.removeEventListener('keydown', onKey);
+        button.removeEventListener('focus', drawThreads);
       }
       for (const canvas of canvases) {
         canvas.width = 0;

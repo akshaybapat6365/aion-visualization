@@ -209,12 +209,14 @@ export function labelsOf(step: number, frame: Frame, low: number): LabelSpec[] {
   const beside = narrow ? 4 : 10;
   const over = tight ? 4 : 7;
   const bottom = y + near + size + (tight ? 2 : 5);
+  /* round a small wheel the bent words turn a little farther from the word at the top */
+  const bend = ((wide('Christ: perfection', 600) + wide('good', 600)) / 2 + 8) / (far + over);
   return [
     { key: 'top', lines: [text(narrow ? 'good' : 'GOOD', GOLD, 600)], x, y: y - far - (tight ? 6 : 9), anchor: 'middle' },
     { key: 'bottom', lines: [text(narrow ? 'evil' : 'EVIL', SOFT, 600)], x, y: bottom, anchor: 'middle' },
     { key: 'left', lines: [text(narrow ? 'spiritual' : 'SPIRITUAL', GOLD, 600)], x: x - far - beside, y: y + size * 0.34, anchor: 'end' },
     { key: 'right', lines: [text(narrow ? 'material' : 'MATERIAL', SOFT, 600)], x: x + near + beside, y: y + size * 0.34, anchor: 'start' },
-    { key: 'perfection', lines: [text('Christ: perfection', GOLD, 600)], x, y, anchor: 'middle', arc: { r: far + over, angle: -0.75 * Math.PI } },
+    { key: 'perfection', lines: [text('Christ: perfection', GOLD, 600)], x, y, anchor: 'middle', arc: { r: far + over, angle: -Math.max(0.75 * Math.PI, 0.5 * Math.PI + bend) } },
     { key: 'completeness', lines: [text('the self: completeness', INK, 600)], x, y: bottom + row + (tight ? 4 : 8), anchor: 'middle' },
     { key: 'antichrist', lines: [text('Antichrist', SOFT)], x: w - edge, y: bottom, anchor: 'end', leader: [[w - edge - wide('Antichrist') - 6, mid(bottom)], onFigure(look, -1, 0.3, -0.62)] },
     { key: 'ego', lines: [text('ego', INK, 600)], x: x - (narrow ? 0.18 : 0.14) * r, y: y + (narrow ? 0.125 : 0.1) * r, anchor: 'end' },

@@ -12,7 +12,7 @@ const interactions = {
   ch5:  { step: 4, grab: '.relief__grip', rest: '.relief[data-low="0.900"]', drag: [0, -0.5], words: '.relief__line', keys: '.relief__grip', key: 'ArrowUp' },
   ch6:  { step: 2, grab: '.fishes__handle',    drag: [-0.05, 0],    words: '.fishes__readout',    keys: 'input[type=range]' },
   ch7:  { step: 4, grab: '.star-clock__handle', drag: [-0.24, -0.3], words: '.star-clock__line',   keys: '.star-clock__handle' },
-  ch8:  { step: 5, grab: '.sky-sea__thread', index: 2, drag: [0, 0.12], words: '.sky-sea__line', pulls: '[data-thread-line=virgin]', keys: '.sky-sea__thread' },
+  ch8:  { step: 5, grab: '.sky-sea__strand', index: 2, drag: [0, 0.12], words: '.sky-sea__line', pulls: '[data-thread-line=virgin]', keys: '.sky-sea__thread' },
   ch9:  { step: 2, grab: null,                 drag: [-0.3, 0],     words: '.leviathan__readout', keys: 'input[type=range]' },
   ch10: { step: 3, grab: '[data-handle=crown]', drag: [0, 0.3],      words: '.medusa__readout',    keys: 'input[type=range]' },
   ch11: { step: 4, grab: '.magnet__handle',    drag: [0.2, 0.25],   words: '.magnet__readout',    keys: 'input[type=range]' },
@@ -137,8 +137,8 @@ export async function readGuidedPicture(page) {
       titleClear: title && visible(title) && title.getBoundingClientRect().top >= nav?.bottom + 1,
       namedFigure: title?.textContent.trim() && figure.getAttribute('aria-label')?.includes(title.textContent.trim()),
       headingCount: document.querySelectorAll('main h1').length,
-      previousDisabled: article.querySelector('button[aria-label="Previous step"]')?.disabled,
-      nextDisabled: article.querySelector('button[aria-label="Next step"]')?.disabled,
+      previousDisabled: article.querySelector('button[aria-label="Previous step"]')?.ariaDisabled === 'true',
+      nextDisabled: article.querySelector('button[aria-label="Next step"], button[aria-label="Read step 1"]')?.ariaDisabled === 'true',
     };
   }, interactions[id].words);
   return { ...picture, ...await readVisibleLabels(page) };
@@ -333,6 +333,7 @@ export async function checkChapter(page, baseUrl, id, mode = 'route', inspect) {
     action = 'find a ready picture with an image role';
     await waitForGuidedPicture(page);
     if (!(await page.locator(`.guided[data-chapter="${id}"]`).count())) report('the wrong chapter opened');
+    const first = page.getByRole('button', { name: 'Read step 1', exact: true });
     const next = page.getByRole('button', { name: 'Next step', exact: true });
     const summaries = new Set();
     const labelSets = new Set();
@@ -343,13 +344,16 @@ export async function checkChapter(page, baseUrl, id, mode = 'route', inspect) {
         : [];
       if (step > 1) {
         action = 'reach the step using Next step';
+        const button = step === 2 ? first : next;
         if (keyboard) {
-          if (!(await tabTo(page, next, step === interaction.step + 1))) {
+          if (!(await tabTo(page, button, step === interaction.step + 1))) {
             report('the keyboard cannot reach Next step');
             break;
           }
           await page.keyboard.press(step % 2 ? 'Space' : 'Enter');
-        } else await next.click({ timeout: 2_000 });
+        } else await button.click({ timeout: 2_000 });
+        // The first press only leads to the words of step 1, which the picture shows from the start.
+        if (step === 2) await next.press('Enter', { timeout: 2_000 });
       }
       action = 'show the step and its labels';
       await waitForGuidedStep(page, step, previous);

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import type { MouseEvent } from 'react';
 import { Link, useLocation } from 'react-router';
 
 import { getAdjacentChapters, getChapterById, getChapterRoute } from '../data/aionData';
@@ -6,6 +7,9 @@ import { formatParagraphs, getChapterContent, getWorkNotes, paragraphInRanges } 
 import { findIdeaByTerm, getIdeaRoute } from '../data/ideas';
 import { GUIDED_SCENES } from '../guided/registry';
 import type { GuidedSceneHandle, GuidedSceneNote } from '../guided/types';
+import { usePageKeys } from '../guided/usePageKeys';
+import { useReducedMotion } from '../guided/useReducedMotion';
+import { useSpokenStep } from '../guided/useSpokenStep';
 import type { ChapterId } from '../types';
 
 import '../guided/guided.css';
@@ -17,36 +21,21 @@ const HOLD = 1500;
 /** How long a smooth scroll to a step takes at most, in milliseconds. */
 const ON_THE_WAY = 700;
 
-function useReducedMotion(): boolean {
-  const [reduced, setReduced] = useState<boolean>(() => {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  });
-
-  useEffect(() => {
-    if (typeof window.matchMedia !== 'function') return undefined;
-    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const update = () => setReduced(query.matches);
-    update();
-    query.addEventListener('change', update);
-    return () => query.removeEventListener('change', update);
-  }, []);
-
-  return reduced;
-}
-
-function Arrow({ direction }: { direction: 'previous' | 'next' }) {
+/** An arrow that leads nowhere stays a button, so that it keeps the focus. */
+function Arrow({ way, name, off, onClick }: { way: -1 | 1; name: string; off: boolean; onClick: () => void }) {
   return (
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
-      <path
-        d={direction === 'previous' ? 'M10 3 5 8l5 5' : 'M6 3l5 5-5 5'}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+    <button type="button" className="guided__strip-button" aria-label={name} aria-disabled={off} onClick={off ? undefined : onClick}>
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+        <path
+          d={way < 0 ? 'M10 3 5 8l5 5' : 'M6 3l5 5-5 5'}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </button>
   );
 }
 
@@ -56,7 +45,10 @@ export default function GuidedChapterPage({ chapterId }: { chapterId: ChapterId 
   const reducedMotion = useReducedMotion();
   const { hash } = useLocation();
 
-  const [active, setActive] = useState(0);
+  /** The step at which the visitor is: null until the page has been measured, -1 above the first step. */
+  const [place, setPlace] = useState<number | null>(null);
+  /** The step that the picture shows. */
+  const active = Math.max(place ?? 0, 0);
   const [sceneStatus, setSceneStatus] = useState<SceneStatus>('loading');
   const [sceneNotes, setSceneNotes] = useState<readonly GuidedSceneNote[]>([]);
 
@@ -73,7 +65,7 @@ export default function GuidedChapterPage({ chapterId }: { chapterId: ChapterId 
   /* A new chapter starts at its first step. */
   useEffect(() => {
     activeRef.current = 0;
-    setActive(0);
+    setPlace(null);
   }, [chapterId]);
 
   /* Load the scene of this chapter, and take it away again when the visitor leaves. */
@@ -89,6 +81,10 @@ export default function GuidedChapterPage({ chapterId }: { chapterId: ChapterId 
         if (cancelled) return;
         scene = module.default(host, { reducedMotion: reducedRef.current, initialStep: activeRef.current });
         sceneRef.current = scene;
+        /* A caption has two parts. Without a space between them a screen reader joins their words. */
+        for (const text of host.querySelectorAll('strong + span')) {
+          if (text.previousSibling === text.previousElementSibling) text.before(' ');
+        }
         setSceneNotes(module.notes ?? []);
         setSceneStatus('ready');
       })
@@ -113,30 +109,39 @@ export default function GuidedChapterPage({ chapterId }: { chapterId: ChapterId 
   }, [reducedMotion]);
 
   /**
-   * Height in the window at which a step takes over the picture. Beside the
-   * picture the line sits a little above the middle of the window. Under the
-   * picture it sits in the upper part of the text that remains visible.
-   * With `settled`, the answer holds for the moment after a jump to a step,
-   * when the picture has come to rest at the top of the window.
+   * Lower edge in the window of a picture that stands above the text, and null
+   * for one beside it. With `settled`, the answer holds for the moment after a
+   * jump to a step, when the picture has come to rest at the top of the window.
    */
-  const readingLine = useCallback((settled = false): { line: number; landing: number } => {
+  const edgeAbove = useCallback((settled: boolean): number | null => {
     const figureElement = figureRef.current;
     const figure = figureElement?.getBoundingClientRect();
     const text = textRef.current?.getBoundingClientRect();
-    const windowHeight = window.innerHeight || 800;
-    if (!figureElement || !figure || !text || text.left >= figure.right - 1) {
-      const line = windowHeight * 0.45;
-      return { line, landing: line - 48 };
-    }
-    let bottom = figure.bottom;
-    if (settled) {
-      const style = window.getComputedStyle(figureElement);
-      const stays = style.position !== 'static' && style.position !== 'relative';
-      bottom = stays ? (Number.parseFloat(style.top) || 0) + figure.height : 0;
-    }
-    const top = Math.min(Math.max(bottom, 0), windowHeight * 0.7);
-    return { line: top + (windowHeight - top) * 0.4, landing: Math.max(bottom, 0) + 14 };
+    if (!figureElement || !figure || !text || text.left >= figure.right - 1) return null;
+    if (!settled) return figure.bottom;
+    const style = window.getComputedStyle(figureElement);
+    const stays = style.position !== 'static' && style.position !== 'relative';
+    return stays ? (Number.parseFloat(style.top) || 0) + figure.height : 0;
   }, []);
+
+  /**
+   * Height in the window at which a step takes over the picture. Beside the
+   * picture the line sits a little above the middle of the window. Under the
+   * picture it sits in the upper part of the text that remains visible.
+   */
+  const readingLine = useCallback(
+    (settled = false): { line: number; landing: number } => {
+      const windowHeight = window.innerHeight || 800;
+      const bottom = edgeAbove(settled);
+      if (bottom === null) {
+        const line = windowHeight * 0.45;
+        return { line, landing: line - 48 };
+      }
+      const top = Math.min(Math.max(bottom, 0), windowHeight * 0.7);
+      return { line: top + (windowHeight - top) * 0.4, landing: Math.max(bottom, 0) + 14 };
+    },
+    [edgeAbove],
+  );
 
   /* The step that the visitor is reading drives the picture. */
   useEffect(() => {
@@ -145,11 +150,11 @@ export default function GuidedChapterPage({ chapterId }: { chapterId: ChapterId 
     const measure = () => {
       frame = 0;
       const { line } = readingLine();
-      let next = 0;
+      let next = -1;
       stepRefs.current.forEach((element, index) => {
         if (element && index < stepCount && element.getBoundingClientRect().top <= line) next = index;
       });
-      setActive((current) => (current === next ? current : next));
+      setPlace(next);
     };
     const schedule = () => {
       if (!frame) frame = window.requestAnimationFrame(measure);
@@ -179,11 +184,21 @@ export default function GuidedChapterPage({ chapterId }: { chapterId: ChapterId 
   const heading = useRef({ step: 0, until: 0 });
   const turnStep = (way: 1 | -1): void => {
     const now = performance.now();
-    const from = now < heading.current.until ? heading.current.step : active;
+    const from = now < heading.current.until ? heading.current.step : (place ?? -1);
     const step = Math.min(Math.max(from + way, 0), stepCount - 1);
     heading.current = { step, until: now + ON_THE_WAY };
     goToStep(step);
   };
+
+  /* From the picture the keyboard goes on at the words of the step that it shows. */
+  const readStep = (event: MouseEvent): void => {
+    event.preventDefault();
+    goToStep(active);
+    stepRefs.current[active]?.querySelector('h2')?.focus({ preventScroll: true });
+  };
+
+  usePageKeys(edgeAbove, reducedMotion);
+  const spoken = useSpokenStep(content?.steps, place);
 
   /* On a narrow phone the words under the picture can need one line more at the next step. The picture then grows, and the page aims once more. */
   useEffect(() => {
@@ -252,24 +267,8 @@ export default function GuidedChapterPage({ chapterId }: { chapterId: ChapterId 
               <span className="guided__strip-heading">{activeStep.heading}</span>
             </p>
             <div className="guided__strip-buttons">
-              <button
-                type="button"
-                className="guided__strip-button"
-                aria-label="Previous step"
-                disabled={active <= 0}
-                onClick={() => turnStep(-1)}
-              >
-                <Arrow direction="previous" />
-              </button>
-              <button
-                type="button"
-                className="guided__strip-button"
-                aria-label="Next step"
-                disabled={active >= stepCount - 1}
-                onClick={() => turnStep(1)}
-              >
-                <Arrow direction="next" />
-              </button>
+              <Arrow way={-1} name="Previous step" off={active <= 0} onClick={() => turnStep(-1)} />
+              <Arrow way={1} name={(place ?? -1) < 0 ? 'Read step 1' : 'Next step'} off={active >= stepCount - 1} onClick={() => turnStep(1)} />
             </div>
           </div>
           <div className="guided__scene" data-state={sceneStatus}>
@@ -281,6 +280,12 @@ export default function GuidedChapterPage({ chapterId }: { chapterId: ChapterId 
               </p>
             )}
           </div>
+          <a className="skip-link" href={`#step-${active + 1}`} onClick={readStep}>
+            Read step {active + 1}
+          </a>
+          <p className="sr-only" role="status">
+            {spoken}
+          </p>
         </figure>
 
         <div className="guided__text" ref={textRef}>
@@ -303,7 +308,9 @@ export default function GuidedChapterPage({ chapterId }: { chapterId: ChapterId 
                 }}
               >
                 <p className="guided__step-number">Step {index + 1}</p>
-                <h2 className="guided__step-heading">{step.heading}</h2>
+                <h2 className="guided__step-heading" tabIndex={-1}>
+                  {step.heading}
+                </h2>
                 <p className="guided__step-text">{step.text}</p>
 
                 {index === tryStep && (

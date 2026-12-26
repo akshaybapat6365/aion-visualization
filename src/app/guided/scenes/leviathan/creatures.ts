@@ -513,7 +513,7 @@ export function drawHind(plate: Plate, foot: Pt, scale: number, fine: boolean, s
   const head = limbTube({ points: [[58, -138], [70, -136], [84, -129], [93, -125]], widths: [7.5, 8.2, 5.2, 3.6] }, place, scale, 1);
   const leg = (x: number, bend: number, hip: number, w: number): Tube =>
     limbTube({ points: [[x, hip], [x + bend * 0.7, hip * 0.62], [x - bend, hip * 0.36], [x - bend * 0.3 + 1, -5], [x + 3, -1]], widths: [w, w * 0.6, 3.6, 2.6, 3.8] }, place, scale, 1);
-  const far = [leg(-46 - step, 7, -66, 11), leg(28 + step, -3, -68, 10)];
+  const far = [leg(-33 - step, 7, -66, 11), leg(15 + step, -3, -68, 10)];
   const near = [leg(-56 + step, 8, -66, 14), leg(38 - step, -3, -68, 12)];
   for (const tube of far) {
     plate.contour(pathOf((p) => tube.body(p, 0, 1, { end: 0.4 })), 0.5, 0.7, 2);

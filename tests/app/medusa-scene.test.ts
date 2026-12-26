@@ -11,7 +11,7 @@ import { DEEP, GOLD, GRAY, INK, Pen } from '../../src/app/guided/scenes/medusa/i
 import { drawGlory, drawHell } from '../../src/app/guided/scenes/medusa/lights';
 import createMedusaScene, { describeTurn, notes } from '../../src/app/guided/scenes/medusa/medusaScene';
 import { POSES } from '../../src/app/guided/scenes/medusa/poses';
-import { KEEL_CONTACT } from '../../src/app/guided/scenes/medusa/ship';
+import { RUDDER_CONTACT } from '../../src/app/guided/scenes/medusa/ship';
 
 const STEP_COUNT = 6;
 const POLE_LABEL = 'Pole, under the North Star:';
@@ -186,6 +186,13 @@ describe('the picture of chapter 10', () => {
       for (const name of names) expect(labels, `step ${step + 1}`).toContain(name);
       for (const label of labels) expect(steps[step].picture, `step ${step + 1}: "${label}"`).toContain(label);
     });
+    scene.dispose();
+  });
+
+  test('says that the tiny fish holds the rudder', () => {
+    const scene = createMedusaScene(host, { reducedMotion: true, initialStep: 3 });
+    expect(readoutOf(host)).toContain('grips the rudder');
+    expect(host.querySelector('svg')?.getAttribute('aria-label')).toContain('grips the rudder');
     scene.dispose();
   });
 
@@ -417,7 +424,23 @@ describe('the details of the engraving', () => {
     expect(bright.length).toBeLessThan(10);
   });
 
-  test('the sucker meets the keel and the same fish appears enlarged below', () => {
+  test('the ship carries a rudder at its stern, as bright as its sails and broad enough to be seen', () => {
+    const blades = cast.ship.marks.filter(({ points, color, width }) => {
+      const xs = points.filter((_, i) => i % 2 === 0);
+      const ys = points.filter((_, i) => i % 2 === 1);
+      return color === INK && width >= 1.4 && Math.max(...xs) < -90 && Math.max(...xs) - Math.min(...xs) > 24 && Math.min(...ys) > -20 && Math.max(...ys) > 25;
+    });
+    expect(blades).toHaveLength(1);
+    const { points } = blades[0];
+    /* the fish holds its foot, well inside the two corners */
+    const foot = Math.max(...points.filter((_, i) => i % 2 === 1));
+    const corners = points.filter((_, i) => i % 2 === 0 && points[i + 1] > foot - 0.5);
+    expect(RUDDER_CONTACT[1]).toBeCloseTo(foot);
+    expect(RUDDER_CONTACT[0]).toBeGreaterThan(Math.min(...corners) + 8);
+    expect(RUDDER_CONTACT[0]).toBeLessThan(Math.max(...corners) - 8);
+  });
+
+  test('the sucker meets the rudder and the same fish appears enlarged below', () => {
     for (const small of [false, true]) {
       const pen = new Pen(fakeContext());
       const places = vi.spyOn(pen, 'play').mockImplementation(() => {});
@@ -428,8 +451,8 @@ describe('the details of the engraving', () => {
       const [attached, enlarged] = fish;
       const length = REMORA_LENGTH * attached.size!;
       expect(attached.flip).toBe(true);
-      expect(attached.x - length * (SUCKER.front + SUCKER.back) / 2).toBeCloseTo(ship.x + KEEL_CONTACT[0] * ship.size!);
-      expect(attached.y + length * SUCKER.top).toBeCloseTo(ship.y + KEEL_CONTACT[1] * ship.size!);
+      expect(attached.x - length * (SUCKER.front + SUCKER.back) / 2).toBeCloseTo(ship.x + RUDDER_CONTACT[0] * ship.size!);
+      expect(attached.y + length * SUCKER.top).toBeCloseTo(ship.y + RUDDER_CONTACT[1] * ship.size!);
       expect(enlarged.y).toBeGreaterThan(attached.y);
       expect(enlarged.size).toBeGreaterThan(attached.size!);
     }

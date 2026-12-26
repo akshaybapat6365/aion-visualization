@@ -133,9 +133,10 @@ const createCrystalsScene: GuidedSceneFactory = (host, options) => {
   let view: View = 'family';
   let leaving: { view: View; from: number; share: number } | null = null;
 
-  /* the chain in the hand of the visitor */
+  /* the chain in the hand of the visitor; only the plate starts with the finished ring */
   const rope = new Necklace();
-  let closed = step > PULL_STEP || (step === PULL_STEP && reducedMotion);
+  const asPlate = Boolean(options.plate);
+  let closed = step > PULL_STEP || (step === PULL_STEP && asPlate);
   /** Who holds the lower end: nobody, the picture itself, a finger or the keys. */
   let holder: 'none' | 'picture' | 'finger' | 'keys' = 'none';
   let lift = 0;
@@ -200,8 +201,12 @@ const createCrystalsScene: GuidedSceneFactory = (host, options) => {
   line.setAttribute('aria-live', 'polite');
   const lineName = document.createElement('strong');
   const lineText = document.createElement('span');
-  line.append(lineName, lineText);
-  root.append(picture, line);
+  line.append(lineName, ' ', lineText);
+  /* The line under the ages changes by itself. A screen reader finds all four in this list instead. */
+  const fourAges = document.createElement('ol');
+  fourAges.className = 'sr-only';
+  fourAges.append(...AGE_WORDS.map((words) => Object.assign(document.createElement('li'), { textContent: words.join(' ') })));
+  root.append(picture, line, fourAges);
   host.appendChild(root);
 
   /** Without a drawing surface the labels, the ball and the sentence still work. */
@@ -763,7 +768,8 @@ const createCrystalsScene: GuidedSceneFactory = (host, options) => {
 
   /** The ring round the ball, the way it wants to go, and its name. */
   function drawPull(): void {
-    const live = step === PULL_STEP && !tween;
+    /* it stays while the ring closes, so that the keyboard does not lose it */
+    const live = step === PULL_STEP && (!tween || closed);
     handle.hidden = !live;
     const [x, y] = pointsNow()[4];
     if (live) {
@@ -811,7 +817,7 @@ const createCrystalsScene: GuidedSceneFactory = (host, options) => {
       const below = y + rim + size + rowOf(size) + 4 < frame.height;
       words.forEach((word, index) => {
         const spot: Spot = free
-          ? { x: x + nameSide * off, y: y + size * 0.35 + (index - 0.5) * rowOf(size), anchor: nameSide < 0 ? 'end' : 'start' }
+          ? { x: x + nameSide * off, y: Math.min(y, frame.height - rowOf(size) - 1) + size * 0.35 + (index - 0.5) * rowOf(size), anchor: nameSide < 0 ? 'end' : 'start' }
           : { x: clamp(x, long / 2 + 5, frame.width - long / 2 - 5), y: (below ? y + rim + size + 3 : y - rim - rowOf(size) - 5) + index * rowOf(size), anchor: 'middle' };
         text(pullLayer, `lowest-${index + 1}`, { text: word, color: GOLD, weight: index ? 500 : 600 }, spot, size).setAttribute('opacity', named.toFixed(2));
       });
@@ -925,6 +931,8 @@ const createCrystalsScene: GuidedSceneFactory = (host, options) => {
     root.setAttribute('data-step', String(step + 1));
     /* the round of the ages goes on for ever, so it is not read aloud again and again */
     line.setAttribute('aria-live', step === AGES_STEP ? 'off' : 'polite');
+    line.setAttribute('aria-hidden', String(step === AGES_STEP));
+    fourAges.hidden = step !== AGES_STEP;
     root.setAttribute('data-ring', closed || step > PULL_STEP ? 'closed' : 'open');
     if (step === PULL_STEP) {
       if (closed) say(RING);
@@ -1253,7 +1261,7 @@ const createCrystalsScene: GuidedSceneFactory = (host, options) => {
     holder = 'none';
     hand.drop();
     freeFor = 0;
-    if (step === PULL_STEP) closed = before > PULL_STEP || reducedMotion;
+    if (step === PULL_STEP) closed = before > PULL_STEP || asPlate;
     else closed = step > PULL_STEP;
     light = 0;
     rounds = 0;
@@ -1323,11 +1331,11 @@ const createCrystalsScene: GuidedSceneFactory = (host, options) => {
   });
 
   function onKey(event: KeyboardEvent): void {
-    if (step !== PULL_STEP || tween) return;
+    if (step !== PULL_STEP) return;
     const way = { ArrowUp: 1, ArrowRight: 1, PageUp: 2, ArrowDown: -1, ArrowLeft: -1, PageDown: -2, Home: -99, End: 99, Enter: 99, ' ': 99 }[event.key];
     if (way === undefined) return;
     event.preventDefault();
-    if (closed && way > 0) return;
+    if (tween || (closed && way > 0)) return;
     let share = 1;
     if (closed) open();
     else {

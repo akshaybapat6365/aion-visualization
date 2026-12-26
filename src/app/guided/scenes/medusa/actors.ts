@@ -10,7 +10,7 @@ import type { Dot, Line, Pen, Sketch } from './ink';
 import { drawSun } from './lights';
 import { makeAdept, makeRock, makeWoman } from './people';
 import type { Pose } from './poses';
-import { KEEL_CONTACT, makeBoat, makeMagnet, makePlow, makeShip } from './ship';
+import { RUDDER_CONTACT, makeBoat, makeMagnet, makePlow, makeShip } from './ship';
 
 /** The picture in pixels: the stage of 870 by 600 units stands in its middle. */
 export interface Stage {
@@ -81,18 +81,18 @@ const SHIP_SIZE = 0.95;
 const BOAT_X = -218;
 const MAGNET_PLACE: Dot = [-115, 86];
 
-/** The head lies flat against the keel. Only the tail can move. */
+/** The head lies flat against the foot of the rudder. Only the tail can move. */
 function remoraBend(time: number): (x: number, y: number) => Dot {
   const drop = REMORA_LENGTH * (0.17 + 0.03 * Math.sin(time * 2));
   return (x, y) => [x, y + drop * smooth(0, 0.56, SUCKER.back - x / REMORA_LENGTH)];
 }
 
 /** The two sight lines graze the rim of the enlarged view on opposite sides. */
-function drawKeelFish(pen: Pen, stage: Stage, remora: Sketch, water: number, radius: number, reveal: number): void {
+function drawRudderFish(pen: Pen, stage: Stage, remora: Sketch, water: number, radius: number, reveal: number): void {
   const { small, weight, unit, time } = stage;
   const length = small ? 44 : 36;
-  const x = SHIP_X + KEEL_CONTACT[0] * SHIP_SIZE + (SUCKER.front + SUCKER.back) * length / 2;
-  const y = water + KEEL_CONTACT[1] * SHIP_SIZE - SUCKER.top * length;
+  const x = SHIP_X + RUDDER_CONTACT[0] * SHIP_SIZE + (SUCKER.front + SUCKER.back) * length / 2;
+  const y = water + RUDDER_CONTACT[1] * SHIP_SIZE - SUCKER.top * length;
   const [cx, cy] = FISH_PLACE;
   /* Leave a sliver of black between the tail and the lines of the sea. */
   pen.line(onStage(stage, [x - length * 0.55, y + length * 0.1, x + length * 0.56, y + length * 0.13]), 0.44 * length * unit, BLACK, 1, 'none');
@@ -135,10 +135,10 @@ export function drawGreatSea(pen: Pen, stage: Stage, pose: Pose, cast: Cast): vo
     /* small waves break along the hull */
     pen.strength = shown;
     for (let i = 0; i < (small ? 5 : 9); i += 1) {
-      const x = mix(-104, 92, i / (small ? 4 : 8));
+      const x = mix(-82, 92, i / (small ? 4 : 8));
       pen.line(onStage(stage, curve([[SHIP_X + x * SHIP_SIZE - 12, water + drop + 2], [SHIP_X + x * SHIP_SIZE - 3, water + drop - 2.5], [SHIP_X + x * SHIP_SIZE + 10, water + drop + 3]], 5)), 1.3 * weight, INK, 0.95, 'both');
     }
-    drawKeelFish(pen, stage, cast.remora, water + drop, radius, smooth(0.65, 1, pose.ship) * there);
+    drawRudderFish(pen, stage, cast.remora, water + drop, radius, smooth(0.65, 1, pose.ship) * there);
     pen.strength = 1;
   }
   if (pose.boat > 0) {

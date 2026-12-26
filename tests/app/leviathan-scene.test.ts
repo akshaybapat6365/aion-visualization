@@ -3,7 +3,9 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import { getChapterContent } from '../../src/app/data/chapterContent';
 import { GOLD, MIN_LABEL_SIZE, estimateTextWidth } from '../../src/app/guided/sceneKit';
-import createLeviathanScene, { notes } from '../../src/app/guided/scenes/leviathan/leviathanScene';
+import { drawHind } from '../../src/app/guided/scenes/leviathan/creatures';
+import { Plate } from '../../src/app/guided/scenes/leviathan/engrave';
+import createLeviathanScene, { notes, wadeOf } from '../../src/app/guided/scenes/leviathan/leviathanScene';
 import type { GuidedSceneHandle } from '../../src/app/guided/types';
 import { quotedWords } from './quotedWords';
 
@@ -23,6 +25,7 @@ const STEP_LABELS: readonly (readonly string[])[] = [
 const CHART_SIZES: readonly (readonly [number, number])[] = [
   [320, 210], [320, 224], [344, 241], [360, 230], [375, 221], [390, 230], [390, 273], [414, 290], [430, 301], [494, 326],
   [560, 370], [600, 372], [600, 396], [640, 272], [700, 320], [768, 400], [772, 472], [820, 508], [868, 598], [900, 544], [1000, 560], [1024, 400],
+  [331, 189], [346, 184], [419, 184], [443, 188], [443, 238], /* phones on their side */
 ];
 
 /* ---------- a canvas that only checks what is drawn on it ---------- */
@@ -227,6 +230,43 @@ describe('the picture of chapter 9', () => {
       }
     }
     expect(problems).toEqual([]);
+  });
+
+  test('sets the animal of the third step on four legs, the far two a little apart and in a thinner line', () => {
+    const paths = new Map<unknown, [number, number][]>();
+    class Trace extends FakePath {
+      lineTo(x: number, y: number): void {
+        paths.set(this, [...(paths.get(this) ?? []), [x, y]]);
+      }
+    }
+    vi.stubGlobal('Path2D', Trace);
+    const contours = vi.spyOn(Plate.prototype, 'contour');
+    drawHind(new Plate(1), [0, 0], 1, true, 0.12);
+    /* where each outline stands on the ground, behind and in front */
+    const feet = contours.mock.calls.flatMap(([path, thin = 0, , tone = 1]) =>
+      [-1, 1].flatMap((side) => {
+        const xs = (paths.get(path) ?? []).filter(([x, y]) => y > -3 && x * side > 0).map(([x]) => x);
+        return xs.length ? [{ x: (Math.min(...xs) + Math.max(...xs)) / 2, thin, tone }] : [];
+      }));
+    const near = feet.filter(({ tone }) => tone === 1);
+    const far = feet.filter(({ tone }) => tone === 2);
+    expect([near.length, far.length]).toEqual([2, 2]);
+    far.forEach(({ x, thin }, index) => {
+      expect(Math.abs(x - near[index].x)).toBeGreaterThan(9);
+      expect(Math.abs(x - near[index].x)).toBeLessThan(20);
+      expect(thin).toBeLessThan(near[index].thin);
+    });
+  });
+
+  test('keeps the name of the animal off its hooves on phones', () => {
+    for (const [width, height] of CHART_SIZES.filter(([w]) => w < 560)) {
+      setChartSize(width, height);
+      const page = open(2);
+      const scale = Math.max(height / 690, width / 1500);
+      const hooves = height / 2 + (wadeOf(height, scale, true) - 345) * scale;
+      expect(boxOf(host, 'animal')?.y0, `${width} x ${height}`).toBeGreaterThan(hooves);
+      page.dispose();
+    }
   });
 
   test('never draws a line to a place that does not exist', () => {

@@ -1,18 +1,18 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense, useEffect, useRef } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate, useNavigationType, useParams } from 'react-router';
 
 import Shell from './components/Shell';
 import { getChapterRoute, normalizeChapterId } from './data/aionData';
-import AboutPage from './pages/AboutPage';
-import AtlasPage from './pages/AtlasPage';
 import HomePage from './pages/HomePage';
 import PlatePage from './pages/PlatePage';
-import SymbolsPage from './pages/SymbolsPage';
-import TimelinePage from './pages/TimelinePage';
 import { APP_ROUTES } from './routes';
 
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const AtlasPage = lazy(() => import('./pages/AtlasPage'));
 const ChaptersPage = lazy(() => import('./pages/ChaptersPage'));
 const GuidedChapterPage = lazy(() => import('./pages/GuidedChapterPage'));
+const SymbolsPage = lazy(() => import('./pages/SymbolsPage'));
+const TimelinePage = lazy(() => import('./pages/TimelinePage'));
 
 function routePath(name: (typeof APP_ROUTES)[number]['name']) {
   const route = APP_ROUTES.find((candidate) => candidate.name === name);
@@ -79,6 +79,24 @@ function ScrollPlace() {
   return null;
 }
 
+/** After a click that leads to another page the keyboard goes on at its name, and a screen reader says it. */
+function PageFocus() {
+  const { pathname } = useLocation();
+  const clicked = useNavigationType() === 'PUSH';
+  const last = useRef(pathname);
+
+  useEffect(() => {
+    if (last.current === pathname) return;
+    last.current = pathname;
+    const name = clicked ? document.querySelector<HTMLElement>('main h1') : null;
+    if (!name) return;
+    name.tabIndex = -1;
+    name.focus({ preventScroll: true });
+  }, [pathname, clicked]);
+
+  return null;
+}
+
 export default function App() {
   const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
 
@@ -86,6 +104,7 @@ export default function App() {
     <BrowserRouter basename={basename === '/' ? undefined : basename}>
       <StoredRedirect />
       <ScrollPlace />
+      <PageFocus />
       <Routes>
         <Route path="/plate/:chapterId/:step" element={<PlatePage />} />
         <Route path="*" element={<Pages />} />

@@ -8,6 +8,8 @@ import { EVENTS, FIELD, JOINT, LAST, PLACES, shareOf, xOf } from './years';
 
 /** Heights in units from the top of the picture. */
 export const ROWS = { ground: 398, marks: 421, band: 434, foot: 444, numbers: 462, jung: 487, height: 506 } as const;
+/** A place to touch is at least so wide and so high, in pixels. */
+export const FINGER = 40;
 
 const DARK = 'rgb(58,55,50)';
 const EDGE = 'rgb(142,137,127)';

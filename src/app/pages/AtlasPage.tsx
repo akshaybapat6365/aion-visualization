@@ -24,14 +24,14 @@ const pace = (): ScrollBehavior => (window.matchMedia?.('(prefers-reduced-motion
 
 /** The ideas of the book as an old star chart: every idea a star, every family of ideas a constellation. */
 export default function AtlasPage() {
-  const { pathname, hash, state } = useLocation();
+  const { pathname, hash, state, key } = useLocation();
   const navigate = useNavigate();
   const arrived = useRef(useNavigationType());
   const chart = useRef<ChartHandle>(null);
   const stage = useRef<HTMLDivElement>(null);
   const strip = useRef<HTMLDivElement>(null);
   const words = useRef<HTMLDivElement>(null);
-  /** The next idea was picked in the text or in the list, not in the chart. */
+  /** The next idea was picked in the search, in the text or in the list, not in the chart. */
   const fromText = useRef(false);
 
   const idea = getIdea(hash.slice(1));
@@ -41,6 +41,13 @@ export default function AtlasPage() {
   const [group, setGroup] = useState<IdeaGroupId | null>(null);
 
   const choose = useCallback((id: string) => navigate({ hash: id }, { state: { way: [...way, id] } }), [navigate, way]);
+  const read = useCallback(
+    (id: string) => {
+      fromText.current = true;
+      choose(id);
+    },
+    [choose],
+  );
   const rest = useCallback(() => navigate(pathname, { state: { way } }), [navigate, pathname, way]);
   const find = useCallback((ids: readonly string[] | null) => chart.current?.find(ids), []);
   const hint = useCallback((id: string | null) => chart.current?.hint(id), []);
@@ -67,20 +74,23 @@ export default function AtlasPage() {
     if (arrived.current !== 'POP') window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, []);
 
-  /* A choice in the text brings back the chart, and the reading goes on at the new name. */
+  /* A choice in the text brings back the chart, and the reading goes on at the new name. Where the
+     window has no room for the first sentence under the chart, the words come to its top instead. */
   useEffect(() => {
     if (!fromText.current) return;
     fromText.current = false;
-    const [picture, text] = [stage.current?.getBoundingClientRect(), words.current?.getBoundingClientRect()];
-    if (!picture || !text) return;
+    const [picture, text, first] = [stage.current, words.current, words.current?.querySelector('.idea__short')].map((part) => part?.getBoundingClientRect());
+    if (!picture || !text || !first) return;
     const header = Number.parseFloat(getComputedStyle(stage.current as HTMLElement).scrollMarginTop) || 0;
     const beside = text.right <= picture.left + 1;
-    const top = beside ? text.top - header * 1.5 : picture.top - header;
-    if (top < 0 || picture.top > window.innerHeight * 0.5) {
+    const toWords = text.top - header * (beside ? 1.5 : 1);
+    const toChart = picture.top - header;
+    const top = beside || first.bottom - toChart > window.innerHeight ? toWords : toChart;
+    if (top < 0 || picture.top > window.innerHeight * 0.5 || first.bottom > window.innerHeight) {
       window.scrollTo({ top: Math.max(0, window.scrollY + top), left: 0, behavior: pace() });
     }
     words.current?.querySelector('h2')?.focus({ preventScroll: true });
-  }, [chosen]);
+  }, [chosen, key]);
 
   /* Escape leads back to the whole sky, wherever the keyboard is on this page. */
   useEffect(() => {
@@ -107,7 +117,7 @@ export default function AtlasPage() {
       <section className="ideas__top" aria-labelledby="ideas-title">
         <header className="ideas__head">
           <h1 id="ideas-title">Ideas</h1>
-          <IdeaSearch onFind={find} onChoose={choose} />
+          <IdeaSearch onFind={find} onChoose={read} />
         </header>
 
         <div className="ideas__stage" ref={stage}>
@@ -138,14 +148,7 @@ export default function AtlasPage() {
           ) : (
             <div className="ideas__rest">
               <p className="book__note">Every star is an idea from the book, and the larger it is, the more depends on it. Touch one and read along its gold threads.</p>
-              <button
-                type="button"
-                className="ideas__start"
-                onClick={() => {
-                  fromText.current = true;
-                  choose('self');
-                }}
-              >
+              <button type="button" className="ideas__start" onClick={() => read('self')}>
                 Start with the brightest star
               </button>
               <ul className="ideas__groups" aria-label="Constellations and what they are about">

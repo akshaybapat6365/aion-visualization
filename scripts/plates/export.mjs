@@ -12,7 +12,7 @@ const root = new URL('../../', import.meta.url);
 const steps = JSON.parse(await readFile(new URL('scripts/plates/steps.json', root), 'utf8'));
 const { chapters } = JSON.parse(await readFile(new URL('src/data/aion-core/chapters.json', root), 'utf8'));
 const titleFont = await readFile(new URL('assets/fonts/Fraunces-Variable-latin.woff2', root), 'base64');
-const textFont = (await readFile(new URL('index.html', root), 'utf8')).match(/https:\/\/fonts\.googleapis[^"]+/)[0];
+const textFont = await readFile(new URL('assets/fonts/Aion-Text-Variable-latin.woff2', root), 'base64');
 const wanted = process.argv.slice(2).length ? process.argv.slice(2) : [...Object.keys(steps), 'share'];
 
 /** The layout size of a plate. The pages lay the living scene out in the same size, so that both cover each other. */
@@ -26,6 +26,7 @@ const FILES = [
 /** The card of a chapter: its number and title on the left, its plate on the right. */
 const CARD = `
   @font-face { font-family: 'Aion Fraunces'; src: url(data:font/woff2;base64,${titleFont}) format('woff2'); font-weight: 100 900; }
+  @font-face { font-family: 'Aion Text'; src: url(data:font/woff2;base64,${textFont}) format('woff2'); font-weight: 400 600; }
   body { margin: 0; background: #000; }
   .card { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #000; color: #f4f0e8; }
   .card img { position: absolute; top: 0; right: 0; width: 840px; height: 630px; }
@@ -33,7 +34,7 @@ const CARD = `
   .card div { position: absolute; inset: 0 auto 0 0; box-sizing: border-box; width: 360px; padding: 52px 34px 48px 52px; display: flex; flex-direction: column; }
   .card span { color: #d4af37; font: 500 132px/0.9 'Aion Fraunces', 'Instrument Serif', Georgia, serif; }
   .card h1 { margin: 34px 0 0; font: 500 42px/1.14 'Aion Fraunces', 'Instrument Serif', Georgia, serif; letter-spacing: 0; text-wrap: balance; }
-  .card p { margin: auto 0 0; color: #cfc8ba; font: 400 27px/1.3 'Source Serif 4', Georgia, serif; }
+  .card p { margin: auto 0 0; color: #cfc8ba; font: 400 27px/1.3 'Aion Text', Georgia, serif; }
 `;
 
 /** The cover without its links and controls: large words on the left, the god and his wheel on the right. */
@@ -77,7 +78,7 @@ async function exportCard(browser, id) {
   const chapter = chapters.find((one) => one.id === id);
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
   const plate = await readFile(new URL(`public/plates/${id}.webp`, root), 'base64');
-  await page.setContent(`<!doctype html><html lang="en"><head><link rel="stylesheet" href="${textFont}"><style>${CARD}</style></head><body><div class="card"><img alt="" src="data:image/webp;base64,${plate}"><div><span>${chapter.order}</span><h1>${chapter.title}</h1><p>Aion,<br>a living picture book</p></div></div></body></html>`, { waitUntil: 'networkidle' });
+  await page.setContent(`<!doctype html><html lang="en"><head><style>${CARD}</style></head><body><div class="card"><img alt="" src="data:image/webp;base64,${plate}"><div><span>${chapter.order}</span><h1>${chapter.title}</h1><p>Aion,<br>a living picture book</p></div></div></body></html>`, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
   const shot = await page.screenshot({ path: `public/share/${id}.jpg`, type: 'jpeg', quality: 84 });
   console.log(`share/${id}`, 1200, Math.round(shot.length / 1024), 'KB');

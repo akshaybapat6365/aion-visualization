@@ -31,6 +31,8 @@ const PICTURE_SIZES: readonly (readonly [number, number])[] = [
   [868, 645],
   [960, 640],
   [1024, 700],
+  /* phones on their side */
+  [331, 253], [346, 224], [346, 268], [443, 233], [443, 283],
 ];
 
 /** The words that every step must show, wide and on a phone. */
@@ -44,8 +46,8 @@ const WORDS: readonly { wide: string[]; phone: string[] }[] = [
     phone: ['1558: letter to Henry II', '1792: Church attacked, age renewed', '1792', 'second Antichrist'],
   },
   {
-    wide: ['1414: d’Ailly', '1558: Nostradamus', '1693: the planets meet', 'Cardinal Pierre d’Ailly', '1789', '1792', '3 years', 'Saturn', 'Jupiter'],
-    phone: ['1414: d’Ailly', '1558: Nostradamus', '1693: the planets meet', 'Cardinal Pierre d’Ailly', '1789', '1792', '3 years', 'Saturn', 'Jupiter'],
+    wide: ['1414: d’Ailly', '1558: Nostradamus', '1693: due to meet', 'Cardinal Pierre d’Ailly', '1789', '1792', '3 years', 'Saturn', 'Jupiter'],
+    phone: ['1414: d’Ailly', '1558: Nostradamus', '1693: due to meet', 'Cardinal Pierre d’Ailly', '1789', '1792', '3 years', 'Saturn', 'Jupiter'],
   },
   {
     wide: ['11 B.C.: Christ', '289', '589', '889', '1189', '1489', '1789', 'Saturn', 'ten circuits: 300 years'],

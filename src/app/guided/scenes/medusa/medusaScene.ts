@@ -28,7 +28,7 @@ const STEP_SUMMARIES: readonly string[] = [
   'A dark sea, cut open. In it floats a large jellyfish with a round bell, frilled arms and long threads. Jung takes it for the round fish of the recipe. A small flame, the slow fire, burns beneath it, and around the bell short gold rays begin to shine.',
   'One flame burns in the middle of the jellyfish. Its gold rays rise through the bell, the fire of the Holy Ghost. Its dark tongues curl down through the open bell, the fire of hell, which burns without light.',
   'The jellyfish can be tipped until it is seen from above. Then its rim is the horizon, its four strong canals are the four directions and its crown is the Pole. There, under the North Star, burns the hidden fire, the heart of Mercurius, the spirit who guides the alchemists. It is a mandala.',
-  'A tiny gold fish, the remora, grips the keel of a ship under full sail and stops it. A circle below shows it enlarged: for Jung it is the self in the sea of the unconscious. From a small boat a figure lowers a magnet to it, the teaching.',
+  'A tiny gold fish, the remora, grips the rudder of a ship under full sail and stops it. A circle below shows it enlarged: for Jung it is the self in the sea of the unconscious. From a small boat a figure lowers a magnet to it, the teaching.',
   'Flat dark water before the creation, the setting sun on the left, the rising sun on the right. Under one yoke two equally large fishes pull a plow from west to east: a bright one above, for Jung Christ, a dark one below, his adversary.',
   'Above a fine line are two old pairs of fishes, the yoked ones and those of Lambspringk, with no proof of a link. Below it is a dream: a woman sits on a rock by a river and catches a fish with a gold back and a silver belly. Two circles run around her, and the second touches the far bank.',
 ];
@@ -37,7 +37,7 @@ const READOUTS: readonly (readonly [string, string])[] = [
   ['In the sea', 'A round fish without bones floats over a slow fire and begins to shine.'],
   ['One center', 'The fire inside gives bright rays above and flames without light below.'],
   ['', ''],
-  ['Far away', 'The tiny fish grips the keel and stops a ship under full sail.'],
+  ['Far away', 'The tiny fish grips the rudder and stops a ship under full sail.'],
   ['Before the world', 'Two fishes under one yoke plow the earth from west to east.'],
   ['A dream', 'One fish carries both colors, and two circles surround the woman.'],
 ];
@@ -114,7 +114,7 @@ const createMedusaScene: GuidedSceneFactory = (host, options) => {
   readout.setAttribute('aria-live', 'polite');
   const readoutValue = document.createElement('strong');
   const readoutText = document.createElement('span');
-  readout.append(readoutValue, readoutText);
+  readout.append(readoutValue, ' ', readoutText);
 
   const row = document.createElement('div');
   row.className = 'medusa__row';

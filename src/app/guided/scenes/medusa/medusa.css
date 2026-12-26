@@ -65,7 +65,7 @@
 }
 
 .medusa__readout strong {
-  margin-right: 0.55rem;
+  margin-right: 0.3125rem;
   font-size: 1rem;
   font-weight: 600;
   line-height: 1;
@@ -79,7 +79,8 @@
   }
 }
 
-@media (max-width: 31.5rem) {
+/* Only one step has a slider; the others keep the room for it. */
+@container (max-width: 33rem) {
   .medusa__controls {
     min-height: 6.375rem;
   }

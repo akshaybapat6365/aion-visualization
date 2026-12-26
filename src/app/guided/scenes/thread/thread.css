@@ -121,7 +121,7 @@
 }
 
 .thread-scene__line strong {
-  margin-right: 0.5rem;
+  margin-right: 0.25rem;
   color: #d4af37;
   font-weight: 600;
 }
@@ -142,7 +142,6 @@
 
 @container (max-width: 31.5rem) {
   .thread-scene__switch button {
-    min-height: 2.25rem;
     padding: 0 0.6rem;
     font-size: 0.8125rem;
   }

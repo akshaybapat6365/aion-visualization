@@ -44,11 +44,12 @@ const type = async (text: string): Promise<void> => {
     field.dispatchEvent(new Event('input', { bubbles: true }));
   });
 };
-/** Opens an address of the site and waits until the star chart is there. */
+/** Opens an address of the site and waits until the page and its star chart have come. */
 const open = async (address: string): Promise<void> => {
   window.history.pushState(null, '', address);
   await act(async () => root.render(<App />));
-  await act(async () => void (await vi.waitFor(() => expect(star('self')).not.toBeNull())));
+  for (let turn = 0; turn < 300 && !star('self'); turn += 1) await act(async () => new Promise((done) => setTimeout(done, 10)));
+  expect(star('self')).not.toBeNull();
 };
 const back = async (): Promise<void> => {
   await act(async () => {
@@ -247,6 +248,30 @@ describe('the page Ideas', () => {
     expect(one('.ideas__results--none').textContent).toContain('No idea fits');
     await press(field, 'Escape');
     expect(one('.ideas__results--none')).toBeNull();
+  });
+
+  /* where the chart, the words and the end of the first sentence lie before the search, as measured in a browser */
+  test.each([
+    ['a small phone', 568, [128, 488, 0, 320], [488, 1668, 0, 320], 678],
+    ['a phone', 844, [128, 623, 0, 390], [623, 1739, 0, 390], 784],
+    ['a phone on its side', 390, [158, 978, 0, 844], [978, 1841, 70, 774], 1154],
+    ['a tablet', 1024, [155, 899, 0, 768], [899, 1761, 32, 736], 1073],
+    ['a desk', 900, [64, 888, 594, 1418], [242, 1124, 79, 558], 432],
+  ] as const)('the search leads to the name of the idea and brings its first sentence into the window of %s', async (_, high, chart, words, end) => {
+    await open('/atlas');
+    vi.stubGlobal('innerHeight', high);
+    const goTo = vi.spyOn(window, 'scrollTo');
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function place(this: Element) {
+      const [top, bottom, left, right] = this.matches('.ideas__stage') ? chart : this.matches('.ideas__words') ? words : this.matches('.idea__short') ? [end - 57, end, 0, 0] : [0, 0, 0, 0];
+      return { top, bottom, left, right } as DOMRect;
+    });
+    await type('fish');
+    await press(one('.ideas__search input'), 'Enter');
+    expect(document.activeElement).toBe(one('.idea h2'));
+    expect(document.activeElement?.textContent).toBe('Fish');
+    const [to] = (goTo.mock.lastCall ?? [{ top: 0 }]) as unknown as [ScrollToOptions];
+    expect(end - (to.top ?? 0)).toBeLessThanOrEqual(high);
+    expect(words[0] - (to.top ?? 0)).toBeGreaterThanOrEqual(0);
   });
 
   test('the search knows names first, then the beginnings of words', () => {
